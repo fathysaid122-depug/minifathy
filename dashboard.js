@@ -441,17 +441,6 @@
     toast("اتصدّرت");
   }
 
-  function applyTheme() {
-    var t = localStorage.getItem("mf.theme") || "";
-    if (t) document.documentElement.setAttribute("data-theme", t);
-  }
-  function toggleTheme() {
-    var cur = document.documentElement.getAttribute("data-theme");
-    var next = cur === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("mf.theme", next);
-  }
-
   function bind() {
     var st = $("taskSheet"), ss = $("syncSheet");
     if (st) st.addEventListener("click", function (e) { if (e.target === st) closeSheet("taskSheet"); });
@@ -468,7 +457,6 @@
       }
       openSheet("syncSheet");
     });
-    $("themeBtn").addEventListener("click", toggleTheme);
     $("addBtn").addEventListener("click", function () { openTask(null); });
     $("taskSave").addEventListener("click", saveTaskForm);
     $("taskDel").addEventListener("click", function () {
@@ -527,8 +515,8 @@
   }
 
   function boot() {
-    applyTheme();
     bind();
+    if (root.MFTheme && root.MFTheme.pull) root.MFTheme.pull();
     refresh();
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   }
