@@ -351,7 +351,7 @@
     #homeView .hside #cardsGrid .cn{ flex:1 1 auto; font-size:14px; }
     #homeView .hside #cardsGrid .cc{ font-size:18px; line-height:1; }
     #homeView .hside #cardsGrid .cs{ flex:1 1 100%; margin-top:0; font-size:12.5px; }
-    #homeView .hside #weekEntry{ margin-top:12px; }
+    
   }
   @media (min-width:900px) and (max-width:1079px){
     main.wrap{ max-width:960px; }
@@ -377,7 +377,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=136"></script>
+<script src="theme.js?v=137"></script>
 </head>
 <body>
 
@@ -402,11 +402,11 @@
       <div class="board">
         <div id="boss"></div>
       </div>
+      <div id="weekEntry"></div>
     </div>
     <div class="hcol hside">
       <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
       <div id="cardsGrid" class="cards"></div>
-      <div id="weekEntry"></div>
     </div>
   </section>
 
@@ -574,8 +574,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=136"></script>
-<script src="minifathy-cloud.js?v=136"></script>
-<script src="dashboard.js?v=136"></script>
+<script src="tz.js?v=137"></script>
+<script src="minifathy-cloud.js?v=137"></script>
+<script src="dashboard.js?v=137"></script>
 </body>
 </html>
