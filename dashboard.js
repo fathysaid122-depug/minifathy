@@ -382,14 +382,27 @@
       "</div>";
   }
 
-  function statusLine(now) {
+  function statusNow(now) {
     var act = activityNow(now);
+    if (act) return { k: act.label, line: act.ago, tone: "work", act: act };
     var m = moodOf(now);
-    var dot = m.tone;
-    var txt = act
-      ? '<b>' + esc(act.label) + "</b><span> · " + esc(act.ago) + "</span>"
-      : '<b>' + esc(m.k) + "</b><span> · " + esc(m.line) + "</span>";
-    return { html: '<p class="statusline ' + dot + '"><span class="dot"></span>' + txt + "</p>", act: act, mood: m };
+    var b = bossBlock(now);
+    var tone = m.k === "مضغوط" ? "bad" : m.k === "شغال" ? "work" : m.k === "مرتاح" ? "ok" : "dim";
+    return { k: m.k, line: b ? b.t : "مفيش حاجة عليك", tone: tone, mood: m };
+  }
+
+  function renderWidget(now) {
+    var box = $("widgetCard");
+    if (!box) return;
+    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
+    var s = statusNow(now);
+    var upd = S.lastFetchAt ? "آخر تحديث " + clock(S.lastFetchAt) : "";
+    box.innerHTML = '<div class="wcard ' + s.tone + '">' +
+      '<img class="wimg" src="icons/icon-192.png" alt="">' +
+      '<div class="wbody"><p class="wstate">' + esc(s.k) + "</p>" +
+      '<p class="wline">' + esc(s.line) + "</p>" +
+      '<div class="wfoot">' + actChip(now) + (upd ? '<span class="wupd">' + esc(upd) + "</span>" : "") + "</div></div></div>";
+    bindAct();
   }
 
   function actChip(now) {
@@ -417,11 +430,10 @@
       if (rb) rb.addEventListener("click", function () { refresh(); });
       return;
     }
-    var sl = statusLine(now);
     var b = bossBlock(now);
     if (!b) {
       var anyOpen = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
-      box.innerHTML = '<div class="boss"><div class="dtext">' + sl.html + actChip(now) +
+      box.innerHTML = '<div class="boss"><div class="dtext">' +
         '<p class="t">' + (anyOpen ? "كل حاجة مأجّلة" : "مفيش مهام") + "</p>" +
         '<p class="why">' + (anyOpen ? "أخّرت كل المهام — رجّعهم عشان القرار يشتغل." : "أول مهمة تضيفها هتبقى أهم حاجة.") + "</p>" +
         '<div class="act">' + (anyOpen
@@ -433,13 +445,12 @@
       if (a2) a2.addEventListener("click", function () { openTask(null); });
       var us = $("bossUnskip");
       if (us) us.addEventListener("click", function () { unskipAll(); renderAll(); });
-      bindAct();
       return;
     }
     var started = b.task && b.task.status === "doing";
     var late = b.task && isLate(b.task, now);
     var soon = b.task && b.task.due && (new Date(b.task.due).getTime() - now) <= 24 * 3600 * 1000;
-    box.innerHTML = '<div class="boss"><div class="dtext">' + sl.html + actChip(now) +
+    box.innerHTML = '<div class="boss"><div class="dtext">' +
       '<span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
       '<p class="why">' + esc(b.why) + (soon || late ? ' · <span class="remtag">تذكير</span>' : "") +
       (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") + "</p>" +
@@ -457,7 +468,6 @@
     if (dn) dn.addEventListener("click", function () { setStatus(b.task.id, "done"); });
     var sk = $("bossSkip");
     if (sk) sk.addEventListener("click", function () { showReasons(b.task.id); });
-    bindAct();
   }
 
   function showReasons(id) {
@@ -903,6 +913,7 @@
     var now = nowMs();
     renderState();
     renderBoss(now);
+    renderWidget(now);
     if (stateKind() === "ok") {
       renderCards(now);
       renderWeekEntry(now);

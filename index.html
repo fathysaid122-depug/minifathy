@@ -23,6 +23,7 @@
     src:url('cairo-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
   :root{
+    --info:#2f6fa8;
     --bg:#f6f1e7; --panel:#fffdf8; --panel2:#efe7d8; --line:#ded3c0;
     --ink:#1c1a17; --dim:#6b6255; --soft:#423d34;
     --accent:#a94e28; --on-accent:#fffdf8; --warn:#8a5a12; --danger:#a3342c; --ok:#2f6b32;
@@ -209,6 +210,19 @@
   .pp{ color:var(--dim); }
   .rlab{ font-size:var(--fs-s); color:var(--dim); align-self:center; }
   .rbtn{ font-size:13px; padding:0 12px; }
+  .wcard{ display:flex; align-items:center; gap:var(--sp4); margin-top:14px; padding:var(--sp4);
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); }
+  .wcard .wimg{ flex:0 0 auto; width:64px; height:64px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
+  .wcard .wbody{ flex:1 1 auto; min-width:0; }
+  .wcard .wstate{ font-size:calc(22px * var(--fscale)); font-weight:700; line-height:1.2; margin:0; }
+  .wcard .wline{ font-size:var(--fs-s); color:var(--soft); margin:3px 0 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .wcard .wfoot{ display:flex; align-items:center; gap:var(--sp2); margin-top:var(--sp2); flex-wrap:wrap; }
+  .wcard .wupd{ font-size:12px; color:var(--dim); }
+  .wcard.bad .wstate{ color:var(--danger); }
+  .wcard.work .wstate{ color:var(--ok); }
+  .wcard.ok .wstate{ color:var(--info); }
+  .wcard.dim .wstate{ color:var(--dim); }
+  .wcard .actchip{ margin:0; }
   .wsub{ font-size:12px; color:var(--dim); font-weight:700; margin:8px 0 6px; }
   .note2{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:11px var(--sp4); margin-bottom:7px; cursor:pointer; }
   .note2 .nt{ font-size:calc(14px * var(--fscale)); font-weight:700; margin:0; }
@@ -322,7 +336,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=128"></script>
+<script src="theme.js?v=129"></script>
 </head>
 <body>
 
@@ -341,6 +355,7 @@
   <div id="stateBox"></div>
 
   <section id="homeView" hidden>
+    <div id="widgetCard"></div>
     <div class="board">
       <div id="boss"></div>
       <div id="gaugeBox"></div>
@@ -506,8 +521,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=128"></script>
-<script src="minifathy-cloud.js?v=128"></script>
-<script src="dashboard.js?v=128"></script>
+<script src="tz.js?v=129"></script>
+<script src="minifathy-cloud.js?v=129"></script>
+<script src="dashboard.js?v=129"></script>
 </body>
 </html>
