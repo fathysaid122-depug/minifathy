@@ -305,8 +305,16 @@
     if (done.length) {
       html += '<button class="card done" type="button" data-s="done"><span class="cn">خلص مؤخرًا</span><span class="cc">' + done.length + '</span><span class="cs">تم</span></button>';
     }
-    html += '<button class="card" type="button" data-s="all"><span class="cn">القايمة الكاملة</span><span class="cc">' + open.length + '</span><span class="cs">كل المهام في شاشة واحدة</span></button>';
     box.innerHTML = html;
+    var all = $("allRow");
+    if (all) {
+      all.hidden = false;
+      all.innerHTML = '<span>القايمة الكاملة</span><b>' + open.length + "</b>";
+      if (!all._bound) {
+        all._bound = true;
+        all.addEventListener("click", function () { S.view = { kind: "tasks", section: "all" }; S.q = ""; S.filter = "all"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      }
+    }
   }
 
   /* ── الوكلاء ── */

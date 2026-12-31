@@ -33,7 +33,7 @@
   html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink); }
   body{
     font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
-    line-height:1.6; min-height:100dvh; padding-bottom:30px;
+    line-height:1.6; padding-bottom:26px;
   }
   .wrap{ max-width:640px; margin:0 auto; padding:0 14px; }
   header{ position:sticky; top:0; z-index:5; background:var(--bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
@@ -149,7 +149,13 @@
 
   /* الكروت + القوس + الرجوع + الهيدر المتحرك */
   .board{ display:grid; gap:14px; margin-top:14px; }
-  @media (min-width:900px){ .board{ grid-template-columns:300px minmax(0,1fr); align-items:start; } }
+  @media (min-width:900px){ .board{ grid-template-columns:minmax(0,1fr) 340px; align-items:stretch; } }
+  @media (max-width:899px){ .board{ grid-template-columns:1fr; } }
+  .allrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin-top:12px;
+    padding:0 16px; min-height:56px; border-radius:var(--r); border:1px solid var(--line); background:var(--panel);
+    color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+  .allrow b{ font-size:calc(20px * var(--fscale)); }
+  .cards{ margin-top:12px; }
   .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
   .gauge{ width:100%; max-width:210px; display:block; margin:0 auto; }
   .gnum{ margin-top:-52px; display:flex; align-items:baseline; justify-content:center; gap:5px; }
@@ -235,7 +241,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=92"></script>
+<script src="theme.js?v=96"></script>
 </head>
 <body>
 
@@ -252,13 +258,14 @@
 
 <main class="wrap">
   <div id="stateBox"></div>
-  <div id="boss"></div>
 
   <section id="homeView" hidden>
     <div class="board">
+      <div id="boss"></div>
       <div id="gaugeBox"></div>
-      <div id="cardsGrid" class="cards"></div>
     </div>
+    <div id="cardsGrid" class="cards"></div>
+    <button class="allrow" id="allRow" type="button" hidden></button>
   </section>
 
   <section id="listView" hidden>
@@ -351,7 +358,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=92"></script>
-<script src="dashboard.js?v=92"></script>
+<script src="minifathy-cloud.js?v=96"></script>
+<script src="dashboard.js?v=96"></script>
 </body>
 </html>
