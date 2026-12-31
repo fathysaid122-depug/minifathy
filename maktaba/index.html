@@ -50,6 +50,7 @@
   footer{margin-top:44px;color:var(--dim);font-size:12.5px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
   .hide{display:none}
+  .thumb{width:100%;display:block;border-radius:14px;border:1px solid var(--line);margin:0 0 14px;aspect-ratio:1080/959;object-fit:cover;background:var(--panel2)}
   @media(max-width:620px){
     .wrap{padding:40px 16px 64px}
     .f{grid-template-columns:1fr;gap:2px;padding:10px 0}
@@ -62,10 +63,11 @@
   <h1>مكتبة فتحي</h1>
   <p class="lead">اقرأ المكتبة دي قبل أي مهمة فيها تصميم أو أداة أو دور على مرجع، عشان تختار من مكان واحد بدل ما تدوّر تاني.
     وأي إضافة جديدة بتتكتب في قسم <b>«إضافات جديدة»</b> في آخر الصفحة بتاريخها.</p>
-  <p class="meta">٤ فيديوهات · ١٠ أدوات حركة وديزاين · ١٠ أدوات من شغلنا — آخر تحديث 31 ديسمبر 2026</p>
+  <p class="meta">٤ فيديوهات · ٧ مؤثرات فيديو (وسكيل فيه ٥٦) · ١٠ أدوات حركة وديزاين · ١٠ أدوات من شغلنا — آخر تحديث 31 ديسمبر 2026</p>
 
   <nav class="top">
     <a href="#videos">الفيديوهات</a>
+    <a href="#fx">مؤثرات فيديو</a>
     <a href="#motion">أدوات الحركة والديزاين</a>
     <a href="#work">أدوات بنينا بيها</a>
     <a href="#additions">إضافات جديدة</a>
@@ -132,6 +134,101 @@
       <a class="out" href="https://www.tiktok.com/@7bib076/video/7722817904663629076" target="_blank" rel="noopener">النسخة الكاملة ↗</a>
       <a class="out" href="https://fathysaid122-depug.github.io/minifathy/designs/04-magic-ui-effects/" target="_blank" rel="noopener">الديمو ↗</a>
       </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="fx">
+    <div class="sec-head"><h2>مؤثرات فيديو (كلود)</h2><p>٧ مؤثرات من فيديو حامد، وجنب كل واحد الأمر الحرفي والخيارات — والسكيل فيه ٥٦ مؤثرة.</p></div>
+    <article class="card tool" id="fx-skill">
+      <div class="hd"><span class="n">٥٦</span><div><h3>سكيل مؤثرات الفيديو — ٥٦ مؤثرة</h3><p class="what">سكيل مفتوح بيشغّل مؤثرات على كليب واحد بأوامر كلود. السبعة اللي تحت هم اللي في فيديو حامد، والباقي في السكيل.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects &lt;اسم&gt;</code></dd></div>
+      <div class="f"><dt>فيه إيه</dt><dd>٥٦ مؤثرة، كل واحدة باسمها وخياراتها.</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما تحتاج مؤثر معيّن على كليب، وتبدأ من اسمه في السكيل.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو المطلوب مونتاج عادي مش مؤثر — ده شغل المحرر مش السكيل.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://github.com/Vibha-Ramprakash/claude-video-effects" target="_blank" rel="noopener">الريبو على GitHub ↗</a>
+      </div>
+    </article>
+    <div class="grid">
+    <article class="card tool" id="fx-glass-widgets">
+      <img class="thumb" src="types/glass-widgets.webp" alt="لوحات زجاجية — ست كروت زجاج مصنفر طايرة حوالين وشك: اسم، هاندل، مشاهدات، متابعين، وشريط «Edited by Claude»." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">١</span><div><h3>لوحات زجاجية</h3><p class="what">ست كروت زجاج مصنفر طايرة حوالين وشك: اسم، هاندل، مشاهدات، متابعين، وشريط «Edited by Claude».</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects glass-widgets</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>٢.٧–٤.٦ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · name · handle · look</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>لما تعرض أرقامك أو اسمك من غير ما تقطع الكلام.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الأرقام مش قوية أو الشاشة مزحمة.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-orbit">
+      <img class="thumb" src="types/orbit.webp" alt="ريلز بتلف حوالين راسك — ريلزك بتدور في حلقة حوالين دماغك، اللي قدام تحت واللي ورا فوق، كل واحد ببادچ كلام." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٢</span><div><h3>ريلز بتلف حوالين راسك</h3><p class="what">ريلزك بتدور في حلقة حوالين دماغك، اللي قدام تحت واللي ورا فوق، كل واحد ببادچ كلام.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects orbit</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>٥.٤–٨.٨ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>images · count · speed · size</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>تعرض شغلك أو تشد النظر من أول ثانية.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو مفيش ٦–٧ صور ريلز نضيفة.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-spotlight">
+      <img class="thumb" src="types/spotlight.webp" alt="سبوت لايت — المكان بيطفي والدنيا تبقى سودة، إضاءة دافية عليك، وكلمة ضخمة وراك." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٣</span><div><h3>سبوت لايت</h3><p class="what">المكان بيطفي والدنيا تبقى سودة، إضاءة دافية عليك، وكلمة ضخمة وراك.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects spotlight</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>٩.٤–١٢.٤ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · color · push</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>لحظة جدية أو جملة عايزها تتحفر.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الكلام سريع ومحتاج تفاعل.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-todo">
+      <img class="thumb" src="types/todo.webp" alt="تشيك ليست بتتعلّم — بانل جنبك فيه خطوات بتتعلّم أخضر واحدة ورا التانية وانت بتتكلم." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٤</span><div><h3>تشيك ليست بتتعلّم</h3><p class="what">بانل جنبك فيه خطوات بتتعلّم أخضر واحدة ورا التانية وانت بتتكلم.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects todo</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>١٣.٣–١٦.١ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · ticks · title</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>تشرح عملية خطوة بخطوة.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الخطوات أكتر من ٥–٦.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-timeline">
+      <img class="thumb" src="types/timeline.webp" alt="شريط مونتاج — شريط مونتاج احترافي فوق دماغك بمسارات وكليبس وplayhead ونسبة رندر بتطلع." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٥</span><div><h3>شريط مونتاج</h3><p class="what">شريط مونتاج احترافي فوق دماغك بمسارات وكليبس وplayhead ونسبة رندر بتطلع.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects timeline</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>١٧.٣–١٩.٥ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · sub · tc</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>تتكلم عن المونتاج أو الإنتاج.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الفيديو مش عن الشغل ده أصلًا.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-match-cut">
+      <img class="thumb" src="types/match-cut.webp" alt="ماتش كت — قطع سريع بينك وبين صفحات مجلات وصحف، وكلمة واحدة مثبتة في نفس المكان في كل قطع." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٦</span><div><h3>ماتش كت</h3><p class="what">قطع سريع بينك وبين صفحات مجلات وصحف، وكلمة واحدة مثبتة في نفس المكان في كل قطع.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects match-cut</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>٢٠.٣–٢٤.٥ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · color</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>خبر أو إنجاز.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو مفيش كلمة واحدة قوية تتحط.</dd></div>
+      </dl>
+    </article>
+    <article class="card tool" id="fx-apple-toggles">
+      <img class="thumb" src="types/apple-toggles.webp" alt="مفاتيح الأيفون — كارت إعدادات iOS جنبك والمفاتيح بتقلب لوحدها واحدة ورا التانية." width="1080" height="959" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٧</span><div><h3>مفاتيح الأيفون</h3><p class="what">كارت إعدادات iOS جنبك والمفاتيح بتقلب لوحدها واحدة ورا التانية.</p></div></div>
+      <dl>
+      <div class="f"><dt>الأمر</dt><dd><code>/effects apple-toggles</code></dd></div>
+      <div class="f"><dt>في الفيديو</dt><dd>٢٥.٤–٢٨.٦ث</dd></div>
+      <div class="f"><dt>الخيارات</dt><dd>text · ticks · color</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>تشرح إعدادات أو خطوات تفعيل.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الخطوات مش إعدادات فعلية.</dd></div>
+      </dl>
     </article>
     </div>
   </section>
