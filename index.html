@@ -25,7 +25,10 @@
   :root{
     --bg:#f6f1e7; --panel:#fffdf8; --panel2:#efe7d8; --line:#ded3c0;
     --ink:#1c1a17; --dim:#6b6255; --soft:#423d34;
-    --accent:#b4552d; --on-accent:#fffdf8; --warn:#8a5a12; --danger:#a3342c;
+    --accent:#a94e28; --on-accent:#fffdf8; --warn:#8a5a12; --danger:#a3342c; --ok:#2f6b32;
+    --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px;
+    --fs-s:13px; --fs-m:15px; --fs-l:17px; --fs-xl:22px; --fs-num:28px;
+    --r-sm:12px;
     --lime:var(--accent); --cyan:var(--accent); --amber:var(--warn); --red:var(--danger); --violet:var(--accent);
     --fscale:1; --r:14px;
   }
@@ -48,14 +51,20 @@
   .icobtn.on{ color:var(--accent); border-color:var(--accent); }
 
   /* المشرف */
-  .boss{
-    margin:14px 0 0; padding:13px 14px; border-radius:var(--r);
-    background:linear-gradient(135deg,var(--panel2),var(--panel) 70%); border:1px solid var(--line); border-inline-start:3px solid var(--accent);
-  }
-  .boss .k{ font-size:calc(14px * var(--fscale)); color:var(--dim); display:block; margin-bottom:3px; }
-  .boss .t{ font-size:calc(15px * var(--fscale)); font-weight:700; margin:0; line-height:1.5; }
-  .boss .why{ font-size:calc(14px * var(--fscale)); color:var(--soft); margin:5px 0 0; }
-  .boss .act{ margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; }
+  .boss{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp5);
+    padding:var(--sp4); border-radius:var(--r); background:var(--panel); border:1px solid var(--line);
+    border-inline-start:3px solid var(--accent); }
+  .boss .dtext{ min-width:0; flex:1 1 auto; }
+  .boss .k{ font-size:var(--fs-s); color:var(--dim); display:block; margin-bottom:var(--sp1); }
+  .boss .t{ font-size:var(--fs-l); font-weight:700; margin:0; line-height:1.5; }
+  .boss .why{ font-size:var(--fs-s); color:var(--soft); margin:var(--sp1) 0 0; }
+  .boss .act{ margin-top:var(--sp3); display:flex; gap:var(--sp2); flex-wrap:wrap; }
+  .dgauge{ flex:0 0 auto; width:150px; text-align:center; }
+  .dgauge svg{ width:150px; display:block; }
+  .dgauge .gnum{ margin-top:-40px; display:flex; align-items:baseline; justify-content:center; gap:4px; }
+  .dgauge .gnum b{ font-size:var(--fs-num); line-height:1; }
+  .dgauge .gnum span{ font-size:var(--fs-s); color:var(--dim); }
+  .dgauge .glabel{ margin-top:var(--sp2); font-size:var(--fs-s); color:var(--dim); }
   .btn{
     font:inherit; font-size:calc(14px * var(--fscale)); font-weight:600; cursor:pointer; padding:0 16px; min-height:44px;
     border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--ink);
@@ -167,14 +176,19 @@
   .gstate.bad{ color:var(--danger); }
   .cards{ display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   @media (min-width:900px){ .cards{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  .card{ display:flex; flex-direction:column; gap:5px; text-align:start; cursor:pointer; font:inherit; color:var(--ink);
-    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; min-height:104px; }
+  .card{ display:flex; flex-direction:column; gap:var(--sp2); text-align:start; cursor:pointer; font:inherit; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:var(--sp4); min-height:120px; }
   .card:active{ transform:scale(.995); }
   .card .cn{ font-size:15px; font-weight:700; }
   .card .cc{ font-size:calc(26px * var(--fscale)); font-weight:700; line-height:1.1; }
   .card .cs{ font-size:14px; color:var(--dim); }
   .cbar{ display:block; height:3px; background:var(--line); border-radius:2px; margin-top:auto; }
   .cbar i{ display:block; height:3px; background:var(--accent); border-radius:2px; }
+  .taskgrp{ margin-bottom:var(--sp5); }
+  .taskgrp h3{ display:flex; align-items:center; gap:var(--sp2); font-size:var(--fs-s); color:var(--dim);
+    font-weight:700; margin:0 0 var(--sp2); }
+  .taskgrp h3 span{ color:var(--dim); font-weight:400; }
+  .task{ margin-bottom:var(--sp2); padding:var(--sp3) var(--sp4); border-radius:var(--r-sm); }
   .listhead{ display:flex; align-items:center; gap:10px; margin:16px 0 10px; }
   .listhead h2{ font-size:17px; margin:0; font-weight:700; }
   .backbtn{ font:inherit; font-size:14px; min-height:44px; padding:0 14px; border-radius:10px; cursor:pointer;
@@ -241,7 +255,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=100"></script>
+<script src="theme.js?v=110"></script>
 </head>
 <body>
 
@@ -358,7 +372,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=100"></script>
-<script src="dashboard.js?v=100"></script>
+<script src="minifathy-cloud.js?v=110"></script>
+<script src="dashboard.js?v=110"></script>
 </body>
 </html>
