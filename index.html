@@ -258,12 +258,11 @@
     *{animation:none !important; transition:none !important}
   }
 
-  /* ── إضافات المنتج (نفس متغيرات الاتجاه ١) ── */
   html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); }
-  .app { max-width:none; margin:0; display:block; min-height:0; }
+  .app { max-width:none; margin:0; display:block; }
   .top .row1 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .avatar {
-    width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:center 18%;
+    width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:center 18%;
     border:1px solid var(--line); background:#15131f; flex:0 0 auto;
   }
   .top .sync {
@@ -275,42 +274,28 @@
     font:inherit; font-size:12px; padding:6px 11px; border-radius:9px; cursor:pointer;
     border:1px solid var(--line); background:#141220; color:var(--ink);
   }
-  .strip {
-    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-    padding:10px 16px 0; max-width:980px; margin:0 auto;
-    font-size:12.5px; color:#cdc7e4;
+  .hiddenstate { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .sum { margin:0 0 14px; font-size:12.5px; color:var(--dim); line-height:1.8; }
+  .sum b { color:var(--ink); font-weight:700; }
+  .sum .go {
+    font:inherit; font-size:12px; font-weight:600; cursor:pointer; margin-inline-start:6px;
+    padding:5px 11px; border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
   }
-  .strip .dot { width:8px; height:8px; border-radius:50%; background:var(--lime); flex:0 0 auto; }
-  .strip #label { font-weight:700; color:var(--ink); }
-  .strip #line { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .strip #time { margin-inline-start:auto; font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums; }
-  .strip .note { flex:1 0 100%; margin:4px 0 0; font-size:11px; color:var(--amber); }
-  .strip .nextline {
-    font:inherit; font-size:11.5px; padding:5px 11px; border-radius:999px; cursor:pointer;
-    border:1px solid var(--line); background:#141220; color:var(--dim);
-  }
-  .dstate {
-    margin:0 0 12px; padding:14px 16px; border-radius:14px;
-    background:var(--panel); border:1px dashed var(--line);
-    font-size:13px; color:#cdc7e4; line-height:1.75;
-  }
-  .dstate b { color:var(--ink); }
-  .dstate .sub { display:block; margin-top:6px; font-size:11px; color:var(--dim); word-break:break-word; }
-  .dstate .go {
-    margin-top:10px; font:inherit; font-size:12px; font-weight:600; cursor:pointer;
-    padding:7px 13px; border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
-  }
+  .chips { margin:0 0 12px; }
+  .chips:empty { display:none; }
+  .gate { font-size:11px; color:var(--dim); margin:0; }
+  .gate.bad { color:var(--amber); }
+  .rep2 { font-size:11.5px; color:#9d97b8; margin:0; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
   .sec { margin-top:22px; }
-  .sec .qhead { margin-bottom:9px; }
   .mini {
-    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 14px;
-    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    padding:11px 13px; border-radius:12px; background:var(--panel); border:1px solid var(--line);
   }
-  .mini .big { font-size:15px; font-weight:700; }
+  .mini .big { font-size:14px; font-weight:700; }
   .mini .sm { font-size:11.5px; color:var(--dim); }
   .mini .go {
     margin-inline-start:auto; font:inherit; font-size:12px; font-weight:600; cursor:pointer;
-    padding:7px 13px; border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
+    padding:6px 12px; border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
   }
   .rem { display:flex; flex-direction:column; gap:7px; }
   .rem .r {
@@ -318,26 +303,22 @@
     background:var(--panel); border:1px solid var(--line); font-size:12.5px; color:#cdc7e4;
   }
   .rem .r.late { border-color:#4a2230; }
-  .rem .r.done { opacity:.55; }
   .rem .t { font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums; flex:0 0 auto; }
   .rem .x { flex:1 1 auto; min-width:0; }
-  .rem .rel { font-size:10.5px; color:var(--dim); flex:0 0 auto; }
-  .rules { margin:0; padding-inline-start:20px; display:flex; flex-direction:column; gap:7px; }
-  .rules li { font-size:12.5px; color:#cdc7e4; line-height:1.75; }
-  .gate { font-size:11px; color:var(--dim); margin:0 0 8px; }
+  .rules { margin:0; padding-inline-start:19px; display:flex; flex-direction:column; gap:6px; }
+  .rules li { font-size:12.5px; color:#cdc7e4; line-height:1.7; }
   .nav {
     display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
-    max-width:980px; margin:26px auto 0; padding:0 16px 26px;
+    max-width:980px; margin:24px auto 0; padding:0 16px 24px;
   }
   .nav button {
     font:inherit; font-size:11.5px; padding:9px 6px; border-radius:11px; cursor:pointer;
     border:1px solid var(--line); background:#141220; color:#cdc7e4;
   }
   .nav button b { display:block; font-size:12px; color:var(--ink); margin-bottom:2px; }
-  .s-idle{background:#1a1a22;color:#c9c4dd;border-color:#2b2739}
-  li.item.working{border-color:#1d4351}
-  li.item.idle{border-color:var(--line)}
-  .nav button span{color:var(--dim)}
+  li.item .row2 { display:flex; align-items:center; gap:10px; padding:11px 12px; flex-wrap:wrap; }
+  li.item .body { padding:0 12px 11px; display:flex; flex-direction:column; gap:4px; }
+  .doing { margin:0; font-size:12.5px; color:#cdc7e4; }
   .nopose { display:none; }
 </style>
 </head>
@@ -351,8 +332,6 @@
       <img id="pose" class="avatar" alt="على مزاجك" src="" decoding="async">
       <span class="nopose" id="noPose" hidden></span>
       <h1 class="brand">لوحة <span>الوكلاء</span></h1>
-      <span class="live" id="live"><i></i> <span id="liveText">بقرا</span></span>
-      <span class="stamp" id="stamp">آخر تحديث <b>—</b></span>
       <span class="sync" id="sync" title="">محلي</span>
       <button class="installbtn" id="installBtn" type="button" hidden aria-label="ثبّت التطبيق"><span class="lbl" id="installLbl">ثبّت</span></button>
       <button class="iconbtn" id="themeBtn" type="button" aria-label="الوضع الليلي">◐</button>
@@ -360,81 +339,47 @@
   </div>
 </header>
 
-<div class="strip">
+<div class="hiddenstate" aria-hidden="true">
   <span class="dot" id="dot"></span>
-  <span id="label">مفيش حالة</span>
-  <span id="line">لسه مفيش حالة متكتوبة</span>
-  <span id="time">—</span>
-  <p class="note" id="note" hidden></p>
-  <button class="nextline" id="nextTask" type="button">مفيش مهام النهاردة</button>
+  <span id="label"></span>
+  <span id="line"></span>
+  <span id="time"></span>
+  <p id="note" hidden></p>
+  <button id="nextTask" type="button"></button>
+  <span id="posesCount">0</span>
+  <span id="taskCount">0</span>
 </div>
 
 <main class="wrap">
-
-  <div class="dstate" id="dashState"></div>
-
-  <section class="bento" id="bento" aria-label="ملخص الحالة" hidden>
-    <div class="beam">
-      <div class="tile hot">
-        <span class="k">متوقف</span>
-        <span class="v" id="kBlocked">٠</span>
-        <span class="spark"></span>
-      </div>
-    </div>
-    <div class="tile bad">
-      <span class="k">واقف</span>
-      <span class="v" id="kIdle">٠</span>
-    </div>
-    <div class="tile ok">
-      <span class="k">شغال</span>
-      <span class="v" id="kWorking">٠</span>
-    </div>
-    <div class="tile">
-      <span class="k">عدّوا البوابة</span>
-      <span class="v" id="kGate">٠ <small>من ٠</small></span>
-    </div>
-  </section>
-
-  <div class="qhead" id="qhead" hidden>
-    <h2>الوكلاء</h2>
-    <span class="rule" id="qrule">متوقف · واقف · شغال · خلص · مش معروف</span>
-    <div class="chips" id="chips" role="group" aria-label="فلترة الوكلاء">
-      <button class="chip" data-f="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-f="blocked" aria-pressed="false">متوقف</button>
-      <button class="chip" data-f="idle" aria-pressed="false">واقف</button>
-      <button class="chip" data-f="working" aria-pressed="false">شغال</button>
-      <button class="chip" data-f="done" aria-pressed="false">خلص</button>
-    </div>
-  </div>
-
+  <p class="sum" id="dashState"></p>
+  <div class="chips" id="chips" role="group" aria-label="فلترة الوكلاء"></div>
   <ol class="queue" id="queue"></ol>
 
   <section class="sec" id="secTasks">
-    <div class="qhead"><h2>مهامي</h2><span class="rule">من شاشة المهام</span></div>
+    <div class="qhead"><h2>مهامي</h2></div>
     <div class="mini">
-      <span class="big" id="taskCount">0</span>
+      <span class="big" id="taskCountView">0</span>
       <span class="sm">مهمة النهاردة</span>
       <button class="go" id="goTasks" type="button">افتح المهام</button>
     </div>
   </section>
 
   <section class="sec" id="secReminders">
-    <div class="qhead"><h2>التذكيرات</h2><span class="rule">من agents.json</span></div>
+    <div class="qhead"><h2>التذكيرات</h2></div>
     <div class="rem" id="remindersList"></div>
   </section>
 
   <section class="sec" id="secRules">
-    <div class="qhead"><h2>القواعد</h2><span class="rule">اللي كل وكيل لازم يمشي عليها</span></div>
+    <div class="qhead"><h2>القواعد</h2></div>
     <ol class="rules" id="rulesList"></ol>
   </section>
-
 </main>
 
 <nav class="nav">
-  <button id="btnPoses" type="button"><b>غيّر حالتي</b><span id="posesCount">0</span> حالة</button>
+  <button id="btnPoses" type="button"><b>غيّر حالتي</b>الوضعية</button>
   <button id="btnLine" type="button"><b>اكتب سطري</b>سطر الأيجنت</button>
   <button id="btnRouter" type="button"><b>المزامنة</b>GitHub</button>
-  <button id="btnTasks" type="button"><b>المهام</b><span id="taskCount2">0</span> النهاردة</button>
+  <button id="btnTasks" type="button"><b>المهام</b>النهاردة</button>
 </nav>
 
 <!-- شبكة الحالات -->

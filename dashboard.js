@@ -1,25 +1,18 @@
-/* على مزاجك — لوحة الوكلاء (الاتجاه ١: غرفة التحكم)
-   بتقرا agents.json من المخزن المشترك على GitHub وترسم الحالة الحقيقية.
-   مفيش بيانات وهمية: أي حاجة مش موجودة في الملف بتتكتب «مفيش بيانات». */
+/* على مزاجك — لوحة الوكلاء
+   بتقرا agents.json من المخزن المشترك على GitHub. مفيش بيانات وهمية:
+   أي حاجة مش في الملف بتتكتب «مفيش بيانات»، وأي وكيل مش عارفين حالته بيتكتب «مش معروف». */
 
 (function (root) {
   "use strict";
 
   var FILE = "agents.json";
-
-  // الملفات اللي البوابة بتقيسها — الترتيب هو اللي يظهر في الكارت
   var GATE = [
-    ["rules", "القواعد"],
-    ["skills", "المهارات"],
-    ["design", "الديزاين"],
-    ["persona", "الشخصية"],
-    ["library", "المكتبة"],
-    ["plan", "الخطة"]
+    ["rules", "القواعد"], ["skills", "المهارات"], ["design", "الديزاين"],
+    ["persona", "الشخصية"], ["library", "المكتبة"], ["plan", "الخطة"]
   ];
-
-  var STATE_LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
-  var STATE_CLASS = { working: "s-working", idle: "s-idle", blocked: "s-needs", done: "s-done" };
-  var STATE_ITEM = { working: "working", idle: "idle", blocked: "needs", done: "done" };
+  var LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
+  var SCLASS = { working: "s-working", idle: "s-idle", blocked: "s-needs", done: "s-done" };
+  var ICLASS = { working: "working", idle: "idle", blocked: "needs", done: "done" };
   var ORDER = { blocked: 0, idle: 1, working: 2, done: 3, unknown: 4 };
 
   function el(id) { return document.getElementById(id); }
@@ -28,25 +21,23 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-
   function cfg() { try { return root.MFCloud ? root.MFCloud.cfg() : null; } catch (e) { return null; } }
   function ready() { try { return !!(root.MFCloud && root.MFCloud.ready()); } catch (e) { return false; } }
 
   function clock(ts) {
-    if (!ts) return "—";
+    if (!ts) return "";
     var d = new Date(ts);
-    if (isNaN(d.getTime())) return "—";
+    if (isNaN(d.getTime())) return "";
     try { if (root.MF_TZ && root.MF_TZ.clock) return root.MF_TZ.clock(d.getTime()); } catch (e) {}
-    try { return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return "—"; }
+    try { return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
   }
-
   function rel(ts, now) {
     if (!ts) return "";
     var d = new Date(ts);
     if (isNaN(d.getTime())) return "";
-    var mins = Math.round(Math.abs(d.getTime() - now) / 60000);
-    var txt = mins < 1 ? "دلوقتي" : mins < 60 ? mins + " دقيقة" : mins < 1440 ? Math.round(mins / 60) + " ساعة" : Math.round(mins / 1440) + " يوم";
-    return d.getTime() <= now ? "قديم " + txt : "بعد " + txt;
+    var m = Math.round(Math.abs(d.getTime() - now) / 60000);
+    var t = m < 1 ? "دلوقتي" : m < 60 ? m + " دقيقة" : m < 1440 ? Math.round(m / 60) + " ساعة" : Math.round(m / 1440) + " يوم";
+    return d.getTime() <= now ? "فات " + t : "بعد " + t;
   }
 
   function readAgents() {
@@ -63,150 +54,121 @@
       if (res.status === 401 || res.status === 403) return { ok: false, state: "auth", error: "التوكن مرفوض (" + res.status + ")" };
       if (!res.ok) return { ok: false, state: "http", error: "رد " + res.status };
       return res.json().then(function (j) {
-        try {
-          return { ok: true, doc: JSON.parse(root.MFCloud.b64dec(j.content)) };
-        } catch (e) {
-          return { ok: false, state: "bad", error: "الملف مش JSON سليم" };
-        }
+        try { return { ok: true, doc: JSON.parse(root.MFCloud.b64dec(j.content)) }; }
+        catch (e) { return { ok: false, state: "bad", error: "الملف مش JSON سليم" }; }
       });
     }).catch(function (e) {
       return { ok: false, state: "net", error: (e && e.message) || String(e) };
     });
   }
 
-  function setState(html, isError) {
+  function summary(html) {
     var box = el("dashState");
-    if (!box) return;
-    box.innerHTML = html || "";
-    box.hidden = !html;
-    box.style.display = html ? "" : "none";
+    if (box) box.innerHTML = html || "";
+  }
+  function showBody(on) {
+    ["chips", "queue", "secTasks", "secReminders", "secRules"].forEach(function (id) {
+      var n = el(id);
+      if (n) n.style.display = on ? "" : "none";
+    });
   }
 
-  function showMain(on) {
-    ["bento", "qhead"].forEach(function (id) { var n = el(id); if (n) n.hidden = !on; });
-    ["secTasks", "secReminders", "secRules"].forEach(function (id) { var n = el(id); if (n) n.style.display = on ? "" : "none"; });
-    var q = el("queue"); if (q) q.style.display = on ? "" : "none";
-  }
-
-  function gateOf(agent, files) {
+  function gateLine(agent, files) {
+    var permits = {};
+    (agent.permits || []).forEach(function (p) { if (p && p.path) permits[p.path] = p.hash || ""; });
+    if (!Object.keys(permits).length) return null;
     var byPath = {};
     (files || []).forEach(function (f) { if (f && f.path) byPath[f.path] = f.hash || ""; });
-    var permits = {};
-    (agent && agent.permits || []).forEach(function (p) { if (p && p.path) permits[p.path] = p.hash || ""; });
-    var has = Object.keys(permits).length > 0;
-    var cells = GATE.map(function (g) {
-      var path = g[0], label = g[1];
-      if (!has) return null;
-      var need = permits[path];
-      var cur = byPath[path];
-      if (need === undefined) return { label: label, ok: false, why: "مش مسموح" };
-      if (cur === undefined) return { label: label, ok: false, why: "مفيش بصمة للملف" };
-      if (need === cur) return { label: label, ok: true, why: "مقروء" };
-      return { label: label, ok: false, why: "الملف اتغير بعد التصريح" };
+    var ok = 0, missing = [];
+    GATE.forEach(function (g) {
+      var need = permits[g[0]];
+      if (need === undefined) { missing.push(g[1]); return; }
+      if (byPath[g[0]] !== undefined && byPath[g[0]] === need) ok++;
+      else missing.push(g[1]);
     });
-    var okCount = cells.filter(function (c) { return c && c.ok; }).length;
-    return { has: has, cells: cells, ok: okCount, total: has ? GATE.length : 0 };
+    return { ok: ok, total: GATE.length, missing: missing };
   }
 
-  function rowHTML(a, rank, files, now) {
-    var st = a.status && STATE_LABEL[a.status] ? a.status : "unknown";
-    var label = STATE_LABEL[st] || "مش معروف";
-    var cls = STATE_CLASS[st] || "s-unknown";
-    var item = STATE_ITEM[st] || "unknown";
-    var gate = gateOf(a, files);
-
-    var gateHTML = "";
-    if (!gate.has) {
-      gateHTML = '<p class="gate">مفيش تصاريح مسجّلة للوكيل ده في agents.json.</p>';
-    } else {
-      gateHTML = '<p class="gate">البوابة: ' + gate.ok + " من " + gate.total + " ملف مقروء</p>" +
-        '<div class="files">' + gate.cells.map(function (c) {
-          return '<span class="f ' + (c.ok ? "yes" : "no") + '" title="' + esc(c.why) + '"><b>' + esc(c.label) + "</b><i>" + (c.ok ? "✓" : "✗") + "</i></span>";
-        }).join("") + "</div>";
-    }
-
+  function rowHTML(a, files) {
+    var st = a.status && LABEL[a.status] ? a.status : "unknown";
+    var g = gateLine(a, files);
+    var gate = g
+      ? '<p class="gate' + (g.ok < g.total ? " bad" : "") + '">البوابة ' + g.ok + " من " + g.total +
+        (g.missing.length ? " · ناقصه " + esc(g.missing.join("، ")) : "") + "</p>"
+      : "";
     var rep = a.last_report
-      ? '<div class="rep"><b>آخر تقرير · ' + esc(clock(a.last_report_at)) + "</b>" + esc(a.last_report) + "</div>"
-      : '<div class="rep"><b>آخر تقرير</b>مفيش تقرير مسجّل.</div>';
-
-    var acts = "";
-    if (a.report_url) acts += '<a class="btn" href="' + esc(a.report_url) + '" target="_blank" rel="noopener">افتح التقرير</a>';
-    if (acts) acts = '<div class="acts">' + acts + "</div>";
-
-    return '<li class="item ' + item + '" data-state="' + st + '">' +
-      '<button class="line" type="button" aria-expanded="false">' +
-        '<span class="rank">' + rank + "</span>" +
-        '<span class="who"><b>' + esc(a.name || a.id || "وكيل") + "</b><span>" + esc(a.role || "") + "</span></span>" +
-        '<span class="what">' + esc(a.doing || "مفيش تحديث للسطر اللي بيعمله") + "</span>" +
-        '<span class="state ' + cls + '">' + label + "</span>" +
-        '<span class="when">' + esc(a.last_report_at ? clock(a.last_report_at) : "—") + "</span>" +
-        '<span class="caret">▾</span>' +
-      "</button>" +
-      '<div class="detail">' + rep + gateHTML + acts + "</div>" +
-    "</li>";
+      ? "آخر تقرير" + (a.last_report_at ? " · " + esc(clock(a.last_report_at)) : "") + ": " + esc(a.last_report)
+      : "آخر تقرير: لسه";
+    return '<li class="item ' + (ICLASS[st] || "unknown") + '" data-state="' + st + '">' +
+      '<div class="row2">' +
+        '<span class="who"><b>' + esc(a.name || a.id || "وكيل") + "</b>" +
+          (a.role ? "<span>" + esc(a.role) + "</span>" : "") + "</span>" +
+        '<span class="state ' + (SCLASS[st] || "s-unknown") + '">' + (LABEL[st] || "مش معروف") + "</span>" +
+      "</div>" +
+      '<div class="body">' +
+        (a.doing ? '<p class="doing">' + esc(a.doing) + "</p>" : "") +
+        '<p class="rep2">' + rep + "</p>" +
+        gate +
+      "</div></li>";
   }
 
   var current = null;
   var filter = "all";
 
+  function renderChips(agents) {
+    var box = el("chips");
+    if (!box) return;
+    var present = {};
+    agents.forEach(function (a) { present[a.__st] = true; });
+    var order = ["blocked", "idle", "working", "done", "unknown"];
+    if (Object.keys(present).length < 2) { box.innerHTML = ""; return; }
+    var html = '<button class="chip" data-f="all" aria-pressed="' + (filter === "all") + '">الكل</button>';
+    order.forEach(function (k) {
+      if (!present[k]) return;
+      html += '<button class="chip" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + (LABEL[k] || "مش معروف") + "</button>";
+    });
+    box.innerHTML = html;
+  }
+
   function renderQueue() {
     var q = el("queue");
     if (!q || !current) return;
-    var list = (current.agents || []).filter(function (a) { return a && typeof a === "object"; });
-    list.forEach(function (a) { if (!a.status || !STATE_LABEL[a.status]) a.__st = "unknown"; else a.__st = a.status; });
+    var agents = (current.agents || []).filter(function (a) { return a && typeof a === "object"; });
+    agents.forEach(function (a) { a.__st = a.status && LABEL[a.status] ? a.status : "unknown"; });
     function ord(v) { var o = ORDER[v]; return o === undefined ? 4 : o; }
-    list.sort(function (x, y) { return ord(x.__st) - ord(y.__st); });
-    if (filter !== "all") list = list.filter(function (a) { return a.__st === filter; });
-    q.innerHTML = list.map(function (a, i) { return rowHTML(a, i + 1, current.files, Date.now()); }).join("");
-    q.querySelectorAll(".line").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var li = btn.closest(".item");
-        var open = li.hasAttribute("open");
-        li.toggleAttribute("open", !open);
-        btn.setAttribute("aria-expanded", String(!open));
-      });
-    });
-    if (!list.length) {
-      q.innerHTML = '<li class="item"><div class="line"><span class="what">مفيش وكلاء بالحالة دي.</span></div></li>';
-    }
+    agents.sort(function (x, y) { return ord(x.__st) - ord(y.__st); });
+    renderChips(agents);
+    var list = filter === "all" ? agents : agents.filter(function (a) { return a.__st === filter; });
+    q.innerHTML = list.map(function (a) { return rowHTML(a, current.files); }).join("");
   }
 
-  function renderBento(doc, now) {
-    var agents = (doc.agents || []).filter(function (a) { return a && typeof a === "object"; });
-    var count = { working: 0, idle: 0, blocked: 0, done: 0, unknown: 0 };
-    agents.forEach(function (a) { var s = a.status && count[a.status] !== undefined ? a.status : "unknown"; count[s]++; });
-    if (el("kWorking")) el("kWorking").textContent = count.working;
-    if (el("kIdle")) el("kIdle").textContent = count.idle;
-    if (el("kBlocked")) el("kBlocked").textContent = count.blocked;
-    var passed = 0, total = 0;
-    agents.forEach(function (a) {
-      var g = gateOf(a, doc.files);
-      if (!g.has) return;
-      total += g.total;
-      passed += g.ok;
-    });
-    if (el("kGate")) el("kGate").innerHTML = passed + " <small>من " + total + "</small>";
+  function renderSummary(agents) {
+    var c = { working: 0, idle: 0, blocked: 0, done: 0, unknown: 0 };
+    agents.forEach(function (a) { c[a.__st]++; });
+    var parts = [];
+    if (c.working) parts.push("<b>" + c.working + "</b> شغال");
+    if (c.blocked) parts.push("<b>" + c.blocked + "</b> متوقف");
+    if (c.idle) parts.push("<b>" + c.idle + "</b> واقف");
+    if (c.done) parts.push("<b>" + c.done + "</b> خلص");
+    if (c.unknown) parts.push("<b>" + c.unknown + "</b> مش معروف");
+    summary(parts.length ? parts.join(" · ") : "");
   }
 
   function renderReminders(doc, now) {
     var box = el("remindersList");
     if (!box) return;
     var list = (doc.reminders || []).filter(function (r) { return r && r.text; });
-    if (!list.length) {
-      box.innerHTML = '<div class="r"><span class="x">مفيش تذكيرات في agents.json.</span></div>';
-      return;
-    }
+    if (!list.length) { box.innerHTML = '<div class="r"><span class="x">مفيش تذكيرات.</span></div>'; return; }
     list.sort(function (a, b) {
       var ta = a.at ? new Date(a.at).getTime() : 0, tb = b.at ? new Date(b.at).getTime() : 0;
       return (isNaN(ta) ? 0 : ta) - (isNaN(tb) ? 0 : tb);
     });
     box.innerHTML = list.map(function (r) {
       var late = r.at && new Date(r.at).getTime() < now && !r.done;
-      return '<div class="r' + (late ? " late" : "") + (r.done ? " done" : "") + '">' +
-        '<span class="t">' + esc(r.at ? clock(r.at) : "—") + "</span>" +
+      return '<div class="r' + (late ? " late" : "") + '">' +
+        (r.at ? '<span class="t">' + esc(clock(r.at)) + "</span>" : "") +
         '<span class="x">' + esc(r.text) + "</span>" +
-        (r.at ? '<span class="rel">' + esc(rel(r.at, now)) + "</span>" : "") +
-        "</div>";
+        (r.at ? '<span class="t">' + esc(rel(r.at, now)) + "</span>" : "") + "</div>";
     }).join("");
   }
 
@@ -216,46 +178,26 @@
     var list = (doc.rules || []).map(function (r) { return typeof r === "string" ? r : (r && r.text) || ""; }).filter(Boolean);
     box.innerHTML = list.length
       ? list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("")
-      : '<li style="color:var(--dim)">مفيش قواعد مكتوبة في agents.json.</li>';
-  }
-
-  function renderHeader(doc, now) {
-    if (el("stamp")) {
-      el("stamp").innerHTML = doc.updated_at
-        ? "آخر تحديث <b>" + esc(clock(doc.updated_at)) + "</b>"
-        : "آخر تحديث <b>—</b>";
-    }
-    if (el("liveText")) {
-      var mins = doc.updated_at ? (now - new Date(doc.updated_at).getTime()) / 60000 : null;
-      el("liveText").textContent = mins === null ? "مفيش وقت" : mins > 30 ? "قديم" : "محدّث";
-      var live = el("live");
-      if (live) live.style.color = mins !== null && mins > 30 ? "var(--amber)" : "var(--lime)";
-    }
+      : '<li style="color:var(--dim)">مفيش قواعد مكتوبة.</li>';
   }
 
   function refresh() {
     var c = cfg();
     if (!c || !ready()) {
-      showMain(false);
-      setState('<b>المخزن مش متظبط.</b> لوحة الوكلاء بتقرا agents.json من ريبو البيانات، ومحتاجة التوكن واسم الريبو.' +
-        '<button class="go" id="dashOpenSync" type="button">افتح المزامنة</button>');
+      showBody(false);
+      summary('محتاج توكن المخزن عشان يقرا الحالة. <button class="go" id="dashOpenSync" type="button">المزامنة</button>');
       var b = el("dashOpenSync");
       if (b) b.addEventListener("click", function () { var t = el("btnRouter"); if (t) t.click(); });
       return Promise.resolve();
     }
-    setState("بقرا agents.json…");
+    summary("بقرا…");
     return readAgents().then(function (r) {
       if (!r.ok) {
-        showMain(false);
-        if (r.state === "empty") {
-          setState('<b>لسه مفيش بيانات.</b> ملف agents.json مش موجود في الريبو — أول ما يتكتب هتظهر حالة الوكلاء هنا.');
-        } else if (r.state === "auth") {
-          setState('<b>التوكن مرفوض.</b> حدّثه من «المزامنة».<span class="sub">' + esc(r.error || "") + "</span>");
-        } else if (r.state === "net") {
-          setState('<b>مش قادر أوصل للمخزن.</b> اتأكد من النت.<span class="sub">' + esc(r.error || "") + "</span>");
-        } else {
-          setState("<b>مش قادر أقرا الملف.</b><span class=\"sub\">" + esc(r.error || "") + "</span>");
-        }
+        showBody(false);
+        if (r.state === "empty") summary("لسه مفيش بيانات. أول ما الوكلاء يكتبوا حالتهم هتظهر هنا.");
+        else if (r.state === "auth") summary("التوكن مرفوض — حدّثه من المزامنة.");
+        else if (r.state === "net") summary("مش قادر أوصل للمخزن. اتأكد من النت.");
+        else summary("مش قادر أقرا الملف.");
         return;
       }
       var doc = r.doc || {};
@@ -263,51 +205,43 @@
       var now = Date.now();
       var agents = (doc.agents || []).filter(function (a) { return a && typeof a === "object"; });
       if (!agents.length) {
-        showMain(false);
-        setState('<b>لسه مفيش بيانات.</b> الملف موجود بس فيه صفر وكلاء — أول ما وكيل يكتب حالته هتظهر هنا.');
+        showBody(false);
+        summary("لسه مفيش بيانات. الملف موجود بس فيه صفر وكلاء.");
         renderReminders(doc, now);
         renderRules(doc);
-        renderHeader(doc, now);
         return;
       }
-      setState("");
-      showMain(true);
-      renderBento(doc, now);
+      showBody(true);
       renderQueue();
+      var list = (doc.agents || []).filter(function (a) { return a && typeof a === "object"; });
+      list.forEach(function (a) { a.__st = a.status && LABEL[a.status] ? a.status : "unknown"; });
+      renderSummary(list);
       renderReminders(doc, now);
       renderRules(doc);
-      renderHeader(doc, now);
     });
   }
 
-  function bindChips() {
-    var chips = el("chips");
-    if (!chips) return;
-    chips.addEventListener("click", function (ev) {
-      var b = ev.target.closest ? ev.target.closest(".chip") : null;
-      if (!b) return;
-      filter = b.getAttribute("data-f") || "all";
-      chips.querySelectorAll(".chip").forEach(function (c) {
-        c.setAttribute("aria-pressed", String(c === b));
-      });
-      renderQueue();
-    });
-  }
-
-  function syncTaskCount() {
-    var a = el("taskCount"), b = el("taskCount2");
-    var src = el("taskCount");
-    if (b && src) b.textContent = src.textContent;
+  function syncTasks() {
+    var src = el("taskCount"), dst = el("taskCountView");
+    if (src && dst) dst.textContent = src.textContent || "0";
   }
 
   root.MFDash = { refresh: refresh, readAgents: readAgents };
 
   function boot() {
-    bindChips();
-    refresh();
+    var chips = el("chips");
+    if (chips) chips.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".chip") : null;
+      if (!b) return;
+      filter = b.getAttribute("data-f") || "all";
+      renderQueue();
+    });
     var go = el("goTasks");
     if (go) go.addEventListener("click", function () { var t = el("btnTasks"); if (t) t.click(); });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+    refresh();
+    syncTasks();
+    setInterval(syncTasks, 1500);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { refresh(); syncTasks(); } });
     setInterval(function () { if (!document.hidden) refresh(); }, 120000);
   }
 
