@@ -1,10 +1,10 @@
-# ميني فتحي — التطبيق في ٥ خطوات
+# على مزاجك — التطبيق في ٥ خطوات
 
 ده التطبيق الكامل (مش الودجت). لو الودجت اتركب خلاص، ابدأ من خطوة ٢.
 
 1. افتح Scriptable ← علامة + ← الصق كود `MiniFathyApp.js` ← سمّي السكربت `MiniFathyApp` ← دوس ▶ مرة واحدة تشوف الشكل.
 2. في Files ← iCloud Drive ← Scriptable ← MiniFathy: حط `MiniFathyApp.js` و`app-icon-1024.png` (لو مجلدك موجود، بدّل الملفات بس).
-3. افتح Shortcuts ← + ← Add Action ← «Run Script» ← اختار `MiniFathyApp` ← سمّي الاختصار «ميني فتحي».
+3. افتح Shortcuts ← + ← Add Action ← «Run Script» ← اختار `MiniFathyApp` ← سمّي الاختصار «على مزاجك».
 4. في الاختصار: دوس على الأيقونة (⋯) ← Add to Home Screen ← اختار صورة `app-icon-1024.png` ← Add.
 5. الراوتر (اختياري): انسخ `router.example.json` باسم `router.json` في نفس المجلد، وحط IP اللابتوب والبورت. مش عايزه؟ سيبها — الزرار هيقول «الراوتر مش متاح» ومش هيفبرك حاجة.
 

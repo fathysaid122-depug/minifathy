@@ -33,6 +33,8 @@ const FALLBACK_BASES = ["fallback", "_fallback", "default", "_default", "none"];
 const IMAGE_EXT = [".png", ".jpg", ".jpeg", ".webp"];
 const GRAY = "#8E8E93";
 const APP_URL = "scriptable:///run/MiniFathyApp";
+// الاسم اللي بيظهر للمستخدم. اسم الملف في سكريبتابل مش مهم — مفيش أي اعتماد على اسم السكربت.
+const APP_NAME = "على مزاجك";
 const RED = "#FF453A";
 
 // ───────────────────────── منطق خالص (بيتختبر في نود) ─────────────────────────
@@ -923,7 +925,7 @@ function buildWidget(view, poseImage, family) {
   head.centerAlignContent();
   head.spacing = 5;
   head.addSpacer(null); // يزق محتوى الهيدر لليمين
-  const name = head.addText("ميني فتحي");
+  const name = head.addText(APP_NAME);
   name.font = Font.mediumSystemFont(10);
   name.textColor = secondaryText();
   const dot = head.addText("●");
@@ -976,7 +978,7 @@ function renderFatal(err) {
   const w = new ListWidget();
   w.backgroundColor = Color.dynamic(new Color("#FFFFFF"), new Color("#1B1E24"));
   w.setPadding(14, 14, 14, 14);
-  const t1 = w.addText("ميني فتحي — خطأ");
+  const t1 = w.addText(APP_NAME + " — خطأ");
   t1.font = Font.boldSystemFont(15);
   t1.textColor = new Color(RED);
   const t2 = w.addText(truncate(err && err.message ? err.message : String(err), 120));
@@ -984,62 +986,6 @@ function renderFatal(err) {
   t2.textColor = secondaryText();
   t2.lineLimit = 4;
   return w;
-}
-
-// ── المخزن المشترك على GitHub (بديل ملف iCloud) ──
-const MF_GH_REPO = "fathysaid122-depug/minifathy-data";
-const MF_GH_FILE = "state.json";
-const MF_GH_BRANCH = "main";
-
-function mfHeaders() {
-  return {
-    "Authorization": "Bearer " + (Keychain.get("mf_gh_token") || ""),
-    "Accept": "application/vnd.github+json"
-  };
-}
-
-async function mfCloudState() {
-  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
-  const url = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE +
-              "?ref=" + MF_GH_BRANCH + "&t=" + Date.now();
-  const req = new Request(url);
-  req.method = "GET";
-  req.headers = mfHeaders();
-  req.timeoutInterval = 12;
-  try {
-    const j = await req.loadJSON();
-    const text = Data.fromBase64String(String(j.content).replace(/\s/g, "")).toRawString();
-    return { ok: true, raw: text, sha: j.sha };
-  } catch (e) {
-    return { ok: false, error: (e && e.message) || String(e) };
-  }
-}
-
-async function mfCloudWrite(doc) {
-  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
-  const base = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE;
-  let sha = null;
-  const rq = new Request(base + "?ref=" + MF_GH_BRANCH + "&t=" + Date.now());
-  rq.headers = mfHeaders();
-  rq.timeoutInterval = 12;
-  try { const j = await rq.loadJSON(); sha = j.sha; } catch (e) {}
-  const body = {
-    message: "ميني فتحي: تحديث من الودجت",
-    content: Data.fromString(JSON.stringify(doc)).toBase64String(),
-    branch: MF_GH_BRANCH
-  };
-  if (sha) body.sha = sha;
-  const req = new Request(base);
-  req.method = "PUT";
-  req.headers = Object.assign({ "Content-Type": "application/json" }, mfHeaders());
-  req.body = JSON.stringify(body);
-  req.timeoutInterval = 15;
-  try {
-    const j = await req.loadJSON();
-    return { ok: true, sha: (j.content && j.content.sha) || null };
-  } catch (e) {
-    return { ok: false, error: (e && e.message) || String(e) };
-  }
 }
 
 async function main() {
@@ -1054,9 +1000,6 @@ async function main() {
   }
 
   const found = await findState();
-  const cloud = await mfCloudState();
-  if (cloud.ok) { found.raw = cloud.raw; found.src = "cloud"; }
-  else if (!found.raw) { found.error = cloud.error; }
   const index = found.fm ? await readPoseIndex(found.fm, found.dir) : { names: [], fallback: null, meta: {} };
   const view = analyze(found.raw, Date.now(), found.error, index);
   let poseImage = null;
@@ -1084,7 +1027,7 @@ async function main() {
 
     if (view.kind === "missing" || view.kind === "broken" || view.poseMissing) {
       const a = new Alert();
-      a.title = view.kind === "missing" || view.kind === "broken" ? "ميني فتحي — الحالة مش مقروءة" : "ميني فتحي — الصورة مش موجودة";
+      a.title = view.kind === "missing" || view.kind === "broken" ? APP_NAME + " — الحالة مش مقروءة" : APP_NAME + " — الصورة مش موجودة";
       a.message =
         view.line +
         "\n\nالحالة: " + (view.state || "-") +

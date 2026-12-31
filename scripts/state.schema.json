@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://minifathy.local/state.schema.json",
   "title": "MiniFathy state",
-  "description": "ملف حالة ميني فتحي. الودجت بيقراه ويعرضه. write_state.py أو أتمتة Shortcuts بيكتبوه. اسم الحالة = اسم ملف الصورة في poses/ من غير الامتداد.",
+  "description": "ملف حالة على مزاجك. الودجت بيقراه ويعرضه. write_state.py أو أتمتة Shortcuts بيكتبوه. اسم الحالة = اسم ملف الصورة في poses/ من غير الامتداد.",
   "type": "object",
   "additionalProperties": false,
   "required": ["state", "line", "updated_at", "expires_in_minutes", "priority"],

@@ -1,4 +1,4 @@
-// MiniFathyApp.js — تطبيق ميني فتحي جوه Scriptable
+// MiniFathyApp.js — تطبيق «على مزاجك» جوه Scriptable
 //
 // بيفتح WebView ملء الشاشة: الصورة + الحالة + سطر الأيجنت + وقت آخر تحديث،
 // وتحتهم ٣ أزرار: «غيّر حالتي»، «اسأل الأيجنت»، «اللابتوب».
@@ -23,7 +23,9 @@ const APP = (function () {
   const INBOX_FILE = "inbox.json";
   const ROUTER_FILE = "router.json";
   const SCHEME = "mfathy://";
-  const APP_VERSION = "1.5.0";
+  const APP_VERSION = "1.6.0";
+  // الاسم الظاهر بس. اسم الملف والسكربت زي ما هو عشان اللينكات والتركيب ميتبوظوش.
+  const APP_NAME = "على مزاجك";
   const SITE_BASE = "https://fathysaid122-depug.github.io/minifathy";
   const REMOTE_POSES = SITE_BASE + "/poses/poses.json";
   const CACHE_FILE = ".poses-cache.json";
@@ -396,7 +398,7 @@ const APP = (function () {
       label: hit.label,
       status: hit.status,
       agent: "فتحي",
-      source: "تطبيق ميني فتحي",
+      source: "تطبيق على مزاجك",
     };
     // السؤال لسه موجود لحد ما الأيجنت يرد — مش بنمسحه لما الحالة تتغير.
     if (typeof p.question === "string" && p.question.trim()) {
@@ -521,7 +523,7 @@ const APP = (function () {
       '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
       '<meta name="color-scheme" content="dark">' +
       '<meta name="mf-version" content="' + esc(APP_VERSION) + '">' +
-      "<title>ميني فتحي</title>" +
+      "<title>" + APP_NAME + "</title>" +
       "<style>" + CSS + "</style>" +
       "</head><body>" +
       '<div class="app" id="app" style="--c:' + esc(color) + '">' +
@@ -1192,7 +1194,7 @@ if (typeof module !== "undefined" && module.exports) {
 } else {
   APP.main().catch(function (err) {
     const a = new Alert();
-    a.title = "ميني فتحي وقف";
+    a.title = APP_NAME + " وقف";
     a.message =
       "حصلت مشكلة والتطبيق مش قادر يكمل.\n\n" +
       "جرّب تحدّث السكربت من اللينك، وبعدين شغّله تاني.\n\n" +
