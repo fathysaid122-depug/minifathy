@@ -1,7 +1,7 @@
 // MiniFathyApp.js — تطبيق ميني فتحي جوه Scriptable
 //
-// بيفتح WebView ملء الشاشة: الصورة + الحالة + سطر الوكيل + وقت آخر تحديث،
-// وتحتهم ٣ أزرار: «غيّر حالتي»، «اسأل الأيجنت»، «الراوتر».
+// بيفتح WebView ملء الشاشة: الصورة + الحالة + سطر الأيجنت + وقت آخر تحديث،
+// وتحتهم ٣ أزرار: «غيّر حالتي»، «اسأل الأيجنت»، «اللابتوب».
 //
 // إزاي الصفحة بتكلم Scriptable: WebView مبيسمحش للصفحة تنادي كود Scriptable
 // مباشرة. الطريقة الوحيدة الشغالة هي إن الصفحة تعمل navigate لمخطّط مخصص
@@ -23,7 +23,7 @@ const APP = (function () {
   const INBOX_FILE = "inbox.json";
   const ROUTER_FILE = "router.json";
   const SCHEME = "mfathy://";
-  const APP_VERSION = "1.3.0";
+  const APP_VERSION = "1.4.0";
   const SITE_BASE = "https://fathysaid122-depug.github.io/minifathy";
   const REMOTE_POSES = SITE_BASE + "/poses/poses.json";
   const CACHE_FILE = ".poses-cache.json";
@@ -90,16 +90,32 @@ const APP = (function () {
     return two(date.getHours()) + ":" + two(date.getMinutes());
   }
 
-  // عمر الحالة بالكلام المصري. الأرقام عربية-هندية زي باقي التطبيق.
+  // أرقام عربية-هندية زي باقي التطبيق.
+  function ar(n) {
+    const digits = "٠١٢٣٤٥٦٧٨٩";
+    return String(n).replace(/[0-9]/g, function (d) {
+      return digits.charAt(Number(d));
+    });
+  }
+
+  // كلمة الجمع الصح: ١ مفرد، ٢ مثنى، ٣-١٠ جمع، ١١+ مفرد.
+  function arabicCount(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return ar(n) + " " + few;
+    return ar(n) + " " + many;
+  }
+
+  // عمر الحالة بالكلام المصري: «من ٥ دقايق» · «من ساعتين» · «من ٣ أيام».
   function formatAge(ms) {
-    if (!Number.isFinite(ms) || ms < 0) return "وقت غريب";
+    if (!Number.isFinite(ms) || ms < 0) return "وقت التحديث مش مظبوط";
     const m = Math.floor(ms / 60000);
     if (m < 1) return "دلوقتي";
-    if (m < 60) return "من " + m + " دقيقة";
+    if (m < 60) return "من " + arabicCount(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
     const h = Math.floor(m / 60);
-    if (h < 24) return "من " + h + " ساعة";
+    if (h < 24) return "من " + arabicCount(h, "ساعة", "ساعتين", "ساعات", "ساعة");
     const d = Math.floor(h / 24);
-    return "من " + d + " يوم";
+    return "من " + arabicCount(d, "يوم", "يومين", "أيام", "يوم");
   }
 
   function parseIso(value) {
@@ -222,9 +238,9 @@ const APP = (function () {
     if (list.length === 0) {
       return Object.assign({}, base, {
         kind: "no-poses",
-        label: "مفيش وضعيات",
-        line: "مجلد poses فاضي — حط الصور جواه",
-        note: "مفيش ولا صورة في poses/",
+        label: "مفيش حالات",
+        line: "مفيش صور حالات على الجهاز",
+        note: "الحل: حط صور الحالات في مجلد poses",
         poseFile: fbFile,
         poseSrc: imageBase + fbFile,
       });
@@ -235,8 +251,8 @@ const APP = (function () {
         kind: "missing",
         poseFile: fbFile,
         poseSrc: imageBase + fbFile,
-        line: o.error ? "مش قادر أقرا الملف: " + truncate(o.error, 60) : "لسه مفيش state.json",
-        note: o.error ? "خطأ قراءة" : "الملف مش موجود",
+        line: o.error ? "مش قادر أقرا الحالة" : "لسه مفيش حالة متسجلة",
+        note: o.error ? "جرّب تقفل التطبيق وتفتحه تاني" : "الحل: اختار حالة من التطبيق عشان تبدأ",
       });
     }
 
@@ -247,16 +263,16 @@ const APP = (function () {
       return Object.assign({}, base, {
         kind: "bad-json",
         label: "الحالة مش مقروءة",
-        line: "state.json فيه غلط في الصيغة",
-        note: "JSON بايظ",
+        line: "ملف الحالة فيه غلط في الصيغة",
+        note: "الحل: اختار حالة من التطبيق من جديد",
       });
     }
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       return Object.assign({}, base, {
         kind: "bad-json",
         label: "الحالة مش مقروءة",
-        line: "state.json مش كائن JSON",
-        note: "صيغة غلط",
+        line: "ملف الحالة مش مكتوب صح",
+        note: "الحل: اختار حالة من التطبيق من جديد",
       });
     }
 
@@ -265,8 +281,8 @@ const APP = (function () {
       return Object.assign({}, base, {
         kind: "no-state",
         label: "الحالة ناقصة",
-        line: "مفيش اسم حالة في state.json",
-        note: "الحقل state فاضي",
+        line: "مفيش اسم حالة في الملف",
+        note: "الحل: اختار حالة من التطبيق",
       });
     }
 
@@ -289,7 +305,7 @@ const APP = (function () {
     const future = updated ? now - updated.getTime() < -5 * 60 * 1000 : false;
     const stale = ageMs === null || future || ageMs > safeExpires * 60000;
 
-    const line = data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الوكيل";
+    const line = data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الأيجنت";
 
     let poseFile = "";
     let poseMissing = false;
@@ -308,12 +324,12 @@ const APP = (function () {
       status: metaStatus,
       color: stale ? STATUS_COLORS.idle : statusColor(metaStatus),
       dot: stale ? STATUS_COLORS.idle : statusColor(metaStatus),
-      timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت مش معروف",
+      timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت التحديث مش معروف",
       ageText: ageMs === null ? "" : formatAge(ageMs),
       poseFile: poseFile,
       poseSrc: poseFile ? imageBase + poseFile : "",
       poseMissing: poseMissing,
-      note: poseMissing ? "مفيش صورة للوضعية دي — دي البديلة" : future ? "الوقت في المستقبل" : "",
+      note: poseMissing ? "مفيش صورة للحالة دي — دي البديلة" : future ? "وقت التحديث مش مظبوط" : "",
       stale: stale,
       posesCount: list.length,
       updatedAt: data.updated_at || "",
@@ -355,7 +371,7 @@ const APP = (function () {
     const hit = list.filter(function (p) {
       return p.key === poseKey;
     })[0];
-    if (!hit) return { ok: false, error: "الوضعية مش موجودة: " + truncate(poseKey, 40) };
+    if (!hit) return { ok: false, error: "الحالة مش موجودة: " + truncate(poseKey, 40) };
     const p = prev && typeof prev === "object" && !Array.isArray(prev) ? prev : {};
     const iso = typeof isoFn === "function" ? isoFn : function (d) {
       return d.toISOString();
@@ -416,10 +432,10 @@ const APP = (function () {
     return arr.slice(Math.max(0, arr.length - cap));
   }
 
-  // إعدادات الراوتر. مفيش إعدادات = مفيش راوتر، ومنقولها صريح.
+  // إعدادات اللابتوب. مفيش إعدادات = مفيش اتصال، ومنقولها صريح.
   function routerRequest(cfg) {
     if (!cfg || typeof cfg !== "object" || Array.isArray(cfg)) {
-      return { ok: false, error: "مفيش router.json — الراوتر مش متاح" };
+      return { ok: false, error: "مفيش إعدادات لللابتوب (router.json)" };
     }
     const host = String(cfg.host || "").trim();
     if (!host) return { ok: false, error: "مفيش host في router.json" };
@@ -439,13 +455,13 @@ const APP = (function () {
   }
 
   function routerResultText(status, body, error) {
-    if (error) return "الراوتر مش متاح · " + truncate(error, 80);
-    if (!Number.isFinite(status) || status <= 0) return "الراوتر مش متاح";
+    if (error) return "اللابتوب مش متاح · " + truncate(error, 80);
+    if (!Number.isFinite(status) || status <= 0) return "اللابتوب مش متاح";
     if (status >= 200 && status < 300) {
       const t = truncate(String(body || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), 120);
-      return "الراوتر رد (" + status + ")" + (t ? " · " + t : "");
+      return "اللابتوب رد (" + ar(status) + ")" + (t ? " · " + t : "");
     }
-    return "الراوتر رد بكود " + status;
+    return "اللابتوب رد بكود " + ar(status);
   }
 
   // ───────────────────────── HTML ─────────────────────────
@@ -454,7 +470,7 @@ const APP = (function () {
     const list = Array.isArray(poses) ? poses : [];
     const base = typeof imageBase === "string" ? imageBase : POSES_DIR + "/";
     if (!list.length) {
-      return '<p class="empty">مفيش وضعيات في poses/ — حط الصور جواه وبعدين افتح التطبيق تاني.</p>';
+      return '<p class="empty">مفيش حالات — ملف poses.json مش موجود أو فاضي.</p>';
     }
     let out = '<div class="grid">';
     for (let i = 0; i < list.length; i++) {
@@ -501,29 +517,29 @@ const APP = (function () {
       stateLine +
       "</main>" +
       '<nav class="bar">' +
-      '<button class="btn" onclick="openSheet(\'poses\')"><b>غيّر حالتي</b><small>' + esc(String((poses || []).length)) + " وضعية</small></button>" +
-      '<button class="btn" onclick="openSheet(\'ask\')"><b>اسأل الأيجنت</b><small>سطر واحد</small></button>' +
-      '<button class="btn" onclick="probeRouter()"><b>الراوتر</b><small>الشبكة المحلية</small></button>' +
+      '<button class="btn" onclick="openSheet(\'poses\')"><b>غيّر حالتي</b><small>' + ar((poses || []).length) + " حالة</small></button>" +
+      '<button class="btn" onclick="openSheet(\'ask\')"><b>اسأل الأيجنت</b><small>لحد ٣٠٠ حرف</small></button>' +
+      '<button class="btn" onclick="probeRouter()"><b>اللابتوب</b><small>على نفس الواي فاي</small></button>' +
       "</nav>" +
       "</div>" +
 
       '<div class="sheet" id="sheet-poses" aria-hidden="true">' +
-      '<div class="sheethead"><span>اختار وضعيتك</span><button class="x" onclick="closeSheet(\'poses\')">تم</button></div>' +
+      '<div class="sheethead"><span>اختار حالتك</span><button class="x" onclick="closeSheet(\'poses\')">تم</button></div>' +
       '<div class="sheetbody">' + buildGridHTML(poses, o.imageBase) + "</div></div>" +
 
       '<div class="sheet" id="sheet-ask" aria-hidden="true">' +
       '<div class="sheethead"><span>اسأل الأيجنت</span><button class="x" onclick="closeSheet(\'ask\')">إلغاء</button></div>' +
       '<div class="sheetbody">' +
-      '<p class="hint">السطر بيروح لملف الحالة، والأيجنت بيقراه في النبضة الجاية. مش شات لحظي.</p>' +
+      '<p class="hint">السطر بيروح لملف الحالة. الأيجنت بيقراه في أول مرة يشيّك بعدها — مش شات لحظي.</p>' +
       '<textarea id="askText" maxlength="300" rows="4" placeholder="اكتب سؤالك هنا…"></textarea>' +
       '<button class="send" onclick="sendAsk()">ابعته</button>' +
-      '<p class="hint small" id="askCount">0 / 300</p>' +
+      '<p class="hint small" id="askCount">٠ / ٣٠٠</p>' +
       "</div></div>" +
 
       '<div class="sheet" id="sheet-router" aria-hidden="true">' +
-      '<div class="sheethead"><span>الراوتر</span><button class="x" onclick="closeSheet(\'router\')">تم</button></div>' +
+      '<div class="sheethead"><span>اللابتوب</span><button class="x" onclick="closeSheet(\'router\')">تم</button></div>' +
       '<div class="sheetbody">' +
-      '<p class="hint">بيحاول يكلم الراوتر على اللابتوب في الشبكة المحلية. لو مش لاقيه، بيقول.</p>' +
+      '<p class="hint">بيحاول يكلم موزّع المهام على اللابتوب في نفس الشبكة. لو مش لاقيه، بيقول صريح.</p>' +
       '<p class="rstate" id="routerState">لسه مجرّبناش</p>' +
       '<button class="send" onclick="probeRouter()">جرّب تاني</button>' +
       "</div></div>" +
@@ -610,32 +626,39 @@ const APP = (function () {
     "function openSheet(n){q('sheet-'+n).classList.add('open')}",
     "function closeSheet(n){q('sheet-'+n).classList.remove('open')}",
     "function nav(u){window.location.href=u}",
-    // فتحي داس على وضعية: الصفحة تتغيّر فورًا، وبعدين الكود يكتب الملف.
+    // فتحي داس على حالة: بنستنى تأكيد الحفظ قبل أي تغيير على الشاشة.
+    // الشاشة مبتتغيّرش غير لما الملف يتكتب فعلاً.
     "function pick(el){var k=el.getAttribute('data-key');",
     "var img=el.querySelector('img');var cap=el.querySelector('.cap');",
     "var lab=el.getAttribute('data-label')||cap.textContent;",
-    "if(img){var p=q('pose');if(p){p.src=img.src;p.classList.remove('miss')}}",
-    "q('label').textContent=lab;q('line').textContent='اتغيّرت من التطبيق';",
-    "closeSheet('poses');toast('غيّرت الحالة لـ '+lab);",
+    "window.__pending={src:(img?img.src:''),label:lab};",
+    "closeSheet('poses');q('status').textContent='بتحفظ…';",
     "nav('mfathy://pose?name='+encodeURIComponent(k))}",
     "function sendAsk(){var t=q('askText').value.trim();",
     "if(!t){toast('اكتب حاجة الأول');return}",
-    "q('askText').value='';q('askCount').textContent='0 / 300';closeSheet('ask');",
-    "toast('اتبعت للأيجنت');nav('mfathy://ask?text='+encodeURIComponent(t))}",
+    "q('askText').value='';q('askCount').textContent='٠ / ٣٠٠';closeSheet('ask');",
+    "q('status').textContent='بتحفظ…';",
+    "nav('mfathy://ask?text='+encodeURIComponent(t))}",
     "function probeRouter(){openSheet('router');q('routerState').textContent='بجرّب…';nav('mfathy://router')}",
     "function routerResult(t){q('routerState').textContent=t}",
     // بينده من Scriptable بعد ما يكتب الملف: بيأكّد أو بيصحّح.
     "window.updateUI=function(p){try{",
-    "if(p.label)q('label').textContent=p.label;",
+    "var pend=window.__pending;",
+    // التغيير بيتم هنا بس — بعد ما الكود يقول إن الحفظ نجح.
+    "if(p.ok&&pend){var pi=q('pose');if(pi&&pend.src){pi.src=pend.src;pi.classList.remove('miss')}",
+    "if(pend.label)q('label').textContent=pend.label;}",
+    "if(p.ok&&p.label)q('label').textContent=p.label;",
     "if(p.line)q('line').textContent=p.line;",
     "if(p.timeText)q('time').textContent=p.timeText;",
     "if(p.color){document.getElementById('app').style.setProperty('--c',p.color);}",
-    "if(p.poseFile){var p2=q('pose');if(p2){p2.src='poses/'+p.poseFile;p2.classList.remove('miss')}}",
     "if(p.note){var n=q('poseNote');n.textContent=p.note;n.style.display='block'}",
     "if(p.toast)toast(p.toast);",
-    "if(p.error)toast(p.error);",
+    "else if(p.error)toast(p.error);",
+    "if(q('status'))q('status').textContent='';",
+    "window.__pending=null;",
     "}catch(e){}}",
-    "var ta=q('askText');if(ta){ta.addEventListener('input',function(){q('askCount').textContent=ta.value.length+' / 300'})}",
+    "function ard(n){var d='٠١٢٣٤٥٦٧٨٩';return String(n).replace(/[0-9]/g,function(c){return d.charAt(Number(c))})}",
+    "var ta=q('askText');if(ta){ta.addEventListener('input',function(){q('askCount').textContent=ard(ta.value.length)+' / ٣٠٠'})}",
   ].join("\n");
 
   // ───────────────────────── قراءة وكتابة على الجهاز ─────────────────────────
@@ -803,7 +826,7 @@ const APP = (function () {
 
   function fetchJson(url, timeoutSec) {
     // بيرجع {data} أو {error}. مفيش نت = خطأ واضح، مش استثناء بيكسر التطبيق.
-    if (typeof Request !== "function") return Promise.resolve({ error: "Request مش متاح" });
+    if (typeof Request !== "function") return Promise.resolve({ error: "الشبكة مش متاحة" });
     return new Promise(function (resolve) {
       let done = false;
       const finish = function (v) {
@@ -821,7 +844,7 @@ const APP = (function () {
             try {
               finish({ data: JSON.parse(text), raw: text });
             } catch (e) {
-              finish({ error: "JSON بايظ من الموقع" });
+              finish({ error: "رد الموقع مش مفهوم" });
             }
           })
           .catch(function (e) {
@@ -985,8 +1008,9 @@ const APP = (function () {
           // مفيش مجلد على الجهاز؟ نعرض بس، ونقول ليه مش بنكتب.
           if (!data.found || !data.found.fm) {
             push({
-              error: "مفيش مجلد MiniFathy على الجهاز — العرض شغال، والكتابة لأ",
-              toast: "مش قادر أكتب: مفيش مجلد MiniFathy",
+              ok: false,
+              error: "مش قادر أكتب الحالة",
+              toast: "مفيش مكان أكتب فيه على الجهاز — الحالة متغيرتش",
             });
             return;
           }
@@ -994,18 +1018,19 @@ const APP = (function () {
         if (cb.action === "pose") {
           const built = buildStateForPose(cb.params.name, data.poses, data.stateObj, Date.now(), isoLocal);
           if (!built.ok) {
-            push({ error: built.error, toast: built.error });
+            push({ ok: false, error: built.error, toast: built.error });
             return;
           }
           try {
             writeJsonAtomic(data.found.fm, data.found.dir, STATE_FILE, built.state);
           } catch (e) {
-            push({ error: "الكتابة فشلت", toast: "الكتابة فشلت — الحالة متغيرتش" });
+            push({ ok: false, error: "الكتابة فشلت", toast: "الكتابة فشلت — الحالة متغيرتش" });
             return;
           }
           data.stateObj = built.state;
           const v2 = resolveView(JSON.stringify(built.state), Date.now(), data.poses, {});
           push({
+            ok: true,
             label: v2.label,
             line: v2.line,
             timeText: v2.timeText,
@@ -1016,7 +1041,7 @@ const APP = (function () {
         } else if (cb.action === "ask") {
           const built = buildAskUpdate(cb.params.text, data.poses, data.stateObj, Date.now(), isoLocal);
           if (!built.ok) {
-            push({ error: built.error, toast: built.error });
+            push({ ok: false, error: built.error, toast: built.error });
             return;
           }
           try {
@@ -1029,11 +1054,16 @@ const APP = (function () {
             }, 50);
             writeJsonAtomic(data.found.fm, data.found.dir, INBOX_FILE, { items: list });
           } catch (e) {
-            push({ error: "الكتابة فشلت", toast: "الكتابة فشلت — السؤال متبعتش" });
+            push({ ok: false, error: "الكتابة فشلت", toast: "الكتابة فشلت — السؤال متبعتش" });
             return;
           }
           data.stateObj = built.state;
-          push({ line: built.state.line, timeText: formatClock(new Date()) + " · دلوقتي", toast: "السؤال اتكتب · الأيجنت بيقراه في النبضة الجاية" });
+          push({
+            ok: true,
+            line: built.state.line,
+            timeText: formatClock(new Date()) + " · دلوقتي",
+            toast: "السطر اتحفظ · الأيجنت بيقراه في أول مرة يشيّك بعدها",
+          });
         } else if (cb.action === "router") {
           const cfg = readJsonFile(data.found.fm, data.found.fm.joinPath(data.found.dir, ROUTER_FILE));
           const req = routerRequest(cfg.data);
@@ -1053,6 +1083,9 @@ const APP = (function () {
           }
           wv.evaluateJavaScript("routerResult(" + JSON.stringify(text) + ")").catch(function () {});
         }
+      } catch (e) {
+        // أي حاجة وقعت في النص: الشاشة متفضلش واقفة على «بتحفظ…».
+        push({ ok: false, error: "حصلت مشكلة", toast: "حصلت مشكلة — الحالة متغيّرتش" });
       } finally {
         busy = false;
       }
@@ -1137,8 +1170,12 @@ if (typeof module !== "undefined" && module.exports) {
 } else {
   APP.main().catch(function (err) {
     const a = new Alert();
-    a.title = "ميني فتحي — مشكلة";
-    a.message = err && err.message ? err.message : String(err);
+    a.title = "ميني فتحي وقف";
+    a.message =
+      "حصلت مشكلة والتطبيق مش قادر يكمل.\n\n" +
+      "جرّب تحدّث السكربت من اللينك، وبعدين شغّله تاني.\n\n" +
+      "التفاصيل: " +
+      (err && err.message ? err.message : String(err));
     a.addAction("تمام");
     a.present();
   });
