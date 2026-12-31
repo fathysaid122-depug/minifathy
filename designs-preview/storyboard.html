@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الستوري بورد الكامل · الحالات والاستيكرات والوضعيات</title>
+<style>
+  :root{
+    --bg:#0c0b11; --panel:#15131d; --panel2:#1b1826; --line:#2a2638; --ink:#f3f0fb; --dim:#a09ab8;
+    --lime:#c6f24e; --violet:#8b5cf6; --cyan:#38e8d0; --amber:#ffb340; --red:#ff6b84;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.6;
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  }
+  h1,h2,h3,.num{font-family:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+  .top{background:#151226; border-bottom:1px solid #302a48; font-size:11.5px; color:#cfc9ea; padding:8px 14px}
+  .top b{color:var(--lime)}
+  header{padding:30px 0 18px; border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px; font-size:clamp(24px,4vw,34px); letter-spacing:-.4px}
+  header p{margin:0; color:var(--dim); max-width:720px; font-size:13.5px}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11.5px; color:var(--dim)}
+  .legend b{color:var(--ink); font-weight:600}
+
+  section{margin-top:26px}
+  h2{font-size:17px; margin:0 0 4px; display:flex; align-items:baseline; gap:9px}
+  h2 small{font-family:"Noto Sans Arabic",sans-serif; font-size:11.5px; color:var(--dim); font-weight:400}
+  .sub{color:var(--dim); font-size:12.5px; margin:0 0 14px; max-width:760px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(268px,1fr)); gap:10px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 13px;
+    display:flex; flex-direction:column; gap:8px; position:relative;
+  }
+  .card .head{display:flex; align-items:center; gap:9px}
+  .card .idx{
+    width:22px; height:22px; border-radius:6px; background:#221d33; color:#bdb4dd;
+    display:grid; place-items:center; font-size:11px; font-weight:700; flex:0 0 auto;
+  }
+  .card h3{margin:0; font-size:13.5px; font-weight:700; flex:1 1 auto}
+  .emo{font-size:30px; line-height:1; text-align:center; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px 0 10px}
+  .line{font-size:13px; text-align:center; color:#e6e1f7; background:#100e18; border-radius:9px; padding:7px 9px; border:1px solid #221e33}
+  .line span{display:block; font-size:10px; color:var(--dim); margin-top:2px}
+  .kv{display:flex; gap:7px; font-size:11.5px; align-items:flex-start}
+  .kv b{color:var(--dim); font-weight:600; flex:0 0 74px}
+  .kv span{color:#d8d2ee}
+  .posechip{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px; color:#cfc9ea;
+    border:1px solid var(--line); border-radius:999px; padding:2px 8px; background:#12101a;
+    font-family:"Noto Sans Arabic",sans-serif;
+  }
+  .posechip i{width:5px; height:5px; border-radius:50%; background:var(--violet)}
+  .card[data-src="agent"]{border-color:#2c3f2a}
+  .card[data-src="calendar"]{border-color:#2a3a4a}
+  .card[data-src="time"]{border-color:#3a3350}
+  .card[data-src="none"]{border-style:dashed; border-color:#4a3340}
+
+  /* الوضعيات */
+  .poses{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px}
+  .pose{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .pose .img{
+    background:
+      linear-gradient(180deg,#1a1727,#12101a);
+    height:130px; display:grid; place-items:center; position:relative; overflow:hidden;
+  }
+  .pose img{max-height:126px; max-width:100%; object-fit:contain; display:block}
+  .pose .img .ph{
+    position:absolute; inset:0; display:none; place-items:center; text-align:center;
+    font-size:10.5px; color:var(--dim); padding:10px;
+  }
+  .pose .img.missing .ph{display:grid}
+  .pose .img.missing img{display:none}
+  .pose .cap{padding:7px 9px; border-top:1px solid var(--line)}
+  .pose .cap b{display:block; font-size:11.5px; font-family:"Noto Sans Arabic",sans-serif}
+  .pose .cap span{font-size:10.5px; color:var(--dim); display:block; margin-top:1px}
+
+  table{width:100%; border-collapse:collapse; font-size:12px; margin-top:6px}
+  th,td{padding:7px 8px; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}
+  thead th{color:var(--dim); font-weight:600; font-size:11px; border-bottom:1px solid #3a3450}
+  tbody tr:hover{background:#151320}
+  td.e{font-size:16px; text-align:center}
+
+  .rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px}
+  .rule{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 13px}
+  .rule b{display:block; font-size:12.5px; margin-bottom:3px}
+  .rule span{font-size:11.5px; color:var(--dim)}
+
+  .no{background:#1a1016; border:1px solid #4a2230; border-radius:12px; padding:13px 15px; margin-top:10px}
+  .no h3{margin:0 0 6px; font-size:13.5px; color:#ffb9c7}
+  .no ul{margin:0; padding-inline-start:18px; font-size:12.5px; color:#e3c6ce}
+  .no li{margin-bottom:4px}
+
+  footer{margin-top:28px; padding:18px 0 40px; border-top:1px solid var(--line); color:var(--dim); font-size:11.5px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <b>مرجع تصميم</b> · الستوري بورد مش شاشة من المنتج، ده الجدول اللي الشاشات بتاخد منه. الأسماء والأرقام أمثلة.
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>الستوري بورد الكامل</h1>
+    <p>كل حالة ممكنة: الإيموجي، والسطر اللي تحته، والوضعية اللي بيقفها، ومين بيكتب الحالة، والبديل لو مفيش بيانات. تحت الجدول: الوضعيات الـ١٢ اللي موجودة فعلًا في مجلد <code>poses</code>، وقواعد الحالة، واللي مش ممكن.</p>
+    <div class="legend">
+      <span><b>١٤</b> حالة</span>
+      <span><b>١٢</b> وضعية × ٣ زوايا</span>
+      <span><b>٤</b> مصادر: وكيل · كالندر · وقت · مفيش</span>
+      <span>السطر الأطول <b id="maxlen">—</b> حرف</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>الحالات <small>من ١ لـ١٤، مفيش حالة زيادة ومفيش حالة ناقصة</small></h2>
+    <p class="sub">كل بطاقة بتقول: الحالة، الإيموجي، السطر اللي يظهر تحت الإيموجي، الوضعية، مصدر الحالة، والبديل لو البيانات مش موجودة. اللون على جنب البطاقة معناه مصدر الحالة.</p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>الوضعيات في المهام <small>الـ١٢ اللي موجودين فعلًا، وكل واحدة بتستخدم في إيه</small></h2>
+    <p class="sub">الصور بتحمّل من مجلد <code>poses</code> على الموقع الحالي. لو الصورة مش محمّلة، البطاقة بتقول كده بدل ما تبان فاضية. كل وضعية ليها ٣ زوايا: أمامي، ربع، وجانبي.</p>
+    <div class="poses" id="poses"></div>
+    <table>
+      <thead><tr><th>الوضعية</th><th>الحالات اللي تستخدمها</th><th>لما تكون في مهمة</th></tr></thead>
+      <tbody>
+        <tr><td>front-code</td><td>١ بيشتغل، ١٢ خطأ</td><td>بيكتب كود، أو بيفك خطأ في اختبار</td></tr>
+        <tr><td>front-laptop</td><td>١ بيشتغل، ١٣ بيسلّم</td><td>قاعد على اللابتوب بيراجع أو بيجهّز ملف</td></tr>
+        <tr><td>front-openlaptop</td><td>١ بيشتغل، ٢ بيراجع</td><td>فاتح الملفات ومقارن بينهم</td></tr>
+        <tr><td>front-study</td><td>٨ محاضرة</td><td>مذاكرة أو محاضرة، والودجت بيعرض اسم المادة</td></tr>
+        <tr><td>front-thinking</td><td>٢ بيراجع، ١٠ راحة</td><td>بيفكر أو بيراجع. مفيش وضعية نوم، فبتستخدم دي</td></tr>
+        <tr><td>front-ask</td><td>٣ مستني قرارك، ٤ واقف</td><td>واقف على سؤال، والودجت بيعرض السؤال</td></tr>
+        <tr><td>front-point</td><td>٩ في الطريق، ٣ مستني قرارك</td><td>بيشاور على حاجة أو واقف مستني</td></tr>
+        <tr><td>front-explain</td><td>١٣ بيسلّم</td><td>بيشرح أو بيسلّم شغل</td></tr>
+        <tr><td>front-surprised</td><td>٤ واقف، ١١ قرارات متراكمة، ١٢ خطأ</td><td>حاجة وقفت أو غلطت</td></tr>
+        <tr><td>front-laugh</td><td>٦ مفيش شغل، ١٤ وقت شخصي</td><td>وقت فاضي، من غير ضغط</td></tr>
+        <tr><td>front-thumbsup</td><td>٥ خلص</td><td>خلص مهمة</td></tr>
+        <tr><td>front-football</td><td>١٤ وقت شخصي</td><td>وقت شخصي أو رياضة</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>قواعد الحالة <small>لو قاعدة منهم اتكسرت، الحالة بتبقى ديكور</small></h2>
+    <div class="rules">
+      <div class="rule"><b>مفيش حالة من غير مصدر</b><span>كل حالة معاها مصدرها: وكيل، كالندر، وقت، أو مفيش. المصدر بيظهر على الشاشة في سطر صغير.</span></div>
+      <div class="rule"><b>الحالة معاها وقتها</b><span>وقت كتابة الحالة ظاهر دايمًا. أقدم من ٣٠ دقيقة ← شارة «قديم».</span></div>
+      <div class="rule"><b>مفيش حالة مخترعة</b><span>مفيش بيانات يعني «مفيش تحديث» مع آخر وقت معروف، مش إيموجي محايد يبان مطمّن.</span></div>
+      <div class="rule"><b>الوضعية تتبع الحالة</b><span>الوضعية مش اختيار. لو الحالة اتغيرت، الوضعية تتغير معاها من نفس الجدول.</span></div>
+      <div class="rule"><b>سطر واحد قصير</b><span>٤٠ حرف كتير عليه. التفاصيل في اللوحة، والسطر هنا للحظة.</span></div>
+      <div class="rule"><b>التراكم بيتقال</b><span>٣ قرارات مستنياك مش بتتختصر في واحد. العدد جزء من الحالة.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اللي مش ممكن <small>مكتوب هنا عشان محدش يبنيه ويقول إنه شغال</small></h2>
+    <div class="no">
+      <h3>مش هيتعمل، ولو اتقال إنه شغال يبقى تمثيل</h3>
+      <ul>
+        <li>إنه يعرف إنك بتكتب كود دلوقتي من غير ما حد يكتب الحالة.</li>
+        <li>قراءة شاشتك أو كيبوردك من الودجت.</li>
+        <li>الحالة المزاجية أو «مبسوط ولا مضايق».</li>
+        <li>تحديث لحظي أو إشعار فوري من غير سيرفر. iOS بتقرر ميعاد تحديث الودجت، مش الكود.</li>
+        <li>Live Activity من Scriptable. دي محتاجة تطبيق أصلي.</li>
+        <li>حالة تتغير كل دقيقة على شاشة القفل من غير ما الجهاز يفتح.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>الملف ده مرجع: أي حالة تتحط في المنتج لازم تكون موجودة هنا. الصور من <code>poses</code> على الموقع الحالي، والوضعية الناقصة بتظهر مكانها علامة، ومش بنرسم بدالها.</div>
+  </footer>
+</div>
+
+<script>
+const POSE_BASE = 'https://fathysaid122-depug.github.io/minifathy/poses/';
+
+const states = [
+  {n:'بيشتغل على مهمة', emo:'🛠️', line:'ببني شاشة البوابة', pose:'front-code', src:'agent',
+   who:'الوكيل نفسه، أول ما يبدأ', fallback:'آخر حالة معروفة مع وقتها'},
+  {n:'بيراجع', emo:'🔍', line:'براجع الاتجاهات التلاتة', pose:'front-thinking', src:'agent',
+   who:'وكيل المراجعة', fallback:'آخر تقرير مراجعة مع وقته'},
+  {n:'مستني قرارك', emo:'✋', line:'محتاج قرارك: البوابة إجبارية؟', pose:'front-ask', src:'agent',
+   who:'الوكيل لما يتوقف على سؤال', fallback:'مفيش: الحالة دي لازم مصدر'},
+  {n:'واقف بسبب عائق', emo:'⛔', line:'واقف: مستني محلل ١', pose:'front-surprised', src:'agent',
+   who:'الوكيل، والعائق مكتوب', fallback:'مفيش: العائق جزء من الحالة'},
+  {n:'خلص', emo:'✔️', line:'خلصت: مراجعة الاتجاهات', pose:'front-thumbsup', src:'agent',
+   who:'الوكيل آخر ما يخلص', fallback:'آخر تقرير مسجّل'},
+  {n:'مفيش شغل', emo:'☕', line:'مفيش شغل مفتوح', pose:'front-laugh', src:'agent',
+   who:'كاتب الحالة لما الطابور يفضى', fallback:'«مفيش تحديث» مش «مفيش شغل»'},
+  {n:'مفيش بيانات', emo:'◌', line:'مفيش تحديث من ٩ ساعات', pose:'fallback', src:'none',
+   who:'مفيش. الصفحة بتقول كده', fallback:'دي هي الحالة'},
+  {n:'في محاضرة', emo:'📚', line:'محاضرة: أساسيات جافا', pose:'front-study', src:'calendar',
+   who:'من حدث في الكالندر', fallback:'الحالة اللي قبلها مع وقتها'},
+  {n:'في الطريق', emo:'🗺️', line:'في الطريق', pose:'front-point', src:'time',
+   who:'من مشاركة الموقع، لو شغالة', fallback:'مفيش حركة مسجلة ← مفيش حالة'},
+  {n:'وقت راحة', emo:'🌜', line:'وقت راحة', pose:'front-thinking', src:'time',
+   who:'من الساعة، بعد ١٢ بالليل', fallback:'آخر حالة مع وقتها'},
+  {n:'قرارات متراكمة', emo:'‼️', line:'٣ قرارات مستنياك', pose:'front-surprised', src:'agent',
+   who:'كاتب الحالة، لما العدد يعدّي ٣', fallback:'مفيش: العدد محسوب'},
+  {n:'فشل اختبار', emo:'⚠️', line:'اختبار فشل: التذكير بيتكرر', pose:'front-surprised', src:'agent',
+   who:'وكيل الاختبار', fallback:'آخر نتيجة اختبار مع وقتها'},
+  {n:'بيسلّم', emo:'📤', line:'بيسلّم: التحليل والخطة', pose:'front-explain', src:'agent',
+   who:'الوكيل عند التسليم', fallback:'آخر تسليم مسجّل'},
+  {n:'وقت شخصي', emo:'⚽', line:'وقت شخصي', pose:'front-football', src:'calendar',
+   who:'من حدث «وقت شخصي» في الكالندر', fallback:'آخر حالة مع وقتها'}
+];
+
+const maxLen = Math.max(...states.map(s=>s.line.length));
+const ml = document.getElementById('maxlen'); if(ml) ml.textContent = maxLen;
+
+document.getElementById('cards').innerHTML = states.map((s,i)=>`
+  <div class="card" data-src="${s.src}">
+    <div class="head"><span class="idx">${i+1}</span><h3>${s.n}</h3></div>
+    <div class="emo" aria-label="إيموجي الحالة">${s.emo}</div>
+    <div class="line">${s.line}<span>السطر تحت الإيموجي · ${s.line.length} حرف</span></div>
+    <div class="kv"><b>الوضعية</b><span><span class="posechip"><i></i>${s.pose}</span></span></div>
+    <div class="kv"><b>مين بيكتبها</b><span>${s.who}</span></div>
+    <div class="kv"><b>لو مفيش بيانات</b><span>${s.fallback}</span></div>
+  </div>`).join('');
+
+const poses = [
+  ['front-code','بيكتب كود'], ['front-laptop','قاعد على اللابتوب'], ['front-openlaptop','فاتح الملفات'],
+  ['front-study','مذاكرة'], ['front-thinking','بيفكر'], ['front-ask','واقف على سؤال'],
+  ['front-point','بيشاور'], ['front-explain','بيشرح'], ['front-surprised','حاجة وقفت'],
+  ['front-laugh','وقت فاضي'], ['front-thumbsup','خلص'], ['front-football','وقت شخصي']
+];
+document.getElementById('poses').innerHTML = poses.map(([f,cap])=>`
+  <div class="pose">
+    <div class="img">
+      <img src="${POSE_BASE}${f}.png" alt="${cap}" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+      <div class="ph">الصورة مش محمّلة<br><small>${f}.png</small></div>
+    </div>
+    <div class="cap"><b>${f}</b><span>${cap}</span></div>
+  </div>`).join('');
+</script>
+</body>
+</html>
