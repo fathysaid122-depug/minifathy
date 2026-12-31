@@ -993,6 +993,15 @@ const MF_GH_REPO = "fathysaid122-depug/minifathy-data";
 const MF_GH_FILE = "state.json";
 const MF_GH_BRANCH = "main";
 
+// توكن المخزن المشترك. مفيش توكن = مفيش مخزن سحابي، وده مش «خطأ قراءة».
+function mfHasToken() {
+  try {
+    return !!Keychain.get("mf_gh_token");
+  } catch (e) {
+    return false;
+  }
+}
+
 function mfHeaders() {
   return {
     "Authorization": "Bearer " + (Keychain.get("mf_gh_token") || ""),
@@ -1001,7 +1010,7 @@ function mfHeaders() {
 }
 
 async function mfCloudState() {
-  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
+  if (!mfHasToken()) return { ok: false, noToken: true };
   const url = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE +
               "?ref=" + MF_GH_BRANCH + "&t=" + Date.now();
   const req = new Request(url);
@@ -1018,7 +1027,7 @@ async function mfCloudState() {
 }
 
 async function mfCloudWrite(doc) {
-  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
+  if (!mfHasToken()) return { ok: false, noToken: true };
   const base = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE;
   let sha = null;
   const rq = new Request(base + "?ref=" + MF_GH_BRANCH + "&t=" + Date.now());
@@ -1044,6 +1053,20 @@ async function mfCloudWrite(doc) {
   }
 }
 
+// قرار مصدر الحالة: السحابة لو نجحت، وإلا المحلي.
+// مفيش توكن؟ يبقى مفيش سحابة أصلًا — مش خطأ قراءة، والودجت يقول «مفيش حالة» بصدق.
+function cloudReadDecision(cloud, found, hasToken) {
+  const f = found || {};
+  if (cloud && cloud.ok && typeof cloud.raw === "string") {
+    return { raw: cloud.raw, src: "cloud", error: f.error || null };
+  }
+  if (!f.raw) {
+    const err = hasToken && cloud && cloud.error ? cloud.error : null;
+    return { raw: null, src: f.src || null, error: err };
+  }
+  return { raw: f.raw, src: f.src || null, error: f.error || null };
+}
+
 async function main() {
   const inWidget = typeof config !== "undefined" && config.runsInWidget;
   const inApp = typeof config !== "undefined" && config.runsInApp;
@@ -1057,8 +1080,10 @@ async function main() {
 
   const found = await findState();
   const cloud = await mfCloudState();
-  if (cloud.ok) { found.raw = cloud.raw; found.src = "cloud"; }
-  else if (!found.raw) { found.error = cloud.error; }
+  const pick2 = cloudReadDecision(cloud, found, mfHasToken());
+  found.raw = pick2.raw;
+  found.src = pick2.src;
+  found.error = pick2.error;
   const index = found.fm ? await readPoseIndex(found.fm, found.dir) : { names: [], fallback: null, meta: {} };
   const view = analyze(found.raw, Date.now(), found.error, index);
   let poseImage = null;
@@ -1128,6 +1153,8 @@ const MF = {
   nextRefreshDate: nextRefreshDate,
   priorityBadge: priorityBadge,
   icloudPlaceholderName: icloudPlaceholderName,
+  cloudReadDecision: cloudReadDecision,
+  mfHasToken: mfHasToken,
   ar: ar,
   arabicCount: arabicCount,
   isoLocal: isoLocal,
