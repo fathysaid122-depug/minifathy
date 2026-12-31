@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic UI — مكوّنات وتأثيرات جاهزة (نسخة مبنية بكود)</title>
+<style>
+  :root{--bg:#050507;--panel:#0d0d12;--line:#1e1e28;--ink:#f3f3f7;--dim:#8f8fa3;--lime:#c8f542;--violet:#8b5cf6;--teal:#2dd4bf;--amber:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  header{padding:64px 0 40px;text-align:center;position:relative;overflow:hidden}
+  h1{font-size:clamp(26px,5vw,46px);margin:0 0 12px}
+  header p{color:var(--dim);max-width:680px;margin:0 auto 22px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;background:var(--lime);color:#0a0a0a;padding:6px 13px;border-radius:999px;margin-bottom:16px}
+  h2.sec{font-size:clamp(20px,3vw,28px);margin:0 0 6px}
+  .lead{color:var(--dim);margin:0 0 24px;max-width:720px}
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .demo{min-height:170px;display:grid;place-items:center;padding:22px;position:relative;overflow:hidden}
+  .meta{padding:14px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .meta b{font-size:13.5px}
+  .meta span{display:block;font-size:11.5px;color:var(--dim);font-weight:400}
+  .copy{font-family:inherit;font-size:11.5px;font-weight:700;background:#15151d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+  .copy.ok{border-color:var(--lime);color:var(--lime)}
+  /* shimmer button */
+  .shimmer{
+    position:relative;overflow:hidden;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:14px;
+    color:#fff;background:#0e0e14;border-radius:10px;padding:13px 30px;
+  }
+  .shimmer::after{content:"";position:absolute;top:0;bottom:0;width:60%;
+    background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+    transform:skewX(-18deg);animation:shine 2.6s ease-in-out infinite}
+  @keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+  /* aurora */
+  .aurora{position:absolute;inset:-30%;filter:blur(38px);opacity:.75;
+    background:
+      radial-gradient(280px 160px at 20% 30%,#8b5cf6aa,transparent 70%),
+      radial-gradient(260px 180px at 75% 20%,#2dd4bf88,transparent 70%),
+      radial-gradient(240px 200px at 50% 80%,#c8f54266,transparent 70%);
+    animation:drift 14s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(-6%,4%,0) scale(1.15)}}
+  .aurora-txt{position:relative;text-align:center;z-index:2}
+  .aurora-txt b{display:block;font-size:22px}
+  .aurora-txt span{font-size:12px;color:#d6d6e6}
+  /* meteors */
+  .meteors{position:absolute;inset:0}
+  .meteors i{position:absolute;top:-20%;width:2px;height:2px;border-radius:50%;background:#fff;
+    box-shadow:0 0 6px 1px #ffffffcc;animation:meteor linear infinite}
+  .meteors i::after{content:"";position:absolute;top:0;right:0;width:90px;height:1px;
+    background:linear-gradient(90deg,#ffffffcc,transparent);transform:rotate(-45deg);transform-origin:right top}
+  @keyframes meteor{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-320px,420px);opacity:0}}
+  .meteors-txt{position:relative;z-index:2;text-align:center}
+  .meteors-txt b{font-size:20px;display:block}
+  /* dot pattern + spotlight */
+  .dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1px,transparent 1px);background-size:18px 18px}
+  .spot{position:absolute;width:220px;height:220px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#c8f54233,transparent 65%);transform:translate(-50%,-50%);left:50%;top:50%;transition:left .08s linear,top .08s linear}
+  .dots-txt{position:relative;z-index:2;text-align:center;font-weight:800;font-size:18px}
+  /* marquee */
+  .marq{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marq ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;width:max-content;animation:slide 18s linear infinite}
+  .marq li{background:#14141c;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12.5px;white-space:nowrap}
+  @keyframes slide{to{transform:translateX(50%)}}
+  /* text effects */
+  .grad-text{font-size:26px;font-weight:900;letter-spacing:-.5px;
+    background:linear-gradient(90deg,#8b5cf6,#2dd4bf,#c8f542,#8b5cf6);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
+  @keyframes hue{to{background-position:300% 0}}
+  .rotator{height:30px;overflow:hidden;font-size:19px;font-weight:800;text-align:center}
+  .rotator span{display:block;animation:roll 7s steps(3) infinite;color:var(--lime)}
+  @keyframes roll{0%,30%{transform:translateY(0)}33%,63%{transform:translateY(-30px)}66%,97%{transform:translateY(-60px)}100%{transform:translateY(-90px)}}
+  /* bento */
+  .bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:64px;gap:8px;width:100%}
+  .bento div{border:1px solid var(--line);border-radius:12px;background:#101018;padding:8px;font-size:10.5px;color:var(--dim);display:grid;place-items:center;text-align:center}
+  .bento .big{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,#151228,#0d0d14);color:var(--ink);font-size:13px;font-weight:800}
+  /* border beam */
+  .beam{position:relative;border-radius:14px;padding:1px;background:#1e1e28;overflow:hidden;width:100%}
+  .beam::before{content:"";position:absolute;inset:-120%;
+    background:conic-gradient(from 0deg,transparent 0 78%,#c8f542 86%,#2dd4bf 92%,transparent 96%);
+    animation:spin 3.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .beam-in{position:relative;background:#0b0b10;border-radius:13px;padding:16px;text-align:center;z-index:2}
+  .beam-in b{font-size:14px;display:block}
+  .beam-in span{font-size:11px;color:var(--dim)}
+  /* ripple */
+  .ripple{position:relative;overflow:hidden;border:1px solid var(--line);background:#101018;color:var(--ink);
+    font-family:inherit;font-weight:800;font-size:13.5px;border-radius:12px;padding:12px 24px;cursor:pointer}
+  .ripple span.r{position:absolute;border-radius:50%;background:#c8f54266;transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  /* ticker */
+  .ticker{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+  .ticker small{font-size:12px;color:var(--dim);font-weight:600;display:block;letter-spacing:0}
+  footer{padding:56px 0 80px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center;margin-top:56px}
+  .note{background:#0d0d12;border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--dim);font-size:13.5px;margin-top:26px}
+  .note b{color:var(--ink)}
+  .note a{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Magic UI · ١٥٠+ مكوّن</span>
+    <h1>كلها تنسخ وتلصق</h1>
+    <p>الفيديو بيقول: مكتبة Magic UI فيها أكتر من ١٥٠ مكوّن وتأثير بصري جاهز — أزرار، بطاقات، خلفيات متحركة، وتأثيرات نص، مجانية ومفتوحة المصدر، وبتشتغل مع Claude. الصفحة دي فيها نسخة مكتوبة بكود عادي من التأثيرات اللي في الفيديو، وكل واحدة معاها كودها.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <h2 class="sec">المكوّنات</h2>
+  <p class="lead">كل بلاطة شغالة فعليًا على الصفحة. دوس "انسخ" تحت أي واحدة تاخد الكود.</p>
+
+  <div class="gal">
+
+    <div class="item">
+      <div class="demo" style="background:#08080c">
+        <button class="shimmer">ابدأ الآن</button>
+      </div>
+      <div class="meta"><div><b>Shimmer Button</b><span>لمعة بتعدي على الزرار</span></div><button class="copy" data-k="shimmer">انسخ</button></div>
+      <pre hidden id="c-shimmer">.shimmer{position:relative;overflow:hidden;border:0;color:#fff;background:#0e0e14;border-radius:10px;padding:13px 30px;font-weight:800}
+.shimmer::after{content:"";position:absolute;top:0;bottom:0;width:60%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-18deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo">
+        <div class="aurora"></div>
+        <div class="aurora-txt"><b>Aurora</b><span>خلفية متحركة ناعمة</span></div>
+      </div>
+      <div class="meta"><div><b>Aurora Background</b><span>تدرّجات بتتحرك ببطء</span></div><button class="copy" data-k="aurora">انسخ</button></div>
+      <pre hidden id="c-aurora">.aurora{position:absolute;inset:-30%;filter:blur(38px);opacity:.75;
+  background:radial-gradient(280px 160px at 20% 30%,#8b5cf6aa,transparent 70%),
+             radial-gradient(260px 180px at 75% 20%,#2dd4bf88,transparent 70%),
+             radial-gradient(240px 200px at 50% 80%,#c8f54266,transparent 70%);
+  animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-6%,4%,0) scale(1.15)}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo" style="background:#05050a">
+        <div class="meteors" id="meteors"></div>
+        <div class="meteors-txt"><b>Meteors</b><span style="font-size:12px;color:#b9b9cc">شهب بتعدي في الخلفية</span></div>
+      </div>
+      <div class="meta"><div><b>Meteors</b><span>٢٠ شهب بـ CSS</span></div><button class="copy" data-k="meteors">انسخ</button></div>
+      <pre hidden id="c-meteors">.meteors i{position:absolute;top:-20%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #ffffffcc;animation:meteor linear infinite}
+.meteors i::after{content:"";position:absolute;top:0;right:0;width:90px;height:1px;background:linear-gradient(90deg,#ffffffcc,transparent);transform:rotate(-45deg);transform-origin:right top}
+@keyframes meteor{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-320px,420px);opacity:0}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo" id="dotbox" style="background:#08080c;cursor:crosshair">
+        <div class="dots"></div>
+        <div class="spot" id="spot"></div>
+        <div class="dots-txt">Dot Pattern + Spotlight</div>
+      </div>
+      <div class="meta"><div><b>Dot Pattern</b><span>بقعة ضوء بتتبع الماوس</span></div><button class="copy" data-k="dots">انسخ</button></div>
+      <pre hidden id="c-dots">.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1px,transparent 1px);background-size:18px 18px}
+.spot{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#c8f54233,transparent 65%);transform:translate(-50%,-50%)}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo" style="padding:22px 0">
+        <div class="marq"><ul id="marq"><li>Next.js</li><li>Tailwind</li><li>Claude</li><li>Figma</li><li>Spline</li><li>Framer</li><li>Rive</li><li>Lottie</li><li>Next.js</li><li>Tailwind</li><li>Claude</li><li>Figma</li><li>Spline</li><li>Framer</li><li>Rive</li><li>Lottie</li></ul></div>
+      </div>
+      <div class="meta"><div><b>Marquee</b><span>شريط بيلف بلا نهاية</span></div><button class="copy" data-k="marq">انسخ</button></div>
+      <pre hidden id="c-marq">.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq ul{display:flex;gap:14px;width:max-content;animation:slide 18s linear infinite}
+@keyframes slide{to{transform:translateX(50%)}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo" style="flex-direction:column;gap:10px">
+        <div class="grad-text">تدرّج بيتحرك</div>
+        <div class="rotator"><span>سريع<br>بسيط<br>جميل<br>سريع</span></div>
+      </div>
+      <div class="meta"><div><b>Text Effects</b><span>تدرّج + كلمات بتتبدل</span></div><button class="copy" data-k="text">انسخ</button></div>
+      <pre hidden id="c-text">.grad-text{background:linear-gradient(90deg,#8b5cf6,#2dd4bf,#c8f542,#8b5cf6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
+@keyframes hue{to{background-position:300% 0}}
+.rotator{height:30px;overflow:hidden}
+.rotator span{display:block;animation:roll 7s steps(3) infinite}
+@keyframes roll{0%,30%{transform:translateY(0)}33%,63%{transform:translateY(-30px)}66%,97%{transform:translateY(-60px)}100%{transform:translateY(-90px)}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo">
+        <div class="bento">
+          <div class="big">Bento Grid<br><span style="font-weight:400;font-size:11px;color:#8f8fa3">خلية كبيرة + خلايا صغيرة</span></div>
+          <div>سرعة</div><div>أمان</div><div>مشاركة</div><div>تقارير</div>
+        </div>
+      </div>
+      <div class="meta"><div><b>Bento Grid</b><span>شبكة بخطوط مختلفة</span></div><button class="copy" data-k="bento">انسخ</button></div>
+      <pre hidden id="c-bento">.bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:64px;gap:8px}
+.bento .big{grid-column:span 2;grid-row:span 2}
+.bento div{border:1px solid #1e1e28;border-radius:12px;background:#101018}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo">
+        <div class="beam"><div class="beam-in"><b>Border Beam</b><span>شعاع بيلف على الحدود</span></div></div>
+      </div>
+      <div class="meta"><div><b>Border Beam</b><span>إطار بشعاع دوّار</span></div><button class="copy" data-k="beam">انسخ</button></div>
+      <pre hidden id="c-beam">.beam{position:relative;border-radius:14px;padding:1px;background:#1e1e28;overflow:hidden}
+.beam::before{content:"";position:absolute;inset:-120%;background:conic-gradient(from 0deg,transparent 0 78%,#c8f542 86%,#2dd4bf 92%,transparent 96%);animation:spin 3.4s linear infinite}
+.beam-in{position:relative;background:#0b0b10;border-radius:13px;padding:16px}
+@keyframes spin{to{transform:rotate(360deg)}}</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo" style="background:#08080c">
+        <button class="ripple" id="rippleBtn">دوس وشوف الموجة</button>
+      </div>
+      <div class="meta"><div><b>Ripple Button</b><span>موجة من نقطة الضغط</span></div><button class="copy" data-k="ripple">انسخ</button></div>
+      <pre hidden id="c-ripple">.ripple{position:relative;overflow:hidden;border-radius:12px;padding:12px 24px;border:1px solid #1e1e28;background:#101018;color:#f3f3f7}
+.ripple span.r{position:absolute;border-radius:50%;background:#c8f54266;transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+// JS
+btn.addEventListener('click',e=>{const r=document.createElement('span');r.className='r';const b=btn.getBoundingClientRect();
+const size=Math.max(b.width,b.height)*2;r.style.width=r.style.height=size+'px';
+r.style.left=(e.clientX-b.left)+'px';r.style.top=(e.clientY-b.top)+'px';btn.appendChild(r);setTimeout(()=>r.remove(),600);});</pre>
+    </div>
+
+    <div class="item">
+      <div class="demo">
+        <div class="ticker"><span id="tick">0</span><small>Number Ticker</small></div>
+      </div>
+      <div class="meta"><div><b>Number Ticker</b><span>رقم بيطلع بالعد</span></div><button class="copy" data-k="tick">انسخ</button></div>
+      <pre hidden id="c-tick">function tick(el,to,dur=1200){const t0=performance.now();
+  function f(t){const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(to*e).toLocaleString('ar-EG');
+    if(p<1)requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+tick(document.querySelector('#tick'),12450);</pre>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>ملاحظة عن الأصل:</b> المكتبة الحقيقية اسمها <b>Magic UI</b> (magicui.design) وفيها أكتر من ١٥٠ مكوّن مجاني ومفتوح المصدر على GitHub، ومكتوبة لـ React/Tailwind — بتنسخ الكود وتلزقه، وبتقدر تطلب من Claude يستخدمها في موقعك. النسخة اللي فوق مكتوبة HTML/CSS/JS عادي عشان تشتغل من غير أي تبعيات، والفكرة البصرية واحدة.
+  </div>
+</div>
+
+<footer><div class="wrap">ديمو من فيديو <b>@7bib076</b> — "هذي المكتبة توفّر عليك أيام: Magic UI".</div></footer>
+
+<script>
+/* meteors */
+(function(){
+  const box=document.getElementById('meteors');
+  for(let i=0;i<20;i++){
+    const m=document.createElement('i');
+    m.style.left=(Math.random()*140-20)+'%';
+    m.style.top=(Math.random()*60-30)+'%';
+    m.style.animationDuration=(Math.random()*4+3)+'s';
+    m.style.animationDelay=(Math.random()*6)+'s';
+    box.appendChild(m);
+  }
+})();
+
+/* spotlight */
+(function(){
+  const box=document.getElementById('dotbox'), spot=document.getElementById('spot');
+  box.addEventListener('pointermove',e=>{
+    const r=box.getBoundingClientRect();
+    spot.style.left=(e.clientX-r.left)+'px';
+    spot.style.top=(e.clientY-r.top)+'px';
+  });
+})();
+
+/* ripple */
+document.getElementById('rippleBtn').addEventListener('click',e=>{
+  const btn=e.currentTarget, r=document.createElement('span');
+  r.className='r';
+  const b=btn.getBoundingClientRect(), size=Math.max(b.width,b.height)*2;
+  r.style.width=r.style.height=size+'px';
+  r.style.left=(e.clientX-b.left)+'px';
+  r.style.top=(e.clientY-b.top)+'px';
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+/* ticker */
+(function(){
+  const el=document.getElementById('tick'), to=12450, t0=performance.now(), dur=1400;
+  function f(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(to*e).toLocaleString('ar-EG');
+    if(p<1) requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+})();
+
+/* copy */
+document.querySelectorAll('[data-k]').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const code=document.getElementById('c-'+btn.dataset.k).textContent.trim();
+    try{await navigator.clipboard.writeText(code);}catch(e){}
+    const t=btn.textContent; btn.textContent='اتنسخ ✓'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=t;btn.classList.remove('ok');},1300);
+  });
+});
+</script>
+</body>
+</html>
