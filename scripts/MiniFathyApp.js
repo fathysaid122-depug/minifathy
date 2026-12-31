@@ -722,6 +722,17 @@ const APP = (function () {
     return target;
   }
 
+  // مؤقت لمرة واحدة. في Scriptable بنستخدم Timer.schedule (مفيش مؤقتات ويب).
+  function scheduleOnce(seconds, callback) {
+    try {
+      if (typeof Timer === "function" && typeof Timer.schedule === "function") {
+        return Timer.schedule(seconds, false, callback);
+      }
+    } catch (e) {}
+    // بره Scriptable (اختبارات نود) مفيش مؤقت — بنرجّع null ومفيش كسر.
+    return null;
+  }
+
   function fetchJson(url, timeoutSec) {
     // بيرجع {data} أو {error}. مفيش نت = خطأ واضح، مش استثناء بيكسر التطبيق.
     if (typeof Request !== "function") return Promise.resolve({ error: "Request مش متاح" });
@@ -751,9 +762,11 @@ const APP = (function () {
       } catch (e) {
         finish({ error: e && e.message ? e.message : String(e) });
       }
-      setTimeout(function () {
+      // Scriptable مفيهوش مؤقتات ويب. المؤقت بتاعه هو Timer.schedule.
+      // لو الـpromise خلص الأول، الـdone بيمنع أي رد تاني من المؤقت.
+      scheduleOnce((timeoutSec || 8) + 0.5, function () {
         finish({ error: "الموقع مش بيرد" });
-      }, (timeoutSec || 8) * 1000 + 500);
+      });
     });
   }
 
@@ -1012,6 +1025,7 @@ const APP = (function () {
     findFallback: findFallback,
     loadRemote: loadRemote,
     fetchJson: fetchJson,
+    scheduleOnce: scheduleOnce,
     angleWord: angleWord,
     pickMeta: pickMeta,
     isFallbackKey: isFallbackKey,
