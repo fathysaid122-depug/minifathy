@@ -1,0 +1,202 @@
+{
+  "count": 28,
+  "generated": "2026-12-31",
+  "poses": [
+    {
+      "key": "front-study",
+      "file": "front-study.png",
+      "label": "بيذاكر",
+      "status": "busy",
+      "angle": ""
+    },
+    {
+      "key": "front-ask",
+      "file": "front-ask.png",
+      "label": "بيسأل",
+      "status": "needs_you",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-point",
+      "file": "front-point.png",
+      "label": "بيشاور",
+      "status": "busy",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-explain",
+      "file": "front-explain.png",
+      "label": "بيشرح",
+      "status": "busy",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-laugh",
+      "file": "front-laugh.png",
+      "label": "بيضحك",
+      "status": "busy",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-openlaptop",
+      "file": "front-openlaptop.png",
+      "label": "بيفتح اللابتوب",
+      "status": "busy",
+      "angle": ""
+    },
+    {
+      "key": "front-thinking",
+      "file": "front-thinking.png",
+      "label": "بيفكر",
+      "status": "busy",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-laptop",
+      "file": "front-laptop.png",
+      "label": "بيقفل اللابتوب",
+      "status": "done",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-code",
+      "file": "front-code.png",
+      "label": "بيكتب كود",
+      "status": "busy",
+      "angle": ""
+    },
+    {
+      "key": "front-football",
+      "file": "front-football.png",
+      "label": "بيلعب كورة",
+      "status": "busy",
+      "angle": ""
+    },
+    {
+      "key": "front-thumbsup",
+      "file": "front-thumbsup.png",
+      "label": "تمام",
+      "status": "done",
+      "angle": "أمامي"
+    },
+    {
+      "key": "front-surprised",
+      "file": "front-surprised.png",
+      "label": "مستغرب",
+      "status": "busy",
+      "angle": "أمامي"
+    },
+    {
+      "key": "quarter-ask",
+      "file": "quarter-ask.png",
+      "label": "بيسأل",
+      "status": "needs_you",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-point",
+      "file": "quarter-point.png",
+      "label": "بيشاور",
+      "status": "busy",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-explain",
+      "file": "quarter-explain.png",
+      "label": "بيشرح",
+      "status": "busy",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-laugh",
+      "file": "quarter-laugh.png",
+      "label": "بيضحك",
+      "status": "busy",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-thinking",
+      "file": "quarter-thinking.png",
+      "label": "بيفكر",
+      "status": "busy",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-laptop",
+      "file": "quarter-laptop.png",
+      "label": "بيقفل اللابتوب",
+      "status": "done",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-thumbsup",
+      "file": "quarter-thumbsup.png",
+      "label": "تمام",
+      "status": "done",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "quarter-surprised",
+      "file": "quarter-surprised.png",
+      "label": "مستغرب",
+      "status": "busy",
+      "angle": "٣ أرباع"
+    },
+    {
+      "key": "side-ask",
+      "file": "side-ask.png",
+      "label": "بيسأل",
+      "status": "needs_you",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-point",
+      "file": "side-point.png",
+      "label": "بيشاور",
+      "status": "busy",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-explain",
+      "file": "side-explain.png",
+      "label": "بيشرح",
+      "status": "busy",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-laugh",
+      "file": "side-laugh.png",
+      "label": "بيضحك",
+      "status": "busy",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-thinking",
+      "file": "side-thinking.png",
+      "label": "بيفكر",
+      "status": "busy",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-laptop",
+      "file": "side-laptop.png",
+      "label": "بيقفل اللابتوب",
+      "status": "done",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-thumbsup",
+      "file": "side-thumbsup.png",
+      "label": "تمام",
+      "status": "done",
+      "angle": "جانبي"
+    },
+    {
+      "key": "side-surprised",
+      "file": "side-surprised.png",
+      "label": "مستغرب",
+      "status": "busy",
+      "angle": "جانبي"
+    }
+  ]
+}

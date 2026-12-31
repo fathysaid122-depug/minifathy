@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://minifathy.local/index.schema.json",
+  "title": "MiniFathy poses index",
+  "description": "اختياري. بيتحط في poses/index.json. بيوصف اسم كل حالة بالعربي ولون نقطتها، ويسمح لحالة جديدة تشاور على صورة موجودة لحد ما تعمل صورتها. الودجت بيشتغل من غيره عادي.",
+  "type": "object",
+  "properties": {
+    "states": {
+      "type": "object",
+      "description": "المفتاح = اسم الحالة (نفس اسم ملف الصورة من غير الامتداد).",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "description": "اختصار: النص اللي يظهر في الودجت." },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "maxLength": 22, "description": "النص الكبير في الودجت." },
+              "status": { "type": "string", "enum": ["busy", "needs_you", "done", "idle"], "description": "لون النقطة." },
+              "image": { "type": "string", "description": "اسم ملف صورة تاني يستخدمه بدل ملف بنفس الاسم. مثال: حالة «في الجامعة» تستخدم front-thinking." }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "states": {
+        "thinking": { "label": "بيفكر", "status": "busy" },
+        "في الجامعة": { "label": "في الجامعة", "status": "idle", "image": "front-thinking" }
+      }
+    }
+  ]
+}

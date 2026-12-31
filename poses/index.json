@@ -1,0 +1,117 @@
+{
+  "states": {
+    "thumbsup": {
+      "label": "تمام",
+      "status": "done"
+    },
+    "ask": {
+      "label": "بيسأل",
+      "status": "needs_you"
+    },
+    "laugh": {
+      "label": "بيضحك",
+      "status": "busy"
+    },
+    "laptop": {
+      "label": "بيقفل اللابتوب",
+      "status": "done"
+    },
+    "explain": {
+      "label": "بيشرح",
+      "status": "busy"
+    },
+    "point": {
+      "label": "بيشاور",
+      "status": "busy"
+    },
+    "surprised": {
+      "label": "مستغرب",
+      "status": "busy"
+    },
+    "thinking": {
+      "label": "بيفكر",
+      "status": "busy"
+    },
+    "في الجامعة": {
+      "label": "في الجامعة",
+      "status": "idle",
+      "image": "front-thinking"
+    },
+    "في الطريق": {
+      "label": "في الطريق",
+      "status": "busy",
+      "image": "side-thinking"
+    },
+    "يكتب كود": {
+      "label": "بيكتب كود",
+      "status": "busy",
+      "image": "front-laptop"
+    },
+    "في البيت": {
+      "label": "في البيت",
+      "status": "idle",
+      "image": "front-thinking"
+    },
+    "نايم": {
+      "label": "نايم",
+      "status": "idle",
+      "image": "side-thinking"
+    },
+    "ماشي في الشارع": {
+      "label": "ماشي في الشارع",
+      "status": "busy",
+      "image": "side-point"
+    },
+    "شغال": {
+      "label": "شغال",
+      "status": "busy",
+      "image": "front-laptop"
+    },
+    "مشغول": {
+      "label": "مشغول",
+      "status": "busy",
+      "image": "front-laptop"
+    },
+    "بيلعب كورة": {
+      "label": "بيلعب كورة",
+      "status": "busy",
+      "image": "front-football"
+    },
+    "بيتمرن": {
+      "label": "بيتمرن",
+      "status": "busy",
+      "image": "side-explain"
+    },
+    "بيكتب كود": {
+      "label": "بيكتب كود",
+      "status": "busy",
+      "image": "front-code"
+    },
+    "بيذاكر": {
+      "label": "بيذاكر",
+      "status": "busy",
+      "image": "front-study"
+    },
+    "بيفتح اللابتوب": {
+      "label": "بيفتح اللابتوب",
+      "status": "busy",
+      "image": "front-openlaptop"
+    },
+    "code": {
+      "label": "بيكتب كود",
+      "status": "busy"
+    },
+    "football": {
+      "label": "بيلعب كورة",
+      "status": "busy"
+    },
+    "study": {
+      "label": "بيذاكر",
+      "status": "busy"
+    },
+    "openlaptop": {
+      "label": "بيفتح اللابتوب",
+      "status": "busy"
+    }
+  }
+}
