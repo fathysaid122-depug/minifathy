@@ -141,6 +141,8 @@
   .note{ font-size:calc(14px * var(--fscale)); color:var(--dim); margin:6px 0 0; }
   .note.bad{ color:var(--amber); }
 
+  .updbar{ position:fixed; inset-inline:0; bottom:0; z-index:40; padding:13px 16px; text-align:center; cursor:pointer;
+    background:var(--accent); color:var(--on-accent); font-size:16px; font-weight:700; border:0; width:100%; font-family:inherit; }
   .warnbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 0; padding:12px 16px;
     border-radius:12px; background:color-mix(in srgb, var(--warn) 16%, var(--panel)); border:1px solid var(--warn);
     color:var(--ink); font-size:16px; font-weight:600; }
@@ -192,7 +194,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=50"></script>
+<script src="theme.js?v=60"></script>
 </head>
 <body>
 
@@ -288,16 +290,10 @@
   </div>
 </div>
 
+<div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=50"></script>
-<script src="dashboard.js?v=50"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-  });
-}
-</script>
+<script src="minifathy-cloud.js?v=60"></script>
+<script src="dashboard.js?v=60"></script>
 </body>
 </html>

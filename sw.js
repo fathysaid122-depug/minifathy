@@ -2,7 +2,7 @@
 // offline-first: الملفات الأساسية تتخزن في الأول، وصور الوضعيات تتخزن من poses.json.
 // أي طلب مش من نفس الأصل (زي اللابتوب على الشبكة المحلية) مش بيتلمس خالص.
 
-var VERSION = "mf-v16";
+var VERSION = "mf-v17";
 var SHELL = [
   "./",
   "index.html",
@@ -87,7 +87,29 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // الباقي: كاش الأول، وبعدين شبكة (وبيتخزن).
+  // الملفات النصية (html/js/css/json): شبكة الأول، والكاش بديل.
+  var p = url.pathname.toLowerCase();
+  var freshFirst = /\.(html|js|css|json|webmanifest)$/.test(p) || p.endsWith("/");
+  if (freshFirst) {
+    event.respondWith(
+      (async function () {
+        try {
+          var res = await fetch(req);
+          if (res && res.ok) {
+            var c1 = await caches.open(VERSION);
+            c1.put(req, res.clone()).catch(function () {});
+          }
+          return res;
+        } catch (e) {
+          var c2 = await caches.open(VERSION);
+          return (await c2.match(req)) || (await c2.match("index.html")) || Response.error();
+        }
+      })()
+    );
+    return;
+  }
+
+  // الصور والخطوط: كاش الأول.
   event.respondWith(
     (async function () {
       var cache = await caches.open(VERSION);
@@ -98,9 +120,8 @@ self.addEventListener("fetch", function (event) {
         if (res && res.ok) cache.put(req, res.clone()).catch(function () {});
         return res;
       } catch (e) {
-        var fb = await cache.match("poses/fallback.png");
-        if (fb && /\.(png|jpe?g|webp)$/i.test(url.pathname)) return fb;
-        return Response.error();
+        var fb = await cache.match("icons/icon-192.png");
+        return fb || Response.error();
       }
     })()
   );

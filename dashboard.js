@@ -540,8 +540,39 @@
     });
   }
 
+  /* ── تحديث الصفحة: نسخة جديدة تاخد مكانها فورًا، وشريط بضغطة واحدة ── */
+  function watchUpdate() {
+    if (!("serviceWorker" in navigator)) return;
+    var bar = $("updBar"), reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+    if (bar) bar.addEventListener("click", function () {
+      var reg = watchUpdate._reg;
+      if (reg && reg.waiting) { reg.waiting.postMessage("skip-waiting"); reloading = true; location.reload(); }
+      else location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      watchUpdate._reg = reg;
+      function check() {
+        if (reg.waiting && navigator.serviceWorker.controller) { if (bar) bar.hidden = false; }
+        if (reg.installing) {
+          reg.installing.addEventListener("statechange", function () {
+            if (reg.waiting && navigator.serviceWorker.controller && bar) bar.hidden = false;
+          });
+        }
+      }
+      check();
+      reg.addEventListener("updatefound", check);
+      setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+    }).catch(function () {});
+  }
+
   function boot() {
     bind();
+    watchUpdate();
     if (root.MFTheme && root.MFTheme.pull) root.MFTheme.pull();
     refresh();
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
