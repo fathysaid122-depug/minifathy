@@ -209,7 +209,10 @@
   };
   function dkey(iso) {
     if (!iso) return "";
-    if (root.MF_TZ) return root.MF_TZ.dateKey(iso);
+    if (root.MF_TZ) {
+      var k = root.MF_TZ.dateKey(iso);
+      if (k) return k;
+    }
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     var p = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -437,6 +440,18 @@
       return;
     }
     box.innerHTML = html;
+  }
+
+  /* آخر دقيقة في يوم القاهرة، متخزنة بعته على UTC صح مهما كان توقيت الجهاز */
+  function cairoEndOfToday() {
+    var t = root.MF_TZ;
+    if (!t || !t.isoLocal) { var d0 = new Date(); d0.setHours(23, 59, 0, 0); return d0.toISOString(); }
+    var nowMs2 = Date.now();
+    var nextKey = t.addDaysKey(t.dateKey(nowMs2), 1);
+    var off = t.offsetText(nowMs2);
+    var ms = Date.parse(nextKey + "T00:00:00" + off) - 60000;
+    var out = t.isoLocal(ms);
+    return out || new Date(ms).toISOString();
   }
 
   function lsGet(k, def) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v === null ? def : v; } catch (e) { return def; } }
@@ -906,7 +921,7 @@
       if (e.key !== "Enter") return;
       var title = qa.value.trim();
       if (!title) return;
-      var end = new Date(); end.setHours(23, 59, 0, 0);
+      var end = cairoEndOfToday();
       var nt = { id: "t" + Date.now().toString(36), title: title, owner: "فتحي", due: end.toISOString(), status: "todo", note: "", updated_at: new Date().toISOString() };
       S.tasks.push(nt);
       if (S.view.kind === "tasks" && S.view.section !== "all" && S.view.section !== "done") SECT[nt.id] = S.view.section;

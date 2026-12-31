@@ -42,13 +42,15 @@
 
   function msOf(value) {
     if (typeof value === "number" && isFinite(value)) return value;
-    if (value instanceof Date && isFinite(value.getTime())) return value.getTime();
-    return Date.now();
+    if (value instanceof Date) return value.getTime();
+    if (typeof value === "string") return Date.parse(value);
+    return NaN;
   }
 
   // أجزاء التاريخ والوقت في القاهرة للحظة معينة.
   function parts(value) {
     var t = msOf(value);
+    if (!isFinite(t)) return { y: 0, mo: 0, d: 0, h: 0, mi: 0, s: 0, degraded: false, invalid: true };
     var d = new Date(t);
     if (!hasIntl) {
       // احتياطي صريح: توقيت الجهاز. degraded=true عشان الواجهة تقول إن ده مش مظبوط.
@@ -80,18 +82,21 @@
   // "2026-12-31" بتوقيت القاهرة
   function dateKey(value) {
     var p = parts(value);
+    if (p.invalid) return "";
     return p.y + "-" + two(p.mo) + "-" + two(p.d);
   }
 
   // "18:30" بتوقيت القاهرة
   function clock(value) {
     var p = parts(value);
+    if (p.invalid) return "";
     return two(p.h) + ":" + two(p.mi);
   }
 
   // فرق القاهرة عن UTC بالدقايق في اللحظة دي (+120 شتاءً، +180 في التوقيت الصيفي).
   function offsetMinutes(value) {
     var t = msOf(value);
+    if (!isFinite(t)) return 0;
     var p = parts(t);
     var wall = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
     var second = Math.floor(t / 1000) * 1000;
@@ -108,6 +113,7 @@
   // ISO محلي بتوقيت القاهرة: "2026-12-31T18:30:00+02:00"
   function isoLocal(value) {
     var p = parts(value);
+    if (p.invalid) return "";
     return (
       p.y + "-" + two(p.mo) + "-" + two(p.d) + "T" +
       two(p.h) + ":" + two(p.mi) + ":" + two(p.s) + offsetText(value)

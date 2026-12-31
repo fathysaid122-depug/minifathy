@@ -161,7 +161,7 @@
 
   /* الكروت + القوس + الرجوع + الهيدر المتحرك */
   .board{ display:grid; gap:14px; margin-top:14px; }
-  @media (min-width:900px){ .board{ grid-template-columns:minmax(0,1fr) 340px; align-items:stretch; } }
+  @media (min-width:900px){ .board{ grid-template-columns:1fr; } }
   @media (max-width:899px){ .board{ grid-template-columns:1fr; } }
   .cards{ margin-top:12px; }
   .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
@@ -194,7 +194,8 @@
     border:1px solid var(--line); background:var(--panel2); color:var(--ink); margin-bottom:9px; }
   .quickadd::placeholder{ color:var(--dim); }
   .boss .rule{ font-size:var(--fs-s); color:var(--dim); margin:var(--sp3) 0 0; }
-  .moodbar{ display:flex; align-items:center; gap:var(--sp2); margin-top:12px; padding:0 2px; font-size:var(--fs-s); }
+  .moodbar{ display:flex; align-items:center; gap:var(--sp2); margin-top:12px; padding:10px var(--sp4);
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); font-size:var(--fs-s); }
   .moodbar .dot{ width:8px; height:8px; border-radius:50%; background:var(--dim); flex:0 0 auto; }
   .moodbar.bad .dot{ background:var(--danger); } .moodbar.bad b{ color:var(--danger); }
   .moodbar.ok .dot{ background:var(--ok); } .moodbar.ok b{ color:var(--ok); }
@@ -212,7 +213,7 @@
   .rem .rw{ flex:0 0 auto; font-size:12.5px; color:var(--warn); font-weight:700; }
   .rem button{ flex:0 0 auto; font:inherit; font-size:12.5px; min-height:36px; padding:0 10px; border-radius:8px;
     border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
-  #weekView{ max-width:720px; margin:0 auto; }
+  #weekView{ max-width:none; }
   .weeknav{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp2); margin:0 0 12px; }
   .weeknav .r{ font-size:13.5px; font-weight:700; text-align:center; flex:1 1 auto; }
   .wday{ margin-bottom:var(--sp5); }
@@ -274,8 +275,8 @@
 
   /* ديسكتوب: عمودين حقيقيين يملا الشاشة */
   @media (min-width:900px){
-    main.wrap{ max-width:1200px; }
-    header .wrap{ max-width:1200px; }
+    main.wrap{ max-width:960px; }
+    header .wrap{ max-width:960px; }
     .cols{ display:grid; grid-template-columns:minmax(0,1fr) 392px; gap:26px; align-items:start; }
     .col{ display:flex; flex-direction:column; min-width:0; gap:0; }
     .cols.solo{ grid-template-columns:minmax(0,720px); justify-content:center; }
@@ -297,7 +298,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=125"></script>
+<script src="theme.js?v=126"></script>
 </head>
 <body>
 
@@ -439,8 +440,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=125"></script>
-<script src="minifathy-cloud.js?v=125"></script>
-<script src="dashboard.js?v=125"></script>
+<script src="tz.js?v=126"></script>
+<script src="minifathy-cloud.js?v=126"></script>
+<script src="dashboard.js?v=126"></script>
 </body>
 </html>
