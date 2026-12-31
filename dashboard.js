@@ -212,22 +212,36 @@
   }
 
   /* ── المشرف: قرار واحد ── */
+  function skipped() { try { return JSON.parse(localStorage.getItem("mf.skip") || "[]") || []; } catch (e) { return []; } }
+  function skipTask(id) {
+    var s = skipped(); if (s.indexOf(id) < 0) s.push(id);
+    try { localStorage.setItem("mf.skip", JSON.stringify(s.slice(-60))); } catch (e) {}
+  }
+  function unskipAll() { try { localStorage.removeItem("mf.skip"); } catch (e) {} }
+
+  /* قاعدة القرار: متأخر ← ميعاده النهاردة ← وكيل موقّف ← الأقدم */
   function bossBlock(now) {
-    var late = S.tasks.filter(function (t) { return isLate(t, now); });
+    var sk = skipped();
+    var open = S.tasks.filter(function (t) { return t.status !== "done" && sk.indexOf(t.id) < 0; });
+    var today = new Date(now).toDateString();
+    var byDue = function (a, b) { return new Date(a.due || 8640000000000000) - new Date(b.due || 8640000000000000); };
+    var owner = function (t) { return t.owner ? t.owner + " · " : ""; };
+    var late = open.filter(function (t) { return isLate(t, now); }).sort(byDue);
     if (late.length) {
-      var t = sortTasks(late, now)[0];
-      return { k: "أهم حاجة دلوقتي", t: t.title, why: (t.owner ? t.owner + " · " : "") + lateText(t.due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : ""), task: t };
+      return { k: "متأخر", t: late[0].title, task: late[0],
+        why: owner(late[0]) + lateText(late[0].due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : "") };
     }
-    var soon = sortTasks(S.tasks.filter(function (t) { return t.status !== "done" && t.due; }), now)[0];
-    if (soon) {
-      var d = new Date(soon.due);
-      var same = d.toDateString() === new Date(now).toDateString();
-      return { k: "اللي جاي", t: soon.title, why: (soon.owner ? soon.owner + " · " : "") + (same ? "النهاردة " + clock(soon.due) : dayName(d) + " · " + clock(soon.due)), task: soon };
+    var tod = open.filter(function (t) { return t.due && new Date(t.due).toDateString() === today; }).sort(byDue);
+    if (tod.length) return { k: "ميعاده النهاردة", t: tod[0].title, task: tod[0], why: owner(tod[0]) + "النهاردة " + clock(tod[0].due) };
+    var bl = (S.agents || []).filter(function (a) { return a && a.status === "blocked"; }).map(function (a) { return a.name || a.id; });
+    var stop = open.filter(function (t) { return bl.indexOf(t.owner) >= 0; });
+    if (stop.length) return { k: "وكيل موقّف", t: stop[0].title, task: stop[0], why: "مستني " + (stop[0].owner || "وكيل") + " — موقّف" };
+    var rest = open.slice().sort(byDue);
+    if (rest.length) {
+      var r = rest[0];
+      return { k: "الأقدم", t: r.title, task: r,
+        why: owner(r) + (r.due ? dayName(new Date(r.due)) + " · " + clock(r.due) : sectName(sectionOf(r))) };
     }
-    var mine = sortTasks(S.tasks.filter(function (t) { return t.status !== "done" && t.owner === "فتحي"; }), now)[0];
-    if (mine) return { k: "أهم حاجة دلوقتي", t: mine.title, why: "مطلوب منك · " + sectName(sectionOf(mine)), task: mine };
-    var todo = S.tasks.filter(function (t) { return t.status !== "done"; })[0];
-    if (todo) return { k: "أهم حاجة دلوقتي", t: todo.title, why: (todo.owner || "") + " · " + sectName(sectionOf(todo)), task: todo };
     return null;
   }
 
@@ -247,34 +261,62 @@
       '<div class="glabel">خلصت ' + mineDone + " من " + total + " عليك</div></div>";
   }
 
+  function persona() {
+    return '<svg class="who" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<circle cx="24" cy="15" r="7.6" fill="none" stroke="currentColor" stroke-width="2.6"/>' +
+      '<path d="M9 41c0-8.4 6.9-13.4 15-13.4S39 32.6 39 41" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  }
+  function bigState(o) {
+    return '<div class="bigstate">' + (o.spin ? '<div class="spin"></div>' : o.persona ? persona() : "") +
+      '<p class="l1">' + esc(o.t) + "</p>" + (o.w ? '<p class="l2">' + esc(o.w) + "</p>" : "") +
+      (o.btn ? '<div class="act"><button class="btn pri" id="' + o.btn.id + '" type="button">' + esc(o.btn.label) + "</button></div>" : "") +
+      "</div>";
+  }
+
   function renderBoss(now) {
     var box = $("boss");
     if (!box) return;
     var k = stateKind();
-    if (k === "token" || k === "empty" || k === "old" || k === "error" || k === "repo") {
-      var t = k === "token" ? "لسه مربوطش المخزن" : k === "repo" ? "اسم الريبو غلط" : k === "old" ? "ملف المهام بشكل قديم" : k === "empty" ? "لسه مفيش بيانات في المخزن" : "مش قادر أقرا البيانات";
-      var w = k === "token" ? "اربطه مرة واحدة وهيفضل معاك على أي جهاز." : k === "repo" ? "لازم يبقى بالشكل: اسمك/اسم-الريبو" : k === "old" ? "مش هكتب فوقه — محتاج نظبطه الأول." : k === "empty" ? "المخزن فاضي، مفيش وكلاء ولا مهام." : "جرّب تحديث الصفحة.";
-      box.innerHTML = '<div class="boss"><div class="dtext"><span class="k">البداية</span><p class="t">' + esc(t) + '</p><p class="why">' + esc(w) + "</p>" +
-        '<div class="act"><button class="btn pri" id="bossConnect" type="button">اربط المخزن</button></div></div></div>';
+    if (k !== "ok") {
+      var o;
+      if (k === "loading") o = { spin: 1, t: "بجيب بياناتك", w: "لحظة واحدة…" };
+      else if (k === "token") o = { persona: 1, t: "لسه مربوطش المخزن", w: "اربطه مرة واحدة وهيفضل معاك على أي جهاز.", btn: { id: "bossConnect", label: "اربط المخزن" } };
+      else if (k === "auth") o = { persona: 1, t: "التوكن مرفوض", w: "الصفحة مش بتقرا بياناتك — التوكن مش شغال.", btn: { id: "bossConnect", label: "حدّث التوكن" } };
+      else if (k === "repo") o = { persona: 1, t: "اسم الريبو غلط", w: "لازم يبقى بالشكل: اسمك/اسم-الريبو", btn: { id: "bossConnect", label: "عدّل الريبو" } };
+      else if (k === "empty") o = { persona: 1, t: "المخزن فاضي", w: "مفيش وكلاء ولا مهام فيه لسه.", btn: { id: "bossConnect", label: "افتح الإعدادات" } };
+      else if (k === "old") o = { persona: 1, t: "ملف المهام بشكل قديم", w: "مش هكتب فوقه — محتاج نظبطه الأول.", btn: { id: "bossConnect", label: "افتح الإعدادات" } };
+      else o = { persona: 1, t: "مش قادر أقرا البيانات", w: k === "net" ? "النت أو المخزن مش بيرد." : "حصل خطأ في القراءة.", btn: { id: "bossRetry", label: "جرّب تاني" } };
+      box.innerHTML = bigState(o);
       var c = $("bossConnect");
       if (c) c.addEventListener("click", function () { openSheet("syncSheet"); });
+      var rb = $("bossRetry");
+      if (rb) rb.addEventListener("click", function () { refresh(); });
       return;
     }
-    if (k !== "ok") { box.innerHTML = ""; return; }
     var b = bossBlock(now);
     if (!b) {
-      box.innerHTML = '<div class="boss"><div class="dtext"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p><p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
-        '<div class="act"><button class="btn pri" id="bossAdd" type="button">+ مهمة</button></div></div></div>';
+      var anyOpen = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
+      box.innerHTML = anyOpen
+        ? '<div class="boss"><div class="dtext"><span class="k">دلوقتي</span><p class="t">كل حاجة مأجّلة</p><p class="why">أخّرت كل المهام — رجّعهم عشان القرار يشتغل.</p>' +
+          '<div class="act"><button class="btn" id="bossUnskip" type="button">رجّعهم</button></div></div></div>'
+        : '<div class="boss"><div class="dtext"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p><p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
+          '<div class="act"><button class="btn pri" id="bossAdd" type="button">+ مهمة</button></div></div></div>';
       var a = $("bossAdd");
       if (a) a.addEventListener("click", function () { openTask(null); });
+      var us = $("bossUnskip");
+      if (us) us.addEventListener("click", function () { unskipAll(); renderAll(); });
       return;
     }
     box.innerHTML = '<div class="boss"><div class="dtext"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
       '<p class="why">' + esc(b.why) + "</p>" +
-      (b.task && b.task.status !== "done" ? '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button></div>' : "") +
+      '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button>' +
+      '<button class="btn" id="bossSkip" type="button">مش دلوقتي</button></div>' +
+      '<p class="rule">القرار: متأخر ← ميعاده النهاردة ← وكيل موقّف ← الأقدم</p>' +
       "</div>" + gaugeHtml(now) + "</div>";
     var dd = $("bossDone");
     if (dd) dd.addEventListener("click", function () { setStatus(b.task.id, "done"); });
+    var skb = $("bossSkip");
+    if (skb) skb.addEventListener("click", function () { skipTask(b.task.id); renderAll(); toast("أخّرتها — القرار جاب اللي بعدها"); });
   }
 
   /* ── قوس الحالة ── */
@@ -290,11 +332,13 @@
       var todo = list.length - late - doing;
       var mine = list.filter(function (t) { return t.owner === "فتحي"; }).length;
       var w = function (n) { return Math.max(0, Math.round((n / list.length) * 100)); };
+      var mineTxt = mine ? "<b>" + mine + " عليك</b>" : "كله عند النظام";
+      var sysTxt = (mine && list.length - mine) ? " · " + (list.length - mine) + " عند النظام" : "";
+      var lateTxt = late ? ' · <i>' + late + " متأخر</i>" : "";
       return '<button class="card" type="button" data-s="' + s.key + '">' +
         '<span class="cn">' + esc(s.name) + "</span>" +
         '<span class="cc">' + list.length + "</span>" +
-        '<span class="cs">' + (mine ? mine + " عليك" : "كله عند النظام") + (late ? " · " + late + " متأخر" : "") + "</span>" +
-        '<span class="cbar"><i class="b-late" style="width:' + w(late) + '%"></i><i class="b-doing" style="width:' + w(doing) + '%"></i><i class="b-todo" style="width:' + w(todo) + '%"></i></span>' +
+        '<span class="cs">' + mineTxt + sysTxt + lateTxt + "</span>" +
         "</button>";
     }).join("");
   }
@@ -350,17 +394,16 @@
   function taskRow(t, now) {
     var late = isLate(t, now);
     var meta = [];
-    if (t.owner) meta.push(esc(t.owner));
     if (t.due) {
-      var d = new Date(t.due);
-      var same = d.toDateString() === new Date(now).toDateString();
-      meta.push((same ? "النهاردة " : dayName(d) + " ") + clock(t.due));
+      var d2 = new Date(t.due);
+      var same = d2.toDateString() === new Date(now).toDateString();
+      meta.push('<span class="' + (late ? "lt" : "") + '">' + (same ? "النهاردة " : dayName(d2) + " ") + clock(t.due) + (late ? " · " + lateText(t.due, now) : "") + "</span>");
     }
-    if (late) meta.push('<span class="lt">' + lateText(t.due, now) + "</span>");
+    meta.push("<span>" + esc(sectName(sectionOf(t))) + "</span>");
     return '<div class="task ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" data-id="' + esc(t.id) + '">' +
       '<button class="chk" type="button" aria-label="خلص" data-act="toggle">' + (t.status === "done" ? "✓" : "") + "</button>" +
       '<div class="mid" data-act="edit"><p class="ti">' + esc(t.title) + "</p>" +
-      (meta.length ? '<p class="meta">' + meta.join(" · ") + "</p>" : "") + "</div>" +
+      '<p class="meta">' + meta.join(" · ") + "</p></div>" +
       '<button class="x" type="button" aria-label="امسح" data-act="del">✕</button></div>';
   }
 
@@ -425,19 +468,7 @@
 
   function renderState() {
     var box = $("stateBox");
-    if (!box) return;
-    var k = stateKind();
-    if (k === "auth") {
-      box.innerHTML = '<div class="warnbar"><span>التوكن مرفوض — الصفحة مش بتقرا بياناتك.</span><button class="btn" id="fixToken" type="button">حدّث التوكن</button></div>';
-    } else if (k === "net") {
-      box.innerHTML = '<div class="warnbar"><span>مش قادر أوصل للمخزن.</span><button class="btn" id="retryNet" type="button">جرّب تاني</button></div>';
-    } else {
-      box.innerHTML = "";
-    }
-    var b1 = $("fixToken");
-    if (b1) b1.addEventListener("click", function () { openSheet("syncSheet"); });
-    var b2 = $("retryNet");
-    if (b2) b2.addEventListener("click", function () { refresh(); });
+    if (box) box.innerHTML = "";
   }
 
   /* ── الشاشات ── */
@@ -640,6 +671,20 @@
       openSheet("syncSheet");
     });
     $("addBtn").addEventListener("click", function () { openTask(null); });
+    var qa = $("quickAdd");
+    if (qa) qa.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var title = qa.value.trim();
+      if (!title) return;
+      var end = new Date(); end.setHours(23, 59, 0, 0);
+      var nt = { id: "t" + Date.now().toString(36), title: title, owner: "فتحي", due: end.toISOString(), status: "todo", note: "", updated_at: new Date().toISOString() };
+      S.tasks.push(nt);
+      if (S.view.kind === "tasks" && S.view.section !== "all" && S.view.section !== "done") SECT[nt.id] = S.view.section;
+      qa.value = "";
+      saveTasks("مهام: إضافة " + title.slice(0, 40));
+      renderAll();
+      toast("اتضافت");
+    });
     $("taskSave").addEventListener("click", saveTaskForm);
     $("taskDel").addEventListener("click", function () {
       if (!S.editing) return;

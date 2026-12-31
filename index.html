@@ -176,10 +176,21 @@
     background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:var(--sp4); min-height:120px; }
   .card:active{ transform:scale(.995); }
   .card .cn{ font-size:15px; font-weight:700; }
-  .card .cc{ font-size:calc(26px * var(--fscale)); font-weight:700; line-height:1.1; }
-  .card .cs{ font-size:14px; color:var(--dim); }
-  .cbar{ display:block; height:3px; background:var(--line); border-radius:2px; margin-top:auto; }
-  .cbar i{ display:block; height:3px; background:var(--accent); border-radius:2px; }
+  .card .cc{ font-size:calc(19px * var(--fscale)); font-weight:700; line-height:1.1; }
+  .card .cs{ font-size:13.5px; color:var(--soft); margin-top:auto; }
+  .card .cs b{ color:var(--accent); font-weight:700; }
+  .card .cs i{ color:var(--danger); font-style:normal; }
+    .bigstate{ margin:16px 0 0; padding:26px 18px; border-radius:var(--r); background:var(--panel); border:1px solid var(--line); text-align:center; }
+  .bigstate .who{ width:54px; height:54px; margin:0 auto var(--sp3); display:block; color:var(--accent); }
+  .bigstate .l1{ font-size:var(--fs-l); font-weight:700; margin:0; }
+  .bigstate .l2{ font-size:var(--fs-s); color:var(--soft); margin:var(--sp2) 0 0; }
+  .bigstate .act{ margin-top:var(--sp4); display:flex; justify-content:center; gap:var(--sp2); }
+  .spin{ width:26px; height:26px; margin:0 auto var(--sp3); border-radius:50%; border:2.5px solid var(--line); border-top-color:var(--accent); animation:sp .8s linear infinite; }
+  @keyframes sp{ to{ transform:rotate(360deg); } }
+  .quickadd{ width:100%; font:inherit; font-size:calc(14px * var(--fscale)); padding:10px 12px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel2); color:var(--ink); margin-bottom:9px; }
+  .quickadd::placeholder{ color:var(--dim); }
+  .boss .rule{ font-size:var(--fs-s); color:var(--dim); margin:var(--sp3) 0 0; }
   .taskgrp{ margin-bottom:var(--sp5); }
   .taskgrp h3{ display:flex; align-items:center; gap:var(--sp2); font-size:var(--fs-s); color:var(--dim);
     font-weight:700; margin:0 0 var(--sp2); }
@@ -251,7 +262,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=118"></script>
+<script src="theme.js?v=120"></script>
 </head>
 <body>
 
@@ -287,6 +298,7 @@
       <button class="icobtn" id="addBtn" type="button">+ مهمة</button>
       <button class="icobtn" id="exportBtn" type="button">تصدير</button>
     </div>
+    <input class="quickadd" id="quickAdd" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
     <div class="filters" id="filters"></div>
     <div id="taskList"></div>
   </section>
@@ -367,7 +379,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=118"></script>
-<script src="dashboard.js?v=118"></script>
+<script src="minifathy-cloud.js?v=120"></script>
+<script src="dashboard.js?v=120"></script>
 </body>
 </html>
