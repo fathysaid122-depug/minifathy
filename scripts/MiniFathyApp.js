@@ -23,6 +23,9 @@ const APP = (function () {
   const INBOX_FILE = "inbox.json";
   const ROUTER_FILE = "router.json";
   const SCHEME = "mfathy://";
+  const SITE_BASE = "https://fathysaid122-depug.github.io/minifathy";
+  const REMOTE_POSES = SITE_BASE + "/poses/poses.json";
+  const CACHE_FILE = ".poses-cache.json";
 
   const MAX_LINE = 60;
   const MAX_ASK = 300;
@@ -131,13 +134,16 @@ const APP = (function () {
     const seen = {};
     const arr = Array.isArray(names) ? names : [];
     for (let i = 0; i < arr.length; i++) {
-      const raw = String(arr[i] || "");
+      // بتقبل أسماء ملفات (من الجهاز) أو كائنات جاهزة (من poses.json على الموقع).
+      const item = arr[i];
+      const isObj = item && typeof item === "object";
+      const raw = isObj ? String(item.file || "") : String(item || "");
       if (!/\.(png|jpe?g|webp)$/i.test(raw)) continue;
-      const key = raw.replace(/\.(png|jpe?g|webp)$/i, "");
+      const key = isObj && item.key ? String(item.key) : raw.replace(/\.(png|jpe?g|webp)$/i, "");
       if (!key || key.charAt(0) === "." || seen[key]) continue;
       if (isFallbackKey(key)) continue;
       seen[key] = true;
-      const m = pickMeta(meta, key);
+      const m = isObj ? item : pickMeta(meta, key);
       const label = m.label ? truncate(m.label, MAX_LABEL) : truncate(prettifyName(key), MAX_LABEL);
       const status = STATUS_COLORS[m.status] ? m.status : DEFAULT_STATUS;
       list.push({ key: key, file: raw, label: label, status: status });
@@ -188,6 +194,7 @@ const APP = (function () {
     const list = Array.isArray(poses) ? poses : [];
     const o = opts || {};
     const fbFile = o.fallbackFile || "fallback.png";
+    const imageBase = typeof o.imageBase === "string" ? o.imageBase : POSES_DIR + "/";
     const base = {
       ok: false,
       kind: "empty",
@@ -293,6 +300,7 @@ const APP = (function () {
       timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت مش معروف",
       ageText: ageMs === null ? "" : formatAge(ageMs),
       poseFile: poseFile,
+      poseSrc: poseFile ? imageBase + poseFile : "",
       poseMissing: poseMissing,
       note: poseMissing ? "مفيش صورة للوضعية دي — دي البديلة" : future ? "الوقت في المستقبل" : "",
       stale: stale,
@@ -431,8 +439,9 @@ const APP = (function () {
 
   // ───────────────────────── HTML ─────────────────────────
 
-  function buildGridHTML(poses) {
+  function buildGridHTML(poses, imageBase) {
     const list = Array.isArray(poses) ? poses : [];
+    const base = typeof imageBase === "string" ? imageBase : POSES_DIR + "/";
     if (!list.length) {
       return '<p class="empty">مفيش وضعيات في poses/ — حط الصور جواه وبعدين افتح التطبيق تاني.</p>';
     }
@@ -441,7 +450,7 @@ const APP = (function () {
       const p = list[i];
       out +=
         '<button class="cell" data-key="' + esc(p.key) + '" data-label="' + esc(p.label) + '" onclick="pick(this)">' +
-        '<span class="thumb"><img src="' + esc(POSES_DIR + "/" + p.file) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'miss\')"></span>' +
+        '<span class="thumb"><img src="' + esc(base + p.file) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'miss\')"></span>' +
         '<span class="cap">' + esc(p.label) +
         (p.angle ? '<small class="ang">' + esc(p.angle) + "</small>" : "") +
         "</span>" +
@@ -454,7 +463,7 @@ const APP = (function () {
     const v = view || {};
     const o = opts || {};
     const color = v.color || STATUS_COLORS[DEFAULT_STATUS];
-    const poseSrc = v.poseFile ? POSES_DIR + "/" + v.poseFile : "";
+    const poseSrc = v.poseSrc || (v.poseFile ? POSES_DIR + "/" + v.poseFile : "");
     const img = poseSrc
       ? '<img id="pose" src="' + esc(poseSrc) + '" alt="" onerror="this.classList.add(\'miss\');document.getElementById(\'poseNote\').textContent=\'الصورة مش موجودة\';' +
         'document.getElementById(\'poseNote\').style.display=\'block\'">'
@@ -488,7 +497,7 @@ const APP = (function () {
 
       '<div class="sheet" id="sheet-poses" aria-hidden="true">' +
       '<div class="sheethead"><span>اختار وضعيتك</span><button class="x" onclick="closeSheet(\'poses\')">تم</button></div>' +
-      '<div class="sheetbody">' + buildGridHTML(poses) + "</div></div>" +
+      '<div class="sheetbody">' + buildGridHTML(poses, o.imageBase) + "</div></div>" +
 
       '<div class="sheet" id="sheet-ask" aria-hidden="true">' +
       '<div class="sheethead"><span>اسأل الأيجنت</span><button class="x" onclick="closeSheet(\'ask\')">إلغاء</button></div>' +
@@ -713,12 +722,107 @@ const APP = (function () {
     return target;
   }
 
+  function fetchJson(url, timeoutSec) {
+    // بيرجع {data} أو {error}. مفيش نت = خطأ واضح، مش استثناء بيكسر التطبيق.
+    if (typeof Request !== "function") return Promise.resolve({ error: "Request مش متاح" });
+    return new Promise(function (resolve) {
+      let done = false;
+      const finish = function (v) {
+        if (!done) {
+          done = true;
+          resolve(v);
+        }
+      };
+      try {
+        const r = new Request(url);
+        r.timeoutInterval = timeoutSec || 8;
+        r.method = "GET";
+        r.loadString()
+          .then(function (text) {
+            try {
+              finish({ data: JSON.parse(text), raw: text });
+            } catch (e) {
+              finish({ error: "JSON بايظ من الموقع" });
+            }
+          })
+          .catch(function (e) {
+            finish({ error: e && e.message ? e.message : String(e) });
+          });
+      } catch (e) {
+        finish({ error: e && e.message ? e.message : String(e) });
+      }
+      setTimeout(function () {
+        finish({ error: "الموقع مش بيرد" });
+      }, (timeoutSec || 8) * 1000 + 500);
+    });
+  }
+
+  // المصدر البعيد: poses.json من الموقع، وبعدين الكاش المحلي لو النت قطع.
+  async function loadRemote(found) {
+    const out = {
+      poses: [],
+      source: "none",
+      imageBase: SITE_BASE + "/poses/",
+      fallbackFile: "fallback.png",
+      remoteError: null,
+      cacheUsed: false,
+    };
+    const remote = await fetchJson(REMOTE_POSES, 8);
+    if (remote.data) {
+      out.poses = buildPoseList(remote.data.poses || remote.data, {});
+      if (out.poses.length) {
+        out.source = "remote";
+        if (found && found.fm && found.dir) {
+          try {
+            writeJsonAtomic(found.fm, found.dir, CACHE_FILE, remote.data);
+          } catch (e) {}
+        }
+        return out;
+      }
+      out.remoteError = "poses.json من الموقع فاضي";
+    } else {
+      out.remoteError = remote.error || "الموقع مش متاح";
+    }
+    if (found && found.fm && found.dir) {
+      const cached = readJsonFile(found.fm, found.fm.joinPath(found.dir, CACHE_FILE));
+      if (cached.data) {
+        const list = buildPoseList(cached.data.poses || cached.data, {});
+        if (list.length) {
+          out.poses = list;
+          out.source = "cache";
+          out.cacheUsed = true;
+          return out;
+        }
+      }
+    }
+    return out;
+  }
+
   async function loadAll() {
     const found = firstExistingDir();
-    if (!found) return { found: null, raw: null, stateError: null, poses: [], indexMeta: {}, posesDir: null };
+    const base = {
+      found: null,
+      raw: null,
+      stateError: null,
+      poses: [],
+      indexMeta: {},
+      posesDir: null,
+      stateObj: null,
+      fallbackFile: null,
+      source: "none",
+      imageBase: POSES_DIR + "/",
+      remoteError: null,
+      cacheUsed: false,
+    };
+
+    // مفيش مجلد خالص: الموقع هو المصدر.
+    if (!found) {
+      const remote = await loadRemote(null);
+      return Object.assign({}, base, remote, { source: remote.source });
+    }
+
     const fm = found.fm;
     const dir = found.dir;
-
     let posesDir = null;
     try {
       const p = fm.joinPath(dir, POSES_DIR);
@@ -740,19 +844,37 @@ const APP = (function () {
     const idx = readJsonFile(fm, fm.joinPath(dir, INDEX_FILE));
     const idx2 = idx.data ? idx : readJsonFile(fm, fm.joinPath(posesDir, INDEX_FILE));
     const meta = (idx2.data && idx2.data.states) || {};
-
-    const poses = buildPoseList(names, meta);
     const st = readJsonFile(fm, fm.joinPath(dir, STATE_FILE));
-    return {
+    const poses = buildPoseList(names, meta);
+    let fallbackFile = findFallback(names);
+
+    // صور محلية موجودة؟ يبقى محلي الأول.
+    if (poses.length) {
+      return Object.assign({}, base, {
+        found: found,
+        raw: st.raw,
+        stateError: st.error,
+        poses: poses,
+        indexMeta: meta,
+        posesDir: posesDir,
+        stateObj: st.data,
+        fallbackFile: fallbackFile,
+        source: "local",
+        imageBase: POSES_DIR + "/",
+      });
+    }
+
+    // مفيش صور محلية: نجرّب الموقع، وبعده الكاش.
+    const remote = await loadRemote(found);
+    return Object.assign({}, base, remote, {
       found: found,
       raw: st.raw,
       stateError: st.error,
-      poses: poses,
       indexMeta: meta,
       posesDir: posesDir,
       stateObj: st.data,
-      fallbackFile: findFallback(names),
-    };
+      fallbackFile: fallbackFile || remote.fallbackFile,
+    });
   }
 
   async function main() {
@@ -761,6 +883,7 @@ const APP = (function () {
     const view = resolveView(data.raw, now, data.poses, {
       error: data.stateError,
       fallbackFile: data.fallbackFile || undefined,
+      imageBase: data.imageBase,
     });
     const wv = new WebView();
     let busy = false;
@@ -853,8 +976,14 @@ const APP = (function () {
       return true;
     };
 
-    const baseURL = data.posesDir ? "file://" + encodeURI(data.found.dir) + "/" : undefined;
-    await wv.loadHTML(buildPageHTML(view, data.poses, {}), baseURL);
+    // baseURL: ملف محلي لو الصور من الجهاز، وhttps بتاع الموقع لو الصور من النت.
+    let baseURL;
+    if (data.source === "local" && data.found && data.posesDir) {
+      baseURL = "file://" + encodeURI(data.found.dir) + "/";
+    } else {
+      baseURL = SITE_BASE + "/";
+    }
+    await wv.loadHTML(buildPageHTML(view, data.poses, { imageBase: data.imageBase }), baseURL);
     await wv.present(true);
     Script.complete();
   }
@@ -871,6 +1000,8 @@ const APP = (function () {
     prettifyName: prettifyName,
     buildPoseList: buildPoseList,
     findFallback: findFallback,
+    loadRemote: loadRemote,
+    fetchJson: fetchJson,
     angleWord: angleWord,
     pickMeta: pickMeta,
     isFallbackKey: isFallbackKey,
@@ -886,6 +1017,9 @@ const APP = (function () {
     isoLocal: isoLocal,
     CSS: CSS,
     PAGE_JS: PAGE_JS,
+    SITE_BASE: SITE_BASE,
+    REMOTE_POSES: REMOTE_POSES,
+    CACHE_FILE: CACHE_FILE,
     ios: ios,
     main: main,
   };
