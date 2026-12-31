@@ -160,10 +160,6 @@
   .board{ display:grid; gap:14px; margin-top:14px; }
   @media (min-width:900px){ .board{ grid-template-columns:minmax(0,1fr) 340px; align-items:stretch; } }
   @media (max-width:899px){ .board{ grid-template-columns:1fr; } }
-  .allrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin-top:12px;
-    padding:0 16px; min-height:56px; border-radius:var(--r); border:1px solid var(--line); background:var(--panel);
-    color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
-  .allrow b{ font-size:calc(20px * var(--fscale)); }
   .cards{ margin-top:12px; }
   .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
   .gauge{ width:100%; max-width:210px; display:block; margin:0 auto; }
@@ -255,7 +251,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=112"></script>
+<script src="theme.js?v=114"></script>
 </head>
 <body>
 
@@ -279,7 +275,6 @@
       <div id="gaugeBox"></div>
     </div>
     <div id="cardsGrid" class="cards"></div>
-    <button class="allrow" id="allRow" type="button" hidden></button>
   </section>
 
   <section id="listView" hidden>
@@ -372,7 +367,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=112"></script>
-<script src="dashboard.js?v=112"></script>
+<script src="minifathy-cloud.js?v=114"></script>
+<script src="dashboard.js?v=114"></script>
 </body>
 </html>
