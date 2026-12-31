@@ -72,6 +72,16 @@
     return h;
   }
 
+  // رسالة مفهومة بدل رقم الرد الصامت
+  function statusText(status) {
+    if (status === 401) return "التوكن مرفوض (401) — اعمله جديد";
+    if (status === 403) return "التوكن مش معاه صلاحية على الريبو (403)";
+    if (status === 404) return "الريبو أو الملف مش موجود، أو التوكن مش شايفه (404)";
+    if (status === 409) return "حد كتب قبلك في نفس اللحظة (409) — جرّب تاني";
+    if (status === 422) return "الطلب مرفوض (422) — غالباً التوكن مش معاه Contents: Read and write";
+    return "رد " + status;
+  }
+
   async function get() {
     var c = cfg();
     if (!c.repo) return { ok: false, error: "مفيش ريبو متسجل" };
@@ -85,8 +95,7 @@
       return { ok: false, error: "الشبكة: " + ((e && e.message) || e) };
     }
     if (res.status === 404) return { ok: true, doc: null, sha: null };
-    if (res.status === 401) return { ok: false, error: "التوكن مرفوض (401) — اعمله جديد" };
-    if (!res.ok) return { ok: false, error: "رد " + res.status };
+    if (!res.ok) return { ok: false, error: statusText(res.status) };
     var j;
     try { j = await res.json(); } catch (e) { return { ok: false, error: "رد مش JSON" }; }
     var doc;
@@ -116,10 +125,7 @@
       return { ok: false, error: "الشبكة: " + ((e && e.message) || e) };
     }
     if (res.status === 409) return { ok: false, conflict: true, error: "حد تاني كتب في نفس اللحظة — جرّب تاني" };
-    if (res.status === 401 || res.status === 403) {
-      return { ok: false, error: "التوكن مرفوض أو مش معاه صلاحية كتابة (" + res.status + ")" };
-    }
-    if (!res.ok) return { ok: false, error: "رد " + res.status };
+    if (!res.ok) return { ok: false, error: statusText(res.status) };
     var j = null;
     try { j = await res.json(); } catch (e) {}
     return { ok: true, sha: (j && j.content && j.content.sha) || null };
@@ -142,7 +148,7 @@
     } catch (e) {
       return { ok: false, step: "write", error: "الشبكة: " + ((e && e.message) || e) };
     }
-    if (!w.ok) return { ok: false, step: "write", error: "رد " + w.status };
+    if (!w.ok) return { ok: false, step: "write", error: statusText(w.status) };
 
     var r;
     try {
@@ -152,7 +158,7 @@
     } catch (e) {
       return { ok: false, step: "read", error: "الشبكة: " + ((e && e.message) || e) };
     }
-    if (!r.ok) return { ok: false, step: "read", error: "رد " + r.status };
+    if (!r.ok) return { ok: false, step: "read", error: statusText(r.status) };
 
     var rj = await r.json();
     var got;
