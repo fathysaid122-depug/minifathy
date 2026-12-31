@@ -37,6 +37,8 @@
   function clock(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "—";
+    // توقيت القاهرة من tz.js لو متحمّل، وإلا توقيت الجهاز.
+    if (window.MF_TZ) return window.MF_TZ.clock(d.getTime());
     return two(d.getHours()) + ":" + two(d.getMinutes());
   }
 
@@ -215,7 +217,21 @@
     });
   }
 
+  // توقيت القاهرة: الصفحة دي بتجيب tz.js من مجلد الموقع لو مش محمّل،
+  // وبعدها بنرسم — عشان الساعة تظهر بتوقيت القاهرة مش بتوقيت الجهاز.
+  function loadTZ() {
+    return new Promise(function (resolve) {
+      if (window.MF_TZ) return resolve();
+      var s = document.createElement("script");
+      s.src = "../tz.js";
+      s.onload = function () { resolve(); };
+      s.onerror = function () { resolve(); };
+      document.head.appendChild(s);
+    });
+  }
+
   async function boot() {
+    await loadTZ();
     try {
       var res = await fetch(POSES_URL, { cache: "no-cache" });
       var data = await res.json();

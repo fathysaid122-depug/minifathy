@@ -576,14 +576,27 @@ textarea:focus { outline: none; border-color: rgba(10, 132, 255, 0.6); }
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   margin: 13px 4px 1px;
+  padding-top: 2px;
   font-size: 12.5px;
   font-weight: 700;
+  line-height: 1.6;
   color: var(--soft);
+  overflow: visible;
 }
 .tasklist > .dayhead:first-child { margin-top: 1px; }
-.dayhead small { font-size: 11px; font-weight: 600; color: var(--dim); }
+.dayhead > span { flex: 1 1 auto; min-width: 0; overflow: visible; }
+.dayhead small {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: visible;
+  padding-inline-end: 1px;
+}
 .dayhead.late { color: #ff9f0a; }
 .dayhead.late small { color: #ff9f0a; }
 

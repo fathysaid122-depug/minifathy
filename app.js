@@ -5,6 +5,9 @@
 (function (root) {
   "use strict";
 
+  // التوقيت: كل عرض وكتابة للوقت بتوقيت القاهرة عن طريق tz.js.
+  var TZ = root.MF_TZ || null;
+
   // ───────────────────────── ثوابت ─────────────────────────
 
   var STORE_STATE = "mf.state.v1";
@@ -59,6 +62,7 @@
 
   function formatClock(date) {
     if (!(date instanceof Date) || !isFinite(date.getTime())) return "—";
+    if (TZ) return TZ.clock(date.getTime());
     return two(date.getHours()) + ":" + two(date.getMinutes());
   }
 
@@ -82,6 +86,7 @@
 
   function isoLocal(date) {
     var d = date instanceof Date ? date : new Date();
+    if (TZ) return TZ.isoLocal(d.getTime());
     var off = -d.getTimezoneOffset();
     var sign = off >= 0 ? "+" : "-";
     var a = Math.abs(off);

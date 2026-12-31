@@ -1,9 +1,55 @@
 // tasks.js — ميني فتحي · الكالندر والمهام
 // ١) منطق خالص (بيتختبر في نود) ٢) تخزين محلي ٣) مزامنة اختيارية مع الراوتر ٤) شاشة المهام.
 // مفيش أي مكتبة خارجية. الشاشة دي عربي RTL وموبايل أولًا، وبتشتغل من غير نت.
+// كل تاريخ ووقت هنا بتوقيت القاهرة عن طريق tz.js — مش توقيت الجهاز.
 
 (function (root) {
   "use strict";
+
+  // ───────────────────────── التوقيت ─────────────────────────
+  // tz.js بيتحمّل قبل الملف ده. لو مش موجود لأي سبب، بنكمل بتوقيت الجهاز
+  // وبنعلّم degraded عشان الواجهة تقول إن الوقت مش مظبوط على القاهرة.
+
+  var TZ = root.MF_TZ;
+  if (!TZ && typeof require === "function") {
+    try {
+      TZ = require("./tz.js");
+    } catch (e) {
+      TZ = null;
+    }
+  }
+  if (!TZ) {
+    TZ = (function () {
+      function p(v) {
+        var d = v instanceof Date ? v : new Date(typeof v === "number" ? v : Date.now());
+        return { y: d.getFullYear(), mo: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds() };
+      }
+      function two(n) { return n < 10 ? "0" + n : String(n); }
+      function key(v) { var q = p(v); return q.y + "-" + two(q.mo) + "-" + two(q.d); }
+      return {
+        degraded: true,
+        name: "local",
+        two: two,
+        dateKey: key,
+        clock: function (v) { var q = p(v); return two(q.h) + ":" + two(q.mi); },
+        isoLocal: function (v) {
+          var q = p(v);
+          var off = -(v instanceof Date ? v : new Date(v)).getTimezoneOffset();
+          var sign = off >= 0 ? "+" : "-";
+          var a = Math.abs(off);
+          return key(v) + "T" + two(q.h) + ":" + two(q.mi) + ":" + two(q.s) + sign + two(Math.floor(a / 60)) + ":" + two(a % 60);
+        },
+        validKey: function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(String(k || "")); },
+        keyDay: function (k) { return new Date(k + "T00:00:00Z").getUTCDay(); },
+        addDaysKey: function (k, n) {
+          var d = new Date(k + "T00:00:00Z");
+          d.setUTCDate(d.getUTCDate() + Number(n || 0));
+          return d.getUTCFullYear() + "-" + two(d.getUTCMonth() + 1) + "-" + two(d.getUTCDate());
+        },
+        formatDay: function (k) { return k; }
+      };
+    })();
+  }
 
   // ───────────────────────── ثوابت ─────────────────────────
 
@@ -15,8 +61,6 @@
   var TOMB_DAYS = 30;
   var WEEK_LEN = 7;
   var MODES = { today: "النهاردة", week: "الأسبوع", all: "الكل" };
-  var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-  var WEEKDAYS = ["الأحد", "الاتنين", "الثلاثا", "الأربعا", "الخميس", "الجمعة", "السبت"];
 
   // ───────────────────────── أدوات ─────────────────────────
 
@@ -40,16 +84,9 @@
     return s.slice(0, Math.max(0, max - 1)).replace(/\s+$/, "") + "…";
   }
 
-  function isoLocal(date) {
-    var d = date instanceof Date ? date : new Date();
-    var off = -d.getTimezoneOffset();
-    var sign = off >= 0 ? "+" : "-";
-    var a = Math.abs(off);
-    return (
-      d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + "T" +
-      two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()) +
-      sign + two(Math.floor(a / 60)) + ":" + two(a % 60)
-    );
+  // ISO بتوقيت القاهرة (+02:00 شتاءً، +03:00 في التوقيت الصيفي).
+  function isoLocal(value) {
+    return TZ.isoLocal(value);
   }
 
   function parseIso(value) {
@@ -60,36 +97,29 @@
     return isFinite(t) ? new Date(t) : null;
   }
 
-  function dateKey(date) {
-    var d = date instanceof Date ? date : new Date(date);
-    if (!isFinite(d.getTime())) return "";
-    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  // "2026-12-31" — يوم القاهرة، مش يوم الجهاز.
+  function dateKey(value) {
+    return TZ.dateKey(value);
   }
 
+  // تاريخ المفتاح كـDate في UTC (للتحقق بس — العرض كله من TZ).
   function parseDateKey(key) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ""));
-    if (!m) return null;
-    var y = Number(m[1]);
-    var mo = Number(m[2]);
-    var day = Number(m[3]);
-    var d = new Date(y, mo - 1, day);
-    if (!isFinite(d.getTime())) return null;
-    // 2026-13-01 كان هيبقى 1 يناير 2027 — بنرفضه.
-    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== day) return null;
-    return d;
+    if (!TZ.validKey(key)) return null;
+    var k = String(key);
+    return new Date(Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10))));
   }
 
-  function addDays(date, n) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+  function addDaysKey(key, n) {
+    return TZ.addDaysKey(key, n);
   }
 
   function validTime(s) {
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || ""));
   }
 
+  // الساعة دلوقتي بتوقيت القاهرة "18:30"
   function nowClock(ms) {
-    var d = new Date(ms);
-    return two(d.getHours()) + ":" + two(d.getMinutes());
+    return TZ.clock(ms);
   }
 
   function newId(nowMs) {
@@ -355,25 +385,29 @@
 
   // ── التجميع للعرض ──
 
+  // "مهمة واحدة" · "مهمتين" · "٥ مهام" · "١٢ مهمة"
+  function countWord(n) {
+    var c = Number(n) || 0;
+    if (c === 1) return "مهمة واحدة";
+    if (c === 2) return "مهمتين";
+    if (c >= 3 && c <= 10) return c + " مهام";
+    return c + " مهمة";
+  }
+
   function dayLabel(key, nowMs) {
-    var now = new Date(typeof nowMs === "number" ? nowMs : Date.now());
-    var today = dateKey(now);
-    var d = parseDateKey(key);
-    if (!d) return "";
+    var today = dateKey(typeof nowMs === "number" ? nowMs : Date.now());
+    if (!TZ.validKey(key)) return "";
     var rel = "";
     if (key === today) rel = "النهاردة";
-    else if (key === dateKey(addDays(now, 1))) rel = "بكرة";
-    else if (key === dateKey(addDays(now, -1))) rel = "امبارح";
-    var name = WEEKDAYS[d.getDay()] || "";
-    var date = d.getDate() + " " + (MONTHS[d.getMonth()] || "");
-    if (rel) return rel + " · " + name + " " + date;
-    return name + " " + date;
+    else if (key === addDaysKey(today, 1)) rel = "بكرة";
+    else if (key === addDaysKey(today, -1)) rel = "امبارح";
+    var full = TZ.formatDay(key);
+    return rel ? rel + " · " + full : full;
   }
 
   function groupTasks(list, mode, nowMs) {
     var now = typeof nowMs === "number" ? nowMs : Date.now();
-    var nowDate = new Date(now);
-    var today = dateKey(nowDate);
+    var today = dateKey(now);
     var live = liveTasks(list);
     var m = MODES[mode] ? mode : "today";
     var sections = [];
@@ -391,15 +425,14 @@
     if (m === "today") {
       var late = live.filter(function (t) { return !t.done && t.date && t.date < today; });
       var todayItems = live.filter(function (t) { return t.date === today; });
-      push("late", "متأخر", "قبل النهاردة", late, true);
+      push("late", "متأخر", countWord(late.length), late, true);
       push(today, dayLabel(today, now), "", todayItems, false);
       return { mode: m, sections: sections, counts: counts, empty: !sections.length, title: "النهاردة" };
     }
 
     if (m === "week") {
-      var end = dateKey(addDays(nowDate, WEEK_LEN - 1));
       for (var i = 0; i < WEEK_LEN; i++) {
-        var key = dateKey(addDays(nowDate, i));
+        var key = addDaysKey(today, i);
         var items = live.filter(function (t) { return t.date === key; });
         if (i === 0 || items.length) push(key, dayLabel(key, now), "", items, false);
       }
@@ -889,7 +922,7 @@
     parseIso: parseIso,
     dateKey: dateKey,
     parseDateKey: parseDateKey,
-    addDays: addDays,
+    addDaysKey: addDaysKey,
     validTime: validTime,
     normalizeTask: normalizeTask,
     normalizeList: normalizeList,
@@ -904,6 +937,8 @@
     mergeLists: mergeLists,
     signature: signature,
     sameList: sameList,
+    TZ: TZ,
+    countWord: countWord,
     dayLabel: dayLabel,
     groupTasks: groupTasks,
     nextTask: nextTask,
