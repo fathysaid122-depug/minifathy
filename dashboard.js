@@ -446,7 +446,7 @@
     var home = $("homeView"), list = $("listView"), agents = $("agentsView");
     var v = S.view;
     var ok = k === "ok";
-    if (home) home.hidden = !(ok && v.kind === "home");
+    if (home) home.hidden = v.kind !== "home";
     if (list) list.hidden = !(ok && v.kind === "tasks");
     if (agents) agents.hidden = !(ok && v.kind === "agents");
     if (v.kind === "tasks") {
