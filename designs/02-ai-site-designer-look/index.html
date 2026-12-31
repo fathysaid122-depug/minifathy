@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شغل يبان معمول بإيد مصمم — 4 أنماط</title>
+<style>
+  :root{
+    --bg:#07070a; --panel:#101018; --panel2:#16161f; --line:#26262f;
+    --ink:#f2f2f7; --dim:#9a9aa8; --acid:#d4ff3f; --violet:#7c5cff; --amber:#ffb340; --teal:#3ce0c8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{margin:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+  /* hero with mouse parallax */
+  .hero{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;padding:80px 0 40px}
+  .layers{position:absolute;inset:0;pointer-events:none}
+  .layer{position:absolute;inset:-8%;will-change:transform;transition:transform .18s ease-out}
+  .grain{background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:26px 26px}
+  .glow{background:radial-gradient(600px 380px at 70% 30%,#7c5cff55,transparent 70%),radial-gradient(500px 320px at 20% 70%,#3ce0c833,transparent 70%)}
+  .ringline{background:conic-gradient(from 90deg,transparent,#ffffff10,transparent 60%);mask:radial-gradient(circle at 50% 50%,transparent 58%,#000 59%,#000 60%,transparent 61%)}
+  .hero-inner{position:relative;text-align:center;z-index:2}
+  .kicker{display:inline-block;border:1px solid var(--line);background:#0e0e15cc;backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;font-size:12px;color:var(--dim);margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,6vw,64px);line-height:1.15;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--acid)}
+  .hero p{color:var(--dim);max-width:620px;margin:16px auto 26px}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:12px 20px;cursor:pointer;border:1px solid transparent;background:var(--acid);color:#0a0a0a}
+  .btn.ghost{background:#0f0f16;color:var(--ink);border-color:var(--line)}
+  .btn:active{transform:translateY(1px)}
+  .tooltag{display:inline-flex;align-items:center;gap:8px;background:var(--acid);color:#0a0a0a;font-weight:800;font-size:12px;padding:5px 12px;border-radius:8px}
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.6vw,34px)}
+  .lead{color:var(--dim);max-width:720px;margin:0 0 28px}
+  .grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .hint{font-size:13px;color:var(--dim);border-right:2px solid var(--violet);padding-right:12px;margin:12px 0}
+  .hint b{color:var(--ink)}
+  /* 1 parallax cards */
+  .parallax{position:relative;height:360px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(700px 300px at 50% 0%,#1a1730,#0a0a10)}
+  .pcard{position:absolute;border-radius:16px;border:1px solid #ffffff1f;background:#12121b;box-shadow:0 30px 60px -30px #000;padding:14px;transition:transform .16s ease-out}
+  .pcard h4{margin:0 0 6px;font-size:13px;color:var(--dim);font-weight:600}
+  .pcard .big{font-size:26px;font-weight:800}
+  .pc1{width:220px;right:24px;top:34px;z-index:3}
+  .pc2{width:190px;left:30px;top:96px;z-index:2;background:#0f1b1a;border-color:#3ce0c844}
+  .pc3{width:160px;right:120px;bottom:26px;z-index:4;background:#1a1510;border-color:#ffb34044}
+  .pc4{width:120px;left:56px;bottom:52px;z-index:1;background:#141020;border-color:#7c5cff44}
+  .bar{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--teal))}
+  /* 2 templates */
+  .tmpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .t{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2)}
+  .t .prev{height:120px;display:grid;place-items:center;font-size:11px;color:#ffffff88;letter-spacing:1px;text-transform:uppercase}
+  .t1 .prev{background:linear-gradient(135deg,#1b1440,#0b0a12)}
+  .t2 .prev{background:linear-gradient(135deg,#04231f,#0b0a12)}
+  .t3 .prev{background:linear-gradient(135deg,#2a1a06,#0b0a12)}
+  .t .body{padding:14px}
+  .t h4{margin:0 0 4px;font-size:15px}
+  .t p{margin:0 0 10px;font-size:12.5px;color:var(--dim)}
+  .copy{font-family:inherit;font-size:12px;font-weight:700;background:#0d0d14;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+  .copy.ok{border-color:var(--acid);color:var(--acid)}
+  /* 3 motion video tiles */
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .v{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:grid;align-items:end;padding:14px}
+  .v::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#7c5cff,#3ce0c8,#ffb340,#7c5cff);filter:blur(26px);opacity:.55;animation:swirl 12s linear infinite}
+  .v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#05050aee)}
+  @keyframes swirl{to{transform:rotate(360deg)}}
+  .v .cap{position:relative;z-index:2;font-size:12.5px}
+  .v .cap span{display:block;color:#cfcfe0;font-size:11px;margin-top:4px;font-family:ui-monospace,monospace}
+  /* 4 tactile */
+  .tactile{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+  .tile{background:linear-gradient(180deg,#1a1a24,#0d0d13);border:1px solid #ffffff14;border-radius:18px;padding:18px;display:grid;place-items:center;gap:12px;box-shadow:inset 0 1px 0 #ffffff10, 0 20px 40px -30px #000}
+  .tile small{color:var(--dim);font-size:11px}
+  .hard{
+    font-family:inherit;font-weight:800;font-size:15px;color:#0a0a0a;background:linear-gradient(180deg,#f2f2f7,#b9b9c8);
+    border:0;border-radius:14px;padding:14px 26px;cursor:pointer;
+    box-shadow:0 8px 0 #6e6e80, 0 16px 24px -12px #000;transition:.08s;
+  }
+  .hard:active{transform:translateY(6px);box-shadow:0 2px 0 #6e6e80, 0 6px 10px -6px #000}
+  .knob{width:96px;height:96px;border-radius:50%;position:relative;cursor:grab;touch-action:none;
+    background:conic-gradient(from 220deg,#2a2a36,#4a4a5c,#2a2a36);box-shadow:inset 0 3px 8px #ffffff22, inset 0 -6px 12px #000a, 0 14px 24px -12px #000}
+  .knob i{position:absolute;left:50%;top:8px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:var(--acid);box-shadow:0 0 12px var(--acid)}
+  .fader{width:100%;height:44px;border-radius:12px;background:#0a0a10;box-shadow:inset 0 4px 10px #000a;position:relative;touch-action:none;cursor:pointer}
+  .fader i{position:absolute;top:4px;bottom:4px;width:38px;border-radius:8px;background:linear-gradient(180deg,#e8e8f2,#8f8fa2);box-shadow:0 4px 10px #000a, inset 0 -3px 0 #ffffff55;left:4px}
+  .sw{width:76px;height:42px;border-radius:999px;background:#0a0a10;box-shadow:inset 0 3px 8px #000a;position:relative;cursor:pointer;transition:.25s}
+  .sw i{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#f4f4fa,#a8a8b8);box-shadow:0 3px 8px #000a;transition:.25s cubic-bezier(.3,1.4,.5,1)}
+  .sw.on{background:#173a1a}
+  .sw.on i{left:38px;background:linear-gradient(180deg,#d4ff3f,#8fc21f)}
+  footer{padding:60px 0 80px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="layers">
+    <div class="layer grain" data-depth="6"></div>
+    <div class="layer glow" data-depth="18"></div>
+    <div class="layer ringline" data-depth="30"></div>
+  </div>
+  <div class="hero-inner wrap">
+    <span class="kicker">٤ مواقع تخلي شغل الـ AI يبان شغل مصمم</span>
+    <h1>سيكشنز بتتحرك<br><em>مع الماوس</em></h1>
+    <p>الفيديو بيقول: لو بتعمل مواقع بالـ AI، الأربع مواقع دي بتخلي شغلك يبان كأنه معمول بإيد مصمم محترف. الصفحة دي بتعيد تنفيذ الأنماط الأربعة بكود عادي: بارالاكس مع الماوس، سيكشنز جاهزة، فيديوهات موشن، وكومبوننتس حسّية.</p>
+    <div class="row">
+      <a class="btn" href="#p1">شوف الأنماط</a>
+      <a class="btn ghost" href="#p4">جرّب الكومبوننتس</a>
+    </div>
+  </div>
+</div>
+
+<section id="p1">
+  <div class="wrap">
+    <div class="head"><span class="tooltag">١ · Motionin</span><h2>سيكشنز بتتحرك مع الماوس</h2></div>
+    <p class="lead">Motionin بتعرض سيكشنز بتتحرك مع الماوس، وبتنسخ البرومبت وتحطه في Claude يبنيهولك زي ما شفته. هنا نفس الفكرة: طبقات بعمق مختلف بتتبع الماوس بسرعات متدرجة.</p>
+    <div class="grid2">
+      <div class="parallax" id="parallax">
+        <div class="pcard pc1" data-depth="18"><h4>الإيراد الشهري</h4><div class="big">٢٣٤٬٠٠٠</div><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="pcard pc2" data-depth="34"><h4>معدّل التحويل</h4><div class="big" style="color:#3ce0c8">٤.٨٪</div><div class="bar"><i style="width:48%;background:#3ce0c8"></i></div></div>
+        <div class="pcard pc3" data-depth="26"><h4>مهام مفتوحة</h4><div class="big" style="color:#ffb340">٧</div></div>
+        <div class="pcard pc4" data-depth="44"><h4>الحالة</h4><div style="font-size:13px;color:#c9c9dd">متصل</div></div>
+      </div>
+      <div class="card">
+        <p class="hint"><b>اللي اتنفذ:</b> ٤ كروت بـ <code>data-depth</code> مختلفة، وكل واحد بيتحرك بنسبة من موضع الماوس، مع <code>transition</code> قصير عشان الحركة تبقى ناعمة.</p>
+        <p class="hint"><b>نفس أسلوب الفيديو:</b> تنسخ برومبت السيكشن وتحطه في Claude أو Cursor — البرومبت بيكتب الطبقات وقيم العمق.</p>
+        <p style="margin:0 0 8px;color:var(--dim);font-size:13px">البرومبت اللي بيوصف نفس الحركة:</p>
+        <pre id="prompt1" style="white-space:pre-wrap;background:#0a0a10;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;margin:0;color:#cfcfe0">Build a hero section with mouse parallax: 4 layered glass cards, each with data-depth between 18 and 44. On pointermove, translate each card by (mouse offset * depth / 100), ease with a 160ms transition. Add a dot-grid layer at depth 6, a radial glow at 18, and a conic ring at 30. Keep everything RTL-friendly and reduce motion when prefers-reduced-motion is set.</pre>
+        <button class="copy" data-copy="#prompt1" style="margin-top:12px">انسخ البرومبت</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="wrap">
+    <div class="head"><span class="tooltag">٢ · Oversight Supply</span><h2>سيكشنز وتيمبلتس كاملة، وكل واحد معاه برومبت</h2></div>
+    <p class="lead">Oversight Supply فيها سيكشنز وتيمبلتس كاملة، وكل سيكشن معاه برومبت فيه الكود كله — تلزقه في Claude أو Cursor. تحت ٣ سيكشنز مبنية بنفس الفكرة، وكل واحدة معاها برومبتها.</p>
+    <div class="tmpl">
+      <div class="t t1">
+        <div class="prev">Pricing — 3 tiers</div>
+        <div class="body">
+          <h4>قسم أسعار</h4>
+          <p>٣ خطط، خطة وسطى مميزة، تبديل شهري/سنوي.</p>
+          <button class="copy" data-copy="#tp1">انسخ برومبت السيكشن</button>
+          <pre id="tp1" hidden>Build a pricing section with 3 tiers (Basic / Pro / Studio). Highlight the middle tier with a lime border and a "most popular" badge. Include a monthly/yearly toggle that updates prices with a 200ms counter animation. Cards use 18px radius, 1px #26262f border, and a soft inner highlight. RTL layout, Arabic labels.</pre>
+        </div>
+      </div>
+      <div class="t t2">
+        <div class="prev">Feature bento</div>
+        <div class="body">
+          <h4>قسم مميزات Bento</h4>
+          <p>شبكة بخطوط مختلفة الأحجام، كل خلية فيها أيقونة ورقم.</p>
+          <button class="copy" data-copy="#tp2">انسخ برومبت السيكشن</button>
+          <pre id="tp2" hidden>Build a bento feature grid: 5 cells in a 3-column layout where one cell spans 2 columns and 2 rows. Each cell has a small icon, a metric, and one sentence. Use CSS grid, 16px gaps, 20px radius, subtle hover lift. No images: draw icons with inline SVG. RTL, Arabic copy.</pre>
+        </div>
+      </div>
+      <div class="t t3">
+        <div class="prev">Testimonial wall</div>
+        <div class="body">
+          <h4>قسم آراء العملاء</h4>
+          <p>حائط آراء بعمودين بيتحركوا في اتجاهين.</p>
+          <button class="copy" data-copy="#tp3">انسخ برومبت السيكشن</button>
+          <pre id="tp3" hidden>Build a testimonial wall: two vertical columns of quote cards scrolling in opposite directions, infinite loop, paused on hover. Cards: avatar initials, name, role, and one quote. Use CSS keyframes only, duplicate the list for a seamless loop, and respect prefers-reduced-motion.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="wrap">
+    <div class="head"><span class="tooltag">٣ · Motion Video</span><h2>فيديوهات موشن، وكل فيديو معاه البرومبت</h2></div>
+    <p class="lead">Motion Video معرض فيديوهات موشن معمولة بالـ AI، وكل فيديو معاه البرومبت اللي اتعمل بيه. هنا بلاطات خلفيتها متحركة بـ CSS، وتحت كل واحدة البرومبت اللي بيوصفها — تقدر تنقلها لأداة فيديو.</p>
+    <div class="vids">
+      <div class="v"><div class="cap">سائل بنفسجي بيلف<span>prompt: slow swirling violet fluid, soft grain, 4s loop</span></div></div>
+      <div class="v"><div class="cap">موجة خضراء زجاجية<span>prompt: glassy teal wave, chrome highlights, seamless loop</span></div></div>
+      <div class="v"><div class="cap">شعاع برتقالي<span>prompt: warm amber light sweep on black, volumetric dust</span></div></div>
+    </div>
+    <p class="hint" style="margin-top:20px"><b>ملاحظة:</b> دي محاكاة بـ CSS مش فيديو حقيقي — الفيديو الأصلي بيستخدم مولّد فيديو، وإحنا هنا بنثبت الإحساس والبرومبت.</p>
+  </div>
+</section>
+
+<section id="p4">
+  <div class="wrap">
+    <div class="head"><span class="tooltag">٤ · Tactile UI</span><h2>كومبوننتس شكلها زي الأجهزة الحقيقية</h2></div>
+    <p class="lead">Tactile UI فيها كومبوننتس بتدوس عليها وتلفها وتسحبها، وتنسخها كود على طول. تحت أربعة مبنية بـ CSS/JS: زرار بعمق، مفتاح، مقبض بيلف، وفيدر بيتسحب.</p>
+    <div class="tactile">
+      <div class="tile"><button class="hard">دوس</button><small>زرار بعمق 8px</small></div>
+      <div class="tile"><div class="sw" id="sw"><i></i></div><small>مفتاح — دوس عليه</small></div>
+      <div class="tile"><div class="knob" id="knob"><i id="knobTick"></i></div><small>مقبض — اسحب ودوّر</small></div>
+      <div class="tile" style="grid-column:span 1"><div class="fader" id="fader"><i id="faderKnob"></i></div><small>فيدر — اسحب</small></div>
+    </div>
+    <p class="hint" style="margin-top:20px"><b>اللي اتنفذ:</b> ظلال داخلية وخارجية للعمق، <code>:active</code> بينزل الزرار ٦px، المقبض بيتحسب بـ <code>Math.atan2</code> على <code>pointermove</code>، والفيدر بيتحسب من نسبة السحب.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">ديمو من فيديو <b>@uiux.elsaey</b> — "٤ مواقع هيخلّوا شغلك يبان كأنه معمول بإيد مصمم محترف".</div></footer>
+
+<script>
+/* parallax hero layers */
+(function(){
+  const layers=[...document.querySelectorAll('.layer')], cards=[...document.querySelectorAll('.pcard')];
+  const par=document.getElementById('parallax');
+  function move(x,y){ /* x,y in -1..1 */
+    layers.forEach(l=>{const d=+l.dataset.depth; l.style.transform=`translate(${x*d}px, ${y*d}px)`;});
+    cards.forEach(c=>{const d=+c.dataset.depth; c.style.transform=`translate(${x*d*0.7}px, ${y*d*0.7}px)`;});
+  }
+  addEventListener('pointermove',e=>{
+    move((e.clientX/innerWidth-0.5)*2,(e.clientY/innerHeight-0.5)*2);
+  });
+  par.addEventListener('pointermove',e=>{
+    const r=par.getBoundingClientRect();
+    move((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+  });
+})();
+
+/* copy buttons */
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const el=document.querySelector(btn.dataset.copy);
+    try{ await navigator.clipboard.writeText(el.textContent.trim()); }catch(e){}
+    const old=btn.textContent; btn.textContent='اتنسخ ✓'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok');},1400);
+  });
+});
+
+/* switch */
+document.getElementById('sw').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
+
+/* knob */
+(function(){
+  const knob=document.getElementById('knob'), tick=document.getElementById('knobTick');
+  let angle=-35, dragging=false;
+  function set(a){angle=a; tick.style.transform=`rotate(${a+35}deg)`; tick.style.transformOrigin='2px 40px';}
+  set(angle);
+  knob.addEventListener('pointerdown',e=>{dragging=true;knob.setPointerCapture(e.pointerId);knob.style.cursor='grabbing';});
+  knob.addEventListener('pointerup',()=>{dragging=false;knob.style.cursor='grab';});
+  knob.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const r=knob.getBoundingClientRect();
+    const a=Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2))*180/Math.PI;
+    set(Math.max(-135,Math.min(135,a+90)));
+  });
+})();
+
+/* fader */
+(function(){
+  const f=document.getElementById('fader'), k=document.getElementById('faderKnob');
+  let dragging=false;
+  function set(x){
+    const max=f.clientWidth-46;
+    k.style.left=Math.max(4,Math.min(max,x))+'px';
+  }
+  f.addEventListener('pointerdown',e=>{dragging=true;f.setPointerCapture(e.pointerId);set(e.clientX-f.getBoundingClientRect().left-19);});
+  f.addEventListener('pointermove',e=>{if(dragging)set(e.clientX-f.getBoundingClientRect().left-19);});
+  f.addEventListener('pointerup',()=>dragging=false);
+})();
+</script>
+</body>
+</html>
