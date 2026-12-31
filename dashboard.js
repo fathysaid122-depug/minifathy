@@ -235,9 +235,9 @@
     var box = $("boss");
     if (!box) return;
     var k = stateKind();
-    if (k === "token" || k === "empty" || k === "old" || k === "error") {
-      var t = k === "token" ? "لسه مربوطش المخزن" : k === "old" ? "ملف المهام بشكل قديم" : k === "empty" ? "لسه مفيش بيانات في المخزن" : "مش قادر أقرا البيانات";
-      var w = k === "token" ? "اربطه مرة واحدة وهيفضل معاك على أي جهاز." : k === "old" ? "مش هكتب فوقه — محتاج نظبطه الأول." : k === "empty" ? "المخزن فاضي، مفيش وكلاء ولا مهام." : "جرّب تحديث الصفحة.";
+    if (k === "token" || k === "empty" || k === "old" || k === "error" || k === "repo") {
+      var t = k === "token" ? "لسه مربوطش المخزن" : k === "repo" ? "اسم الريبو غلط" : k === "old" ? "ملف المهام بشكل قديم" : k === "empty" ? "لسه مفيش بيانات في المخزن" : "مش قادر أقرا البيانات";
+      var w = k === "token" ? "اربطه مرة واحدة وهيفضل معاك على أي جهاز." : k === "repo" ? "لازم يبقى بالشكل: اسمك/اسم-الريبو" : k === "old" ? "مش هكتب فوقه — محتاج نظبطه الأول." : k === "empty" ? "المخزن فاضي، مفيش وكلاء ولا مهام." : "جرّب تحديث الصفحة.";
       box.innerHTML = '<div class="boss"><span class="k">البداية</span><p class="t">' + esc(t) + '</p><p class="why">' + esc(w) + "</p>" +
         '<div class="act"><button class="btn pri" id="bossConnect" type="button">اربط المخزن</button></div></div>';
       var c = $("bossConnect");
@@ -401,6 +401,8 @@
   }
 
   function stateKind() {
+    var c = cfg();
+    if (c && c.token && c.repo && !/^[\w.-]+\/[\w.-]+$/.test(c.repo)) return "repo";
     if (!ready()) return "token";
     if (S.loading) return "loading";
     if (S.error === "auth") return "auth";
@@ -599,6 +601,14 @@
         });
       });
     }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      ["taskSheet", "syncSheet", "setSheet", "navSheet"].forEach(function (id) {
+        var el = $(id);
+        if (el) el.setAttribute("aria-hidden", "true");
+      });
+    });
 
     var hdr = document.querySelector("header");
     var lastY = window.scrollY;
