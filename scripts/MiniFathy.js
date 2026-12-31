@@ -988,6 +988,62 @@ function renderFatal(err) {
   return w;
 }
 
+// ── المخزن المشترك على GitHub (بديل ملف iCloud) ──
+const MF_GH_REPO = "fathysaid122-depug/minifathy-data";
+const MF_GH_FILE = "state.json";
+const MF_GH_BRANCH = "main";
+
+function mfHeaders() {
+  return {
+    "Authorization": "Bearer " + (Keychain.get("mf_gh_token") || ""),
+    "Accept": "application/vnd.github+json"
+  };
+}
+
+async function mfCloudState() {
+  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
+  const url = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE +
+              "?ref=" + MF_GH_BRANCH + "&t=" + Date.now();
+  const req = new Request(url);
+  req.method = "GET";
+  req.headers = mfHeaders();
+  req.timeoutInterval = 12;
+  try {
+    const j = await req.loadJSON();
+    const text = Data.fromBase64String(String(j.content).replace(/\s/g, "")).toRawString();
+    return { ok: true, raw: text, sha: j.sha };
+  } catch (e) {
+    return { ok: false, error: (e && e.message) || String(e) };
+  }
+}
+
+async function mfCloudWrite(doc) {
+  if (!Keychain.get("mf_gh_token")) return { ok: false, error: "مفيش توكن في Keychain" };
+  const base = "https://api.github.com/repos/" + MF_GH_REPO + "/contents/" + MF_GH_FILE;
+  let sha = null;
+  const rq = new Request(base + "?ref=" + MF_GH_BRANCH + "&t=" + Date.now());
+  rq.headers = mfHeaders();
+  rq.timeoutInterval = 12;
+  try { const j = await rq.loadJSON(); sha = j.sha; } catch (e) {}
+  const body = {
+    message: "على مزاجك: تحديث من الودجت",
+    content: Data.fromString(JSON.stringify(doc)).toBase64String(),
+    branch: MF_GH_BRANCH
+  };
+  if (sha) body.sha = sha;
+  const req = new Request(base);
+  req.method = "PUT";
+  req.headers = Object.assign({ "Content-Type": "application/json" }, mfHeaders());
+  req.body = JSON.stringify(body);
+  req.timeoutInterval = 15;
+  try {
+    const j = await req.loadJSON();
+    return { ok: true, sha: (j.content && j.content.sha) || null };
+  } catch (e) {
+    return { ok: false, error: (e && e.message) || String(e) };
+  }
+}
+
 async function main() {
   const inWidget = typeof config !== "undefined" && config.runsInWidget;
   const inApp = typeof config !== "undefined" && config.runsInApp;
@@ -1000,6 +1056,9 @@ async function main() {
   }
 
   const found = await findState();
+  const cloud = await mfCloudState();
+  if (cloud.ok) { found.raw = cloud.raw; found.src = "cloud"; }
+  else if (!found.raw) { found.error = cloud.error; }
   const index = found.fm ? await readPoseIndex(found.fm, found.dir) : { names: [], fallback: null, meta: {} };
   const view = analyze(found.raw, Date.now(), found.error, index);
   let poseImage = null;
