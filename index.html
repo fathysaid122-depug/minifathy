@@ -42,8 +42,8 @@
   h1{ font-size:calc(15px * var(--fscale)); margin:0; font-weight:700; letter-spacing:-.2px; }
   .spacer{ flex:1 1 auto; }
   .icobtn{
-    font:inherit; font-size:calc(14px * var(--fscale)); padding:5px 10px; border-radius:9px; cursor:pointer;
-    border:1px solid var(--line); background:var(--panel2); color:var(--soft);
+    font:inherit; font-size:calc(14px * var(--fscale)); padding:0 13px; min-height:44px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel2); color:var(--ink);
   }
   .icobtn.on{ color:var(--accent); border-color:var(--accent); }
 
@@ -57,8 +57,8 @@
   .boss .why{ font-size:calc(14px * var(--fscale)); color:var(--soft); margin:5px 0 0; }
   .boss .act{ margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; }
   .btn{
-    font:inherit; font-size:calc(14px * var(--fscale)); font-weight:600; cursor:pointer; padding:7px 13px;
-    border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
+    font:inherit; font-size:calc(14px * var(--fscale)); font-weight:600; cursor:pointer; padding:0 16px; min-height:44px;
+    border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--ink);
   }
   .btn.pri{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); min-height:52px; font-size:15px; }
 
@@ -99,19 +99,19 @@
     background:var(--panel); border:1px solid var(--line); margin-bottom:7px;
   }
   .task.late{ border-color:var(--danger); }
-  .task.done{ opacity:.55; }
+  .task.done{ opacity:.75; }
   .chk{
-    flex:0 0 auto; width:20px; height:20px; border-radius:6px; cursor:pointer; margin-top:1px;
+    flex:0 0 auto; width:32px; height:32px; border-radius:6px; cursor:pointer; margin-top:1px;
     border:1.5px solid var(--line); background:transparent; color:transparent; font-size:calc(14px * var(--fscale)); line-height:1;
   }
   .task.done .chk{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .task .mid{ flex:1 1 auto; min-width:0; }
   .task .ti{ font-size:calc(14px * var(--fscale)); font-weight:600; margin:0; }
-  .task.done .ti{ text-decoration:line-through; }
+  .task.done .ti{ text-decoration:line-through; color:var(--soft); }
   .task .meta{ font-size:calc(14px * var(--fscale)); color:var(--dim); margin:2px 0 0; display:flex; gap:7px; flex-wrap:wrap; }
   .task .meta .lt{ color:var(--red); }
   .task .x{
-    flex:0 0 auto; background:none; border:0; color:var(--dim); font-size:calc(15px * var(--fscale)); cursor:pointer; padding:0 2px;
+    flex:0 0 auto; background:none; border:0; color:var(--dim); font-size:calc(16px * var(--fscale)); cursor:pointer; min-width:44px; min-height:44px;
   }
 
   /* الكالندر */
@@ -234,7 +234,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=72"></script>
+<script src="theme.js?v=80"></script>
 </head>
 <body>
 
@@ -350,7 +350,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=72"></script>
-<script src="dashboard.js?v=72"></script>
+<script src="minifathy-cloud.js?v=80"></script>
+<script src="dashboard.js?v=80"></script>
 </body>
 </html>

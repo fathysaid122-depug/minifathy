@@ -12,7 +12,7 @@
 
   var S = {
     agents: null, rules: [], reminders: [], files: [],
-    tasks: [], taskSha: null, agentsSha: null, oldTasks: false,
+    tasks: [], taskSha: null, agentsSha: null, oldTasks: false, rawDoc: null,
     filter: "all", q: "", editing: null, loading: true, error: "", view: { kind: "home", section: "all" }
   };
 
@@ -34,6 +34,13 @@
   }
   function dayName(d) {
     try { return d.toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "short" }); } catch (e) { return d.toDateString(); }
+  }
+  function toLocalInput(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
   }
   function lateText(due, now) {
     var m = Math.round((now - new Date(due).getTime()) / 60000);
@@ -88,16 +95,20 @@
 
   /* ── المهام ── */
   function normTask(t) {
-    return {
-      id: t.id || ("t" + Math.random().toString(36).slice(2, 9)),
-      title: String(t.title || "").trim(),
-      owner: String(t.owner || "").trim(),
-      due: t.due || "",
-      status: T_LABEL[t.status] ? t.status : "todo",
-      note: String(t.note || ""),
-      updated_at: t.updated_at || new Date().toISOString()
-    };
+    if (!t || typeof t !== "object" || Array.isArray(t)) return null;
+    var title = String(t.title == null ? "" : t.title).trim();
+    if (!title) return null;
+    var o = Object.assign({}, t);
+    o.id = String(t.id || ("t" + Math.random().toString(36).slice(2, 9)));
+    o.title = title;
+    o.owner = String(t.owner == null ? "" : t.owner).trim();
+    o.due = typeof t.due === "string" ? t.due : "";
+    o.status = T_LABEL[t.status] ? t.status : "todo";
+    o.note = String(t.note == null ? "" : t.note);
+    o.updated_at = typeof t.updated_at === "string" ? t.updated_at : new Date().toISOString();
+    return o;
   }
+
   function isLate(t, now) { return t.due && t.status !== "done" && new Date(t.due).getTime() < now; }
   function sortTasks(list, now) {
     var rank = function (t) { return isLate(t, now) ? 0 : t.status === "doing" ? 1 : t.status === "todo" ? 2 : 3; };
@@ -116,13 +127,23 @@
     saveTimer = setTimeout(function () {
       if (!ready()) return;
       if (S.oldTasks) { toast("ملف المهام القديم بشكل تاني — مش هكتب فوقه"); return; }
-      var doc = { tasks: S.tasks, updated_at: new Date().toISOString() };
-      writeJson(TASKS, doc, S.taskSha, message || "مهام: تحديث").then(function (r) {
-        if (r.ok) { S.taskSha = r.sha; }
-        else if (r.status === 409) { toast("حد كتب قبلك — بنعيد"); refresh(); }
-        else { toast("المزامنة فشلت"); }
-      });
+      var doc = Object.assign({}, S.rawDoc || {});
+      doc.tasks = S.tasks;
+      doc.updated_at = new Date().toISOString();
+      pushDoc(doc, message || "مهام: تحديث", 3);
     }, 700);
+  }
+  function pushDoc(doc, message, tries) {
+    writeJson(TASKS, doc, S.taskSha, message).then(function (r) {
+      if (r.ok) { S.taskSha = r.sha; S.rawDoc = doc; return; }
+      if (r.status === 409 && tries > 1) {
+        return readJson(TASKS).then(function (cur) {
+          if (cur.ok && cur.sha) S.taskSha = cur.sha;
+          return pushDoc(doc, message, tries - 1);
+        });
+      }
+      toast("التعديل ما اتحفظش");
+    });
   }
 
   /* ── الأقسام ── */
@@ -356,6 +377,7 @@
       return '<button class="fchip" data-f="' + c[0] + '" aria-pressed="' + (S.filter === c[0]) + '">' + c[1] + " " + counts[c[0]] + "</button>";
     }).join("") : "";
 
+    if (!list.length && S.filter !== "all" && !S.q) { S.filter = "all"; renderList(now); return; }
     if (!list.length) {
       box.innerHTML = '<p class="empty">' + (S.q ? "مفيش مهمة بالبحث ده." : "مفيش مهام هنا.") + "</p>";
       return;
@@ -453,7 +475,8 @@
       if (t.ok) {
         var td = t.doc || {};
         S.oldTasks = !!(t.doc && !Array.isArray(td.tasks));
-        S.tasks = (Array.isArray(td.tasks) ? td.tasks : []).map(normTask);
+        S.tasks = (Array.isArray(td.tasks) ? td.tasks : []).map(normTask).filter(Boolean);
+        S.rawDoc = td;
         S.taskSha = S.oldTasks ? null : t.sha;
       }
       renderAll();
@@ -492,7 +515,7 @@
     $("taskTitleLabel").textContent = t ? "تعديل مهمة" : "مهمة جديدة";
     $("tTitle").value = t ? t.title : "";
     $("tOwner").value = t ? t.owner : "";
-    $("tDue").value = t && t.due ? t.due.slice(0, 16) : "";
+    $("tDue").value = t && t.due ? toLocalInput(t.due) : "";
     $("tStatus").value = t ? t.status : "todo";
     $("tNote").value = t ? t.note : "";
     $("taskDel").hidden = !t;
