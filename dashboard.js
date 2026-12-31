@@ -6,12 +6,23 @@
 
   var AGENTS = "agents.json";
   var TASKS = "tasks.json";
+  var STATE = "state.json";
   var GATE = [["rules", "القواعد"], ["skills", "المهارات"], ["design", "الديزاين"], ["persona", "الشخصية"], ["library", "المكتبة"], ["plan", "الخطة"]];
   var ST_LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
   var T_LABEL = { todo: "لسه", doing: "شغال", done: "خلص" };
 
+  var ACTS = [
+    { k: "study", label: "بذاكر", line: "قاعد على الكتب" },
+    { k: "code", label: "بكتب كود", line: "في نص الكود" },
+    { k: "football", label: "بلعب كورة", line: "على الملعب" },
+    { k: "campus", label: "في الجامعة", line: "في الجامعة" },
+    { k: "sleep", label: "نايم", line: "نايم" },
+    { k: "idle", label: "فاضي", line: "فاضي" }
+  ];
+  var ACT_HOURS = 3;
+
   var S = {
-    agents: null, rules: [], reminders: [], files: [],
+    agents: null, state: null, stateSha: null, lastFetchAt: 0, rules: [], reminders: [], files: [],
     tasks: [], taskSha: null, agentsSha: null, oldTasks: false, rawDoc: null,
     filter: "all", q: "", editing: null, loading: true, error: "", weekOff: 0, view: { kind: "home", section: "all" }
   };
@@ -254,7 +265,7 @@
   function bossBlock(now) {
     var sk = skipped();
     var open = S.tasks.filter(function (t) { return t.status !== "done" && sk.indexOf(t.id) < 0; });
-    var today = new Date(now).toDateString();
+    var today = dkey(new Date(now).toISOString());
     var byDue = function (a, b) { return new Date(a.due || 8640000000000000) - new Date(b.due || 8640000000000000); };
     var owner = function (t) { return t.owner ? t.owner + " · " : ""; };
     var late = open.filter(function (t) { return isLate(t, now); }).sort(byDue);
@@ -262,7 +273,9 @@
       return { k: "متأخر", t: late[0].title, task: late[0],
         why: owner(late[0]) + lateText(late[0].due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : "") };
     }
-    var tod = open.filter(function (t) { return t.due && new Date(t.due).toDateString() === today; }).sort(byDue);
+    var within = open.filter(function (t) { return t.due && new Date(t.due).getTime() - now <= 24 * 3600 * 1000 && !isLate(t, now); }).sort(byDue);
+    if (within.length) return { k: "ميعاده خلال ٢٤ ساعة", t: within[0].title, task: within[0], why: owner(within[0]) + clock(within[0].due) + " · تذكير" };
+    var tod = open.filter(function (t) { return t.due && dkey(t.due) === today; }).sort(byDue);
     if (tod.length) return { k: "ميعاده النهاردة", t: tod[0].title, task: tod[0], why: owner(tod[0]) + "النهاردة " + clock(tod[0].due) };
     var bl = (S.agents || []).filter(function (a) { return a && a.status === "blocked"; }).map(function (a) { return a.name || a.id; });
     var stop = open.filter(function (t) { return bl.indexOf(t.owner) >= 0; });
@@ -276,6 +289,34 @@
     return null;
   }
 
+  function actLabel(k) {
+    for (var i = 0; i < ACTS.length; i++) if (ACTS[i].k === k) return ACTS[i].label;
+    return "";
+  }
+  function activityNow(now) {
+    var st = S.state;
+    if (!st || !st.activity || st.activity === "auto" || !st.set_at) return null;
+    var t = Date.parse(st.set_at);
+    if (!isFinite(t)) return null;
+    if (now - t > ACT_HOURS * 3600 * 1000) return null;
+    var mins = Math.max(0, Math.round((now - t) / 60000));
+    return { k: st.activity, label: st.activity_label || actLabel(st.activity), mins: mins, ago: mins < 1 ? "دلوقتي" : "من " + (mins < 60 ? mins + " دقيقة" : Math.round(mins / 60) + " ساعة") };
+  }
+  function setActivity(k) {
+    var doc = { activity: k, activity_label: k === "auto" ? "تلقائي" : actLabel(k), set_at: new Date().toISOString() };
+    S.state = doc;
+    writeJson(STATE, doc, S.stateSha, "حالة: " + doc.activity_label).then(function (r) {
+      if (r.ok) { if (r.sha) S.stateSha = r.sha; }
+      else toast("الاختيار ما اتحفظش — جرّب تاني");
+      renderAll();
+    });
+    renderAll();
+  }
+  function cairoHour(now) {
+    if (root.MF_TZ) return root.MF_TZ.parts(now).h;
+    return new Date(now).getHours();
+  }
+
   function moodOf(now) {
     var open = S.tasks.filter(function (t) { return t.status !== "done"; });
     var late = open.filter(function (t) { return isLate(t, now); });
@@ -283,8 +324,12 @@
     var todayTasks = open.filter(function (t) { return t.due && dkey(t.due) === tk; });
     var doneToday = S.tasks.filter(function (t) { return t.status === "done" && t.updated_at && dkey(t.updated_at) === tk; });
     var one = function (n) { return n === 1 ? "مهمة واحدة" : n + " مهام"; };
+    var soon = open.filter(function (t) { return t.due && new Date(t.due).getTime() - now <= 24 * 3600 * 1000; });
+    var h = cairoHour(now);
+    if (late.length >= 3 || soon.length) return { k: "مضغوط", line: late.length >= 3 ? "فاضل " + one(late.length) + " متأخرة" : one(soon.length) + " ميعادها خلال ٢٤ ساعة", tone: "bad" };
     if (late.length) return { k: "مضغوط", line: "فاضل " + one(late.length) + " متأخرة", tone: "bad" };
-    if (!open.length) return { k: "مرتاح", line: doneToday.length ? "خلصت " + one(doneToday.length) + " النهاردة" : "مفيش حاجة عليك", tone: "ok" };
+    if (!open.length) return doneToday.length ? { k: "مرتاح", line: "خلصت " + one(doneToday.length) + " النهاردة", tone: "ok" } : { k: "فاضي", line: "مفيش حاجة عليك", tone: "" };
+    if (h >= 0 && h < 6 && !todayTasks.length) return { k: "نايم", line: "مفيش ميعاد قبل الصبح", tone: "" };
     if (todayTasks.length) return { k: "شغال", line: "فاضل " + one(todayTasks.length) + " النهاردة", tone: "work" };
     if (open.length) return { k: "شغال", line: "فاضل " + one(open.length) + " من غير ميعاد", tone: "work" };
     return { k: "فاضي", line: "مفيش حاجة عليك", tone: "" };
@@ -327,6 +372,21 @@
       "</div>";
   }
 
+  function statusLine(now) {
+    var act = activityNow(now);
+    var m = moodOf(now);
+    var dot = m.tone;
+    var txt = act
+      ? '<b>' + esc(act.label) + "</b><span> · " + esc(act.ago) + "</span>"
+      : '<b>' + esc(m.k) + "</b><span> · " + esc(m.line) + "</span>";
+    return { html: '<p class="statusline ' + dot + '"><span class="dot"></span>' + txt + "</p>", act: act, mood: m };
+  }
+
+  function actChip(now) {
+    var a = activityNow(now);
+    return '<button class="actchip" id="actOpen" type="button">أنا دلوقتي: <b>' + esc(a ? a.label : "تلقائي") + "</b></button>";
+  }
+
   function renderBoss(now) {
     var box = $("boss");
     if (!box) return;
@@ -347,30 +407,96 @@
       if (rb) rb.addEventListener("click", function () { refresh(); });
       return;
     }
+    var sl = statusLine(now);
     var b = bossBlock(now);
     if (!b) {
       var anyOpen = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
-      box.innerHTML = anyOpen
-        ? '<div class="boss"><div class="dtext"><span class="k">دلوقتي</span><p class="t">كل حاجة مأجّلة</p><p class="why">أخّرت كل المهام — رجّعهم عشان القرار يشتغل.</p>' +
-          '<div class="act"><button class="btn" id="bossUnskip" type="button">رجّعهم</button></div></div></div>'
-        : '<div class="boss"><div class="dtext"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p><p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
-          '<div class="act"><button class="btn pri" id="bossAdd" type="button">+ مهمة</button></div></div></div>';
-      var a = $("bossAdd");
-      if (a) a.addEventListener("click", function () { openTask(null); });
+      box.innerHTML = '<div class="boss"><div class="dtext">' + sl.html + actChip(now) +
+        '<p class="t">' + (anyOpen ? "كل حاجة مأجّلة" : "مفيش مهام") + "</p>" +
+        '<p class="why">' + (anyOpen ? "أخّرت كل المهام — رجّعهم عشان القرار يشتغل." : "أول مهمة تضيفها هتبقى أهم حاجة.") + "</p>" +
+        '<div class="act">' + (anyOpen
+          ? '<button class="btn" id="bossUnskip" type="button">رجّعهم</button>'
+          : '<button class="btn pri" id="bossAdd" type="button">+ مهمة</button>') + "</div>" +
+        '<p class="rule">القرار: متأخر ← ميعاد خلال ٢٤ ساعة ← ميعاد النهاردة ← وكيل موقّف ← الأقدم</p>' +
+        "</div>" + gaugeHtml(now) + "</div>";
+      var a2 = $("bossAdd");
+      if (a2) a2.addEventListener("click", function () { openTask(null); });
       var us = $("bossUnskip");
       if (us) us.addEventListener("click", function () { unskipAll(); renderAll(); });
+      bindAct();
       return;
     }
-    box.innerHTML = '<div class="boss"><div class="dtext"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
-      '<p class="why">' + esc(b.why) + "</p>" +
-      '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button>' +
-      '<button class="btn" id="bossSkip" type="button">مش دلوقتي</button></div>' +
-      '<p class="rule">القرار: متأخر ← ميعاده النهاردة ← وكيل موقّف ← الأقدم</p>' +
+    var started = b.task && b.task.status === "doing";
+    var late = b.task && isLate(b.task, now);
+    var soon = b.task && b.task.due && (new Date(b.task.due).getTime() - now) <= 24 * 3600 * 1000;
+    box.innerHTML = '<div class="boss"><div class="dtext">' + sl.html + actChip(now) +
+      '<span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
+      '<p class="why">' + esc(b.why) + (soon || late ? ' · <span class="remtag">تذكير</span>' : "") +
+      (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") + "</p>" +
+      '<div class="act" id="bossAct">' +
+        (started
+          ? '<button class="btn pri" id="bossDone" type="button">خلص</button>'
+          : '<button class="btn pri" id="bossStart" type="button">ابدأ</button><button class="btn" id="bossDone2" type="button">خلص</button>') +
+        '<button class="btn" id="bossSkip" type="button">مش دلوقتي</button>' +
+      "</div>" +
+      '<p class="rule">القرار: متأخر ← ميعاد خلال ٢٤ ساعة ← ميعاد النهاردة ← وكيل موقّف ← الأقدم</p>' +
       "</div>" + gaugeHtml(now) + "</div>";
-    var dd = $("bossDone");
-    if (dd) dd.addEventListener("click", function () { setStatus(b.task.id, "done"); });
-    var skb = $("bossSkip");
-    if (skb) skb.addEventListener("click", function () { skipTask(b.task.id); renderAll(); toast("أخّرتها — القرار جاب اللي بعدها"); });
+    var st1 = $("bossStart");
+    if (st1) st1.addEventListener("click", function () { setStatus(b.task.id, "doing"); });
+    var dn = $("bossDone") || $("bossDone2");
+    if (dn) dn.addEventListener("click", function () { setStatus(b.task.id, "done"); });
+    var sk = $("bossSkip");
+    if (sk) sk.addEventListener("click", function () { showReasons(b.task.id); });
+    bindAct();
+  }
+
+  function showReasons(id) {
+    var box = $("bossAct");
+    if (!box) return;
+    box.innerHTML = '<span class="rlab">ليه؟</span>' +
+      ["مش مستعد", "محتاج حاجة", "مش النهاردة"].map(function (r, i) {
+        return '<button class="btn rbtn" type="button" data-reason="' + i + '">' + r + "</button>";
+      }).join("") + '<button class="btn" id="reasonCancel" type="button">إلغاء</button>';
+    var t = S.tasks.filter(function (x) { return x.id === id; })[0];
+    [].slice.call(box.querySelectorAll("[data-reason]")).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var r = b.textContent;
+        if (t) {
+          t.postpone = (t.postpone || 0) + 1;
+          t.last_reason = r;
+          t.updated_at = new Date().toISOString();
+          saveTasks("مهام: تأجيل " + t.title.slice(0, 30) + " — " + r);
+        }
+        skipTask(id);
+        renderAll();
+        toast("أخّرتها: " + r);
+      });
+    });
+    var cc = $("reasonCancel");
+    if (cc) cc.addEventListener("click", function () { renderAll(); });
+  }
+
+  function bindAct() {
+    var b = $("actOpen");
+    if (b) b.addEventListener("click", function () { openSheet("actSheet"); });
+  }
+
+  function fillActSheet(now) {
+    var box = $("actOpts");
+    if (!box) return;
+    var cur = S.state && S.state.activity ? S.state.activity : "auto";
+    var a = activityNow(now);
+    box.innerHTML = ACTS.map(function (x) {
+      return '<button class="navrow' + (cur === x.k ? " on" : "") + '" type="button" data-act="' + x.k + '">' + esc(x.label) + "</button>";
+    }).join("") + '<button class="navrow' + (cur === "auto" ? " on" : "") + '" type="button" data-act="auto">تلقائي (يرجع للمهام)</button>';
+    var note = $("actNote");
+    if (note) note.textContent = a ? "محدد " + a.ago + " — بيرجع للمهام لوحده بعد ٣ ساعات." : "مفيش اختيار شغال دلوقتي — الموقع بيعرض المهام.";
+    [].slice.call(box.querySelectorAll("[data-act]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setActivity(btn.getAttribute("data-act"));
+        closeSheet("actSheet");
+      });
+    });
   }
 
   /* ── قوس الحالة ── */
@@ -574,6 +700,7 @@
       meta.push('<span class="' + (late ? "lt" : "") + '">' + (same ? "النهاردة " : dayName(d2) + " ") + clock(t.due) + (late ? " · " + lateText(t.due, now) : "") + "</span>");
     }
     meta.push("<span>" + esc(sectName(sectionOf(t))) + "</span>");
+    if (t.postpone) meta.push("<span>اتأجلت " + t.postpone + "×</span>");
     return '<div class="task ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" data-id="' + esc(t.id) + '">' +
       '<button class="chk" type="button" aria-label="خلص" data-act="toggle">' + (t.status === "done" ? "✓" : "") + "</button>" +
       '<div class="mid" data-act="edit"><p class="ti">' + esc(t.title) + "</p>" +
@@ -666,12 +793,11 @@
     var now = nowMs();
     renderState();
     renderBoss(now);
-    renderMood(now);
     if (stateKind() === "ok") {
       renderCards(now);
       renderWeekEntry(now);
       renderWeek(now);
-      renderReminders(now);
+      fillActSheet(now);
       notifyDue(now);
       renderAgents();
       renderRules();
@@ -684,10 +810,12 @@
   function refresh() {
     if (!ready()) { S.loading = false; renderAll(); return Promise.resolve(); }
     S.loading = true; renderAll();
-    return Promise.all([readJson(AGENTS), readJson(TASKS)]).then(function (res) {
-      var a = res[0], t = res[1];
+    return Promise.all([readJson(AGENTS), readJson(TASKS), readJson(STATE)]).then(function (res) {
+      var a = res[0], t = res[1], st = res[2];
       S.loading = false;
       S.error = a.ok && t.ok ? "" : (!a.ok ? a.error : t.error);
+      if (st.ok) { S.state = st.doc && typeof st.doc === "object" ? st.doc : null; S.stateSha = st.sha; }
+      if (t.ok) S.lastFetchAt = Date.now();
       if (a.ok) {
         var d = a.doc || {};
         S.agents = Array.isArray(d.agents) ? d.agents : [];
@@ -838,6 +966,10 @@
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    var ac = $("actClose");
+    if (ac) ac.addEventListener("click", function () { closeSheet("actSheet"); });
+    var ash = $("actSheet");
+    if (ash) ash.addEventListener("click", function (e) { if (e.target === ash) closeSheet("actSheet"); });
     var ib = $("installBtn"), ic = $("installClose");
     if (ib) ib.addEventListener("click", function () {
       var st = $("installSteps");
@@ -867,7 +999,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      ["taskSheet", "syncSheet", "setSheet", "navSheet", "installSheet"].forEach(function (id) {
+      ["taskSheet", "syncSheet", "setSheet", "navSheet", "installSheet", "actSheet"].forEach(function (id) {
         if ($(id)) closeSheet(id);
       });
     });
@@ -887,7 +1019,8 @@
         var c = root.MFCloud.cfg();
         $("cloudToken").value = c.token || "";
         $("cloudRepo").value = c.repo || "";
-        $("cloudState").textContent = c.token && c.repo ? "متظبط على " + c.repo : "لسه مفيش توكن";
+        $("cloudState").textContent = (c.token && c.repo ? "متظبط على " + c.repo : "لسه مفيش توكن") +
+          (S.lastFetchAt ? " · آخر قراءة للبيانات " + clock(S.lastFetchAt) : "");
         $("cloudState").className = "note";
       }
       openSheet("syncSheet");
@@ -916,7 +1049,8 @@
       var t = S.tasks.filter(function (x) { return x.id === b.getAttribute("data-wid"); })[0];
       if (t) openTask(t);
     });
-    var qa = $("quickAdd");
+    ["quickAdd", "quickAddHome"].forEach(function (qid) {
+    var qa = $(qid);
     if (qa) qa.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
       var title = qa.value.trim();
@@ -929,6 +1063,7 @@
       saveTasks("مهام: إضافة " + title.slice(0, 40));
       renderAll();
       toast("اتضافت");
+    });
     });
     $("taskSave").addEventListener("click", saveTaskForm);
     $("taskDel").addEventListener("click", function () {

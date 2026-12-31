@@ -193,9 +193,22 @@
   .quickadd{ width:100%; font:inherit; font-size:calc(14px * var(--fscale)); padding:10px 12px; border-radius:10px;
     border:1px solid var(--line); background:var(--panel2); color:var(--ink); margin-bottom:9px; }
   .quickadd::placeholder{ color:var(--dim); }
+  #quickAddHome{ margin:12px 0 0; }
+  .navrow.on{ color:var(--accent); font-weight:700; }
   .boss .rule{ font-size:var(--fs-s); color:var(--dim); margin:var(--sp3) 0 0; }
-  .moodbar{ display:flex; align-items:center; gap:var(--sp2); margin-top:12px; padding:10px var(--sp4);
-    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); font-size:var(--fs-s); }
+  .statusline{ display:flex; align-items:center; gap:6px; margin:0 0 var(--sp2); font-size:var(--fs-s); color:var(--dim); }
+  .statusline .dot{ width:8px; height:8px; border-radius:50%; background:var(--dim); flex:0 0 auto; }
+  .statusline b{ font-weight:700; color:var(--ink); }
+  .statusline.bad .dot{ background:var(--danger); } .statusline.bad b{ color:var(--danger); }
+  .statusline.ok .dot{ background:var(--ok); } .statusline.ok b{ color:var(--ok); }
+  .statusline.work .dot{ background:var(--accent); } .statusline.work b{ color:var(--accent); }
+  .actchip{ font:inherit; font-size:var(--fs-s); color:var(--dim); background:var(--panel2); border:1px solid var(--line);
+    border-radius:999px; padding:4px 11px; min-height:32px; cursor:pointer; margin:0 0 var(--sp3); }
+  .actchip b{ color:var(--ink); font-weight:700; }
+  .remtag{ color:var(--warn); font-weight:700; }
+  .pp{ color:var(--dim); }
+  .rlab{ font-size:var(--fs-s); color:var(--dim); align-self:center; }
+  .rbtn{ font-size:13px; padding:0 12px; }
   .moodbar .dot{ width:8px; height:8px; border-radius:50%; background:var(--dim); flex:0 0 auto; }
   .moodbar.bad .dot{ background:var(--danger); } .moodbar.bad b{ color:var(--danger); }
   .moodbar.ok .dot{ background:var(--ok); } .moodbar.ok b{ color:var(--ok); }
@@ -298,7 +311,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=126"></script>
+<script src="theme.js?v=127"></script>
 </head>
 <body>
 
@@ -317,13 +330,12 @@
   <div id="stateBox"></div>
 
   <section id="homeView" hidden>
-    <div id="moodBar" class="moodbar"></div>
     <div class="board">
       <div id="boss"></div>
       <div id="gaugeBox"></div>
     </div>
-    <div id="remSec"></div>
     <div id="weekEntry"></div>
+    <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
     <div id="cardsGrid" class="cards"></div>
   </section>
 
@@ -418,6 +430,14 @@
 </div>
 
 
+<div class="sheet" id="actSheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead"><span>أنا دلوقتي</span><button class="x" id="actClose" type="button">تم</button></div>
+    <div id="actOpts"></div>
+    <p class="note" id="actNote"></p>
+  </div>
+</div>
+
 <div class="sheet" id="installSheet" aria-hidden="true">
   <div class="sheetbox">
     <div class="sheethead"><span>ثبّت على الشاشة</span><button class="x" id="installClose" type="button">تم</button></div>
@@ -440,8 +460,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=126"></script>
-<script src="minifathy-cloud.js?v=126"></script>
-<script src="dashboard.js?v=126"></script>
+<script src="tz.js?v=127"></script>
+<script src="minifathy-cloud.js?v=127"></script>
+<script src="dashboard.js?v=127"></script>
 </body>
 </html>
