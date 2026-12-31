@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://minifathy.local/state.schema.json",
+  "title": "MiniFathy state",
+  "description": "ملف حالة ميني فتحي. الودجت بيقراه ويعرضه. write_state.py أو أتمتة Shortcuts بيكتبوه. اسم الحالة = اسم ملف الصورة في poses/ من غير الامتداد.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["state", "line", "updated_at", "expires_in_minutes", "priority"],
+  "properties": {
+    "state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "اسم الحالة، وهو نفسه اسم ملف الصورة في poses/ من غير .png. أمثلة: thinking، front-thinking، في الجامعة، بيلعب كورة. لو الاسم مش موجود كملف، السكربت بيدوّر على «الزاوية-الاسم»، وبعدين على أي ملف فيه الاسم، وبعدين بيستخدم fallback.png ويكتب «صورة بديلة» بصدق. عربي ومسافات مقبولين."
+    },
+    "line": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "سطر الوكيل. أقصى حاجة 60 حرف؛ الأطول بيتقص بـ«…». فاضي أو مش موجود = الودجت بيقول «مفيش سطر من الوكيل» بدل ما يخترع سطر."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "وقت كتابة الحالة ISO 8601 مع المنطقة الزمنية، مثال 2026-12-31T06:10:00+02:00. الودجت بيحسب منه عمر الحالة؛ تاريخ في المستقبل بأكتر من 5 دقايق = بايظ."
+    },
+    "expires_in_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10080,
+      "description": "بعد كام دقيقة الحالة تبقى قديمة. بعد كده الودجت بيعرض الصورة باهتة ومكتوب «قديم» مع وقت آخر تحديث. الحد الأقصى أسبوع."
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "0 = عادي، 3 = أهم حاجة. write_state.py بيرفض يكتب أولوية أقل فوق حالة أعلى لسه ما انتهتش، إلا بـ--force."
+    },
+    "angle": {
+      "type": "string",
+      "enum": ["front", "quarter", "side", "back"],
+      "default": "front",
+      "description": "اختياري: الزاوية. لو الحالة اسمها thinking والزاوية side، السكربت بيدوّر على side-thinking.png الأول."
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 22,
+      "description": "اختياري: النص الكبير في الودجت. لو مش موجود، السكربت بياخده من poses/index.json، ولو مش موجود بيرتّب اسم الحالة (يشيل الزاوية والشرطات)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["busy", "needs_you", "done", "idle"],
+      "description": "اختياري: لون النقطة. busy=أخضر، needs_you=برتقالي، done=أزرق، idle=رمادي. لو مش موجود، من poses/index.json، وإلا busy."
+    },
+    "agent": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "اختياري: مين كتب الحالة (Instinct / Shortcut / أنت)."
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "اختياري: مصدر الحالة، مثال «Shortcuts: وصلت الجامعة»."
+    }
+  },
+  "examples": [
+    {
+      "state": "thinking",
+      "angle": "front",
+      "line": "بجرّب سكربت الودجت",
+      "updated_at": "2026-12-31T06:10:00+02:00",
+      "expires_in_minutes": 45,
+      "priority": 2,
+      "agent": "Instinct",
+      "source": "tarkeeb step 8"
+    },
+    {
+      "state": "في الجامعة",
+      "line": "وصلت الجامعة ٧:٤٠",
+      "updated_at": "2026-12-31T07:40:00+02:00",
+      "expires_in_minutes": 300,
+      "priority": 1,
+      "agent": "Shortcut",
+      "source": "Shortcuts: وصلت الجامعة"
+    }
+  ]
+}
