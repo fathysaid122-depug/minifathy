@@ -25,6 +25,7 @@
   var STATUS_WORDS = { busy: "شغال", needs_you: "محتاجك", done: "خلص", idle: "فاضي" };
   var DEFAULT_STATUS = "busy";
   var ANGLES = { front: "أمامي", quarter: "٣ أرباع", side: "جانبي", back: "ضهر" };
+  var FALLBACK_BASES = ["fallback", "_fallback", "default", "_default", "none"];
 
   // ───────────────────────── منطق خالص ─────────────────────────
 
@@ -106,6 +107,8 @@
       var file = String(p.file || "").trim();
       if (!file || !/\.(png|jpe?g|webp)$/i.test(file)) continue;
       if (seen[file]) continue;
+      var base = String(p.key || file.replace(/\.\w+$/, "")).toLowerCase();
+      if (FALLBACK_BASES.indexOf(base) !== -1) continue;
       seen[file] = true;
       var label = p.label ? truncate(p.label, MAX_LABEL) : truncate(String(p.key || file).replace(/\.\w+$/, ""), MAX_LABEL);
       out.push({
@@ -147,7 +150,7 @@
       return assign({}, base, {
         kind: "missing",
         line: o.error ? "مش قادر أقرا الحالة: " + truncate(o.error, 60) : "لسه مفيش حالة محفوظة",
-        note: o.error ? "خطأ قراءة" : "مفيش حالة محفوظة",
+        note: o.error ? "خطأ قراءة" : "",
       });
     }
 
