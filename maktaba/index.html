@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة فتحي — مواقع وأدوات وفيديوهات</title>
+<meta name="description" content="مرجع واحد لكل موقع وأداة وفيديو كويس: بيعمل إيه، مجاني ولا بفلوس، وامتى نستخدمه.">
+<style>
+  :root{--bg:#07070b;--panel:#101018;--panel2:#0c0c13;--line:#23232f;--ink:#f4f4f8;--dim:#9394a8;--lime:#c8f542}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1a5566,transparent),var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 22px 80px}
+  h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 10px}
+  h2{font-size:clamp(19px,3vw,24px);margin:0 0 4px}
+  .lead{color:var(--dim);max-width:680px;margin:0 0 18px}
+  .lead b{color:var(--ink);font-weight:600}
+  .meta{color:var(--dim);font-size:12.5px;margin:0 0 26px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+  .top a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+  .top a:hover{color:var(--lime);border-color:var(--lime)}
+  .search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;color:var(--ink);
+    padding:12px 16px;font:inherit;font-size:14px;margin:0 0 30px}
+  .search:focus{outline:none;border-color:var(--lime)}
+  section{margin:0 0 46px;scroll-margin-top:20px}
+  .sec-head{margin:0 0 14px}
+  .sec-head p{color:var(--dim);font-size:13px;margin:2px 0 0}
+  .grid{display:grid;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .hd{display:flex;gap:14px;align-items:flex-start}
+  .hd h3{margin:0 0 4px}
+  .n{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;
+    background:linear-gradient(135deg,#1b1633,#0e0e16);border:1px solid var(--line);color:var(--lime)}
+  .what{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+  dl{margin:0;display:grid;gap:0}
+  .f{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+  .f:first-child{border-top:0}
+  dt{color:var(--dim);font-size:12.5px}
+  dd{margin:0;font-size:13.5px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .out{font-size:12.5px;font-weight:700;color:var(--lime);text-decoration:none;border:1px solid #2f3a1c;background:#141a0d;
+    border-radius:10px;padding:6px 12px;direction:ltr}
+  .out:hover{border-color:var(--lime)}
+  .prompt{direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:14px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0;color:#d9dae6}
+  .note{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13px;color:var(--dim);margin:0 0 16px}
+  .note b{color:var(--ink)}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--dim);font-size:13px}
+  footer{margin-top:44px;color:var(--dim);font-size:12.5px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+  .hide{display:none}
+  @media(max-width:620px){
+    .wrap{padding:40px 16px 64px}
+    .f{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    dt{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مكتبة فتحي</h1>
+  <p class="lead">اقرأ المكتبة دي قبل أي مهمة فيها تصميم أو أداة أو دور على مرجع، عشان تختار من مكان واحد بدل ما تدوّر تاني.
+    وأي إضافة جديدة بتتكتب في قسم <b>«إضافات جديدة»</b> في آخر الصفحة بتاريخها.</p>
+  <p class="meta">٤ فيديوهات · ١٠ أدوات حركة وديزاين · ١٠ أدوات من شغلنا — آخر تحديث 31 ديسمبر 2026</p>
+
+  <nav class="top">
+    <a href="#videos">الفيديوهات</a>
+    <a href="#motion">أدوات الحركة والديزاين</a>
+    <a href="#work">أدوات بنينا بيها</a>
+    <a href="#additions">إضافات جديدة</a>
+  </nav>
+
+  <input class="search" id="q" type="search" placeholder="دوّر بالاسم أو الكلمة… (مثال: Spline، حركة، مجاني)">
+
+  <section id="videos">
+    <div class="sec-head"><h2>الفيديوهات</h2><p>تيك توك · @uiux.elsaey و @7bib076 — وجنب كل فيديو الديمو المنفّذ منه.</p></div>
+    <div class="grid">
+    <article class="card tool" id="v1">
+      <div class="hd"><span class="n">١</span><div><h3>موقعك يتحرك من غير كود كتير</h3><p class="what">أربع أدوات تضيف حركة للموقع من غير ما تكتب كود كتير.</p></div></div>
+      <dl>
+      <div class="f"><dt>الحساب والمدة</dt><dd>@uiux.elsaey · 0:44</dd></div>
+      <div class="f"><dt>الأدوات اللي جواه</dt><dd>Spline · Unicorn Studio · Rive · LottieFiles</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما تحتاج حركة أو 3D أو خلفية متحركة في سيكشن، وتستفيد إن الأربعة فيهم خطة مجانية.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو المطلوب مجرد fade بسيط؛ ده CSS، مش أداة.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://vt.tiktok.com/YSJPaVJFj5/" target="_blank" rel="noopener">فيديو تيك توك ↗</a>
+      <a class="out" href="https://www.tiktok.com/@uiux.elsaey/video/7718603589970660628" target="_blank" rel="noopener">النسخة الكاملة ↗</a>
+      <a class="out" href="https://fathysaid122-depug.github.io/minifathy/designs/01-motion-without-code/" target="_blank" rel="noopener">الديمو ↗</a>
+      </div>
+    </article>
+    <article class="card tool" id="v2">
+      <div class="hd"><span class="n">٢</span><div><h3>شغل يبان معمول بإيد مصمم</h3><p class="what">أربع مواقع بتخلي شغل الـAI يبان شغل مصمم: سيكشنات وتيمبلتس وكومبوننتس معاها برومبتات.</p></div></div>
+      <dl>
+      <div class="f"><dt>الحساب والمدة</dt><dd>@uiux.elsaey · 0:44</dd></div>
+      <div class="f"><dt>الأدوات اللي جواه</dt><dd>Motionin · Oversight Supply · Motion Video · Tactile UI</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما تبني موقع بالـAI وعايز الشكل يطلع احترافي من أول مرة.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو بتصمم في Figma الأول وتصدّر كود؛ البرومبتات دي للبناء المباشر.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://vt.tiktok.com/YSJfr8R8df/" target="_blank" rel="noopener">فيديو تيك توك ↗</a>
+      <a class="out" href="https://www.tiktok.com/@uiux.elsaey/video/7722617014556036373" target="_blank" rel="noopener">النسخة الكاملة ↗</a>
+      <a class="out" href="https://fathysaid122-depug.github.io/minifathy/designs/02-ai-site-designer-look/" target="_blank" rel="noopener">الديمو ↗</a>
+      </div>
+    </article>
+    <article class="card tool" id="v3">
+      <div class="hd"><span class="n">٣</span><div><h3>Figma Agent: ثلاث نصايح وباني برومبت</h3><p class="what">تلات نصايح للتعامل مع Figma Agent، ومعاها برومبت جاهز بيربط التصميم بالـdesign system.</p></div></div>
+      <dl>
+      <div class="f"><dt>الحساب والمدة</dt><dd>@uiux.elsaey · 0:41</dd></div>
+      <div class="f"><dt>الأدوات اللي جواه</dt><dd>Figma Agent</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما تفتح Figma وتطلب تصميم شاشة، وتاخد 3 نسخ (safe / bold / minimal) من أول مرة.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو مفيش design system ولا مكوّنات مسمّاة؛ الوكيل هيرجع يخمّن.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://vt.tiktok.com/YSJPj3rr7h/" target="_blank" rel="noopener">فيديو تيك توك ↗</a>
+      <a class="out" href="https://www.tiktok.com/@uiux.elsaey/video/7718605739039673620" target="_blank" rel="noopener">النسخة الكاملة ↗</a>
+      <a class="out" href="https://fathysaid122-depug.github.io/minifathy/designs/03-figma-agent-prompt-kit/" target="_blank" rel="noopener">الديمو ↗</a>
+      </div>
+      <pre class="prompt" dir="ltr">Design a [screen] for [product] using only components from my design system. Give me 3 variations: 1) safe 2) bold 3) minimal. Use this screenshot for mood only (spacing, contrast, feel), not layout. Keep text in Arabic, RTL, and real content (no lorem ipsum).</pre>
+    </article>
+    <article class="card tool" id="v4">
+      <div class="hd"><span class="n">٤</span><div><h3>Magic UI: 150+ مكوّن مجاني</h3><p class="what">تعريف بمكتبة Magic UI: أكتر من 150 مكوّن وتأثير جاهز، مجانية ومفتوحة المصدر.</p></div></div>
+      <dl>
+      <div class="f"><dt>الحساب والمدة</dt><dd>@7bib076 · 0:24</dd></div>
+      <div class="f"><dt>الأدوات اللي جواه</dt><dd>Magic UI</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما يكون المشروع React + Tailwind وعايز تأثير جاهز تنسخه في دقيقة.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو المشروع مش React؛ هتعيد بناء المكوّن بإيدك.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://vt.tiktok.com/YSJPabGUXU/" target="_blank" rel="noopener">فيديو تيك توك ↗</a>
+      <a class="out" href="https://www.tiktok.com/@7bib076/video/7722817904663629076" target="_blank" rel="noopener">النسخة الكاملة ↗</a>
+      <a class="out" href="https://fathysaid122-depug.github.io/minifathy/designs/04-magic-ui-effects/" target="_blank" rel="noopener">الديمو ↗</a>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="motion">
+    <div class="sec-head"><h2>أدوات الحركة والديزاين</h2><p>الأدوات اللي جوه الفيديوهات — كل واحدة بلينكها وسعرها من صفحتها الرسمية.</p></div>
+    <div class="grid">
+    <article class="card tool">
+      <h3>Spline</h3>
+      <p class="what">مجسمات 3D بتتحرك في المتصفح وتتحط في الصفحة بمشهد واحد.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>فيه خطة مجانية. Hobby بـ 12 دولار للمقعد في الشهر سنوي (15 شهري)، Pro بـ 25 دولار (30 شهري)، Max بـ 60 دولار (70 شهري).</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>هيرو 3D، أو منتج بيتلف مع الماوس، أو أيقونة ثلاثية الأبعاد.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>صفحة لازم تفتح بسرعة على نت ضعيف، أو حركة ثنائية الأبعاد تكتبها CSS.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Unicorn Studio لمؤثرات وخلفيات من غير 3D تقيل.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://spline.design/pricing" target="_blank" rel="noopener">spline.design/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Unicorn Studio</h3>
+      <p class="what">خلفيات ومؤثرات متحركة (شيدرز) بتتصدّر embed من غير كود.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>Free بـ 0 دولار (8 مشاهد منشورة مع بادج). Legend بـ 14 دولار في الشهر سنوي (168 دولار في السنة).</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>خلفية متحركة لهيرو أو سيكشن، وانت مش عايز تكتب WebGL بنفسك.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>لو الحركة محتاجة تتفاعل مع عناصر الصفحة نفسها.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Rive للتفاعل، أو Canvas مكتوب بإيدك زي ديمو designs/01.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://www.unicorn.studio/pricing" target="_blank" rel="noopener">unicorn.studio/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Rive</h3>
+      <p class="what">أنيميشن تفاعلي بحالات (state machine) بيرد على الماوس والضغط.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>Free بـ 0 دولار مع سبلاش Rive. Cadet بـ 9 دولار للمقعد في الشهر، وخطة الفرق بـ 32 دولار للمقعد (لحد 25 مقعد).</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>زرار أو شخصية أو أيقونة بتتفاعل مع المستخدم، أو حركة جوّه تطبيق.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>حركة مش بتتفاعل (لوب أو لودينج)؛ Lottie أو CSS أوفر.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>LottieFiles للحركة الجاهزة، أو SVG وجافاسكريبت زي ديمو designs/01.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://rive.app/pricing" target="_blank" rel="noopener">rive.app/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>LottieFiles</h3>
+      <p class="what">مكتبة أنيميشن جاهزة بصيغة JSON بتشتغل بـ lottie-web.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>فيه خطة مجانية. خطة الفردي بـ 9.99 دولار في الشهر سنوي (عرض 50%، والسعر قبل العرض 19.99 دولار).</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>أيقونة أو لودينج أو شاشة فاضية محتاجة حركة جاهزة في دقايق.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>حركة بتتفاعل مع المستخدم، أو فيديو طويل.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Magic UI لمكوّنات حركة جاهزة للويب، أو CSS keyframes.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://lottiefiles.com/pricing" target="_blank" rel="noopener">lottiefiles.com/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Motionin</h3>
+      <p class="what">54 سيكشن متحرك، وكل واحد معاه البرومبت والمواصفات عشان أداة AI تبنيه زي ما هو.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>بفلوس. 9 دولار في الشهر (3 سيكشنات شهريًا وتفضل مفتوحة)، أو 99 دولار مرة واحدة لايف تايم (بيرتفع لـ149 دولار بعد 3 يناير 2027).</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>عايز سيكشن حركته مع الماوس بسرعة وانت بتبني بـ Claude أو Cursor.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>المشروع مش بيتبني بالـAI، أو الحركة بسيطة تكتبها بنفسك.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Oversight Supply لتيمبلت كامل والكود جوه البرومبت.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://www.motionin.design/pricing" target="_blank" rel="noopener">motionin.design/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Oversight Supply</h3>
+      <p class="what">تيمبلتس وسيكشنات مواقع، وكل واحد معاه برومبت فيه الكود كامل لـ Claude أو Cursor.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>بفلوس، دفعة واحدة: 149 دولار حاليًا، وبيترفع 199 ثم 249 ثم 299.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>عايز تيمبلت كامل بجودة مصمم وتعدّله بالـAI بدل ما تبني من الصفر.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج كومبوننتس مش تيمبلت، أو المشروع صغير.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Motionin للسيكشن الواحد، أو Magic UI المجاني.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://supply.madebyoversight.com/" target="_blank" rel="noopener">supply.madebyoversight.com ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Motion Video</h3>
+      <p class="what">معرض فيديوهات موشن معمولة بالـAI، وكل فيديو معاه البرومبت اللي اتعمل بيه.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>محتاج تأكيد.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج برومبت فيديو، أو مرجع بصري لريل أو إعلان قصير.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج مكوّن كود جاهز تحطه في الصفحة.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Motionin لو المطلوب سيكشن ويب مش فيديو.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://motionvideo.xyz/" target="_blank" rel="noopener">motionvideo.xyz ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Tactile UI</h3>
+      <p class="what">243 كومبوننت و60 سيكشن و31 تيمبلت بشكل أجهزة حقيقية: مفاتيح ومقابض وفيدرز.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>بفلوس: Founder Pass بـ 99 دولار مرة واحدة (بيرتفع 129 دولار بعد 31 ديسمبر 2026، و199 دولار بعد كده). 54 قطعة مجانية بحساب.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>داشبورد أو تطبيق عايز إحساس فيزيائي: زرار بيدخل جوه، مقبض بيتلف.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>موقع تسويقي بسيط، أو مشروع محتاج مكتبة React جاهزة زي shadcn/ui.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Magic UI (مجاني)، أو shadcn/ui.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://tactileui.dev/pricing" target="_blank" rel="noopener">tactileui.dev/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Magic UI</h3>
+      <p class="what">أكتر من 150 كومبوننت وتأثير React وTailwind مجاني ومفتوح المصدر.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني ومفتوح المصدر. نسخة Pro (تيمبلتس وسيكشنات) مدفوعة، وسعرها محتاج تأكيد.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>مشروع React وTailwind وعايز تأثير جاهز تنسخه: Shimmer Button، Aurora، Meteors، Bento.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>مشروع مش React، أو صفحة لازم تفتح بسرعة من غير جافاسكريبت كتير.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Tactile UI (مدفوع)، أو إعادة بناء التأثير بكود خالص زي ديمو designs/04.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://magicui.design/" target="_blank" rel="noopener">magicui.design ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Figma Agent</h3>
+      <p class="what">وكيل AI جوّه Figma بيصمم ويعدّل على الكانفس بالكلام ويقرا الـdesign system.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مش أداة لوحدها: متاح على خطط Figma من Starter (مجانية) وطالع. سعر مقاعد Figma المدفوعة محتاج تأكيد.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>عايز 3 نسخ بسرعة (safe / bold / minimal)، أو تربط التصميم بالـdesign system بالاسم.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج تحكم بكسل-بيرفكت من أول مرة، أو مفيش design system أصلاً.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>تصميم يدوي في Figma، أو توليد الكود على طول من برومبت جاهز.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://www.figma.com/agent/" target="_blank" rel="noopener">figma.com/agent ↗</a>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head"><h2>أدوات بنينا بيها فعليًا</h2><p>اللي استخدمناها في شغلنا الحقيقي: ميني فتحي، الديموهات، والباك إند.</p></div>
+    <div class="grid">
+    <article class="card tool">
+      <h3>Scriptable</h3>
+      <p class="what">تطبيق iOS بيكتب JavaScript ويعمل ويدجتس وأتمتة على الآيفون.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني مع مشتريات داخل التطبيق.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج ويدجت على شاشة الآيفون، أو أتمتة بتقرا ملفات iCloud زي ميني فتحي.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>الشغل هيشتغل على أندرويد أو ويندوز.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>تطبيق Shortcuts المدمج في iOS.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://scriptable.app/" target="_blank" rel="noopener">scriptable.app ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>GitHub Pages</h3>
+      <p class="what">استضافة موقع ساكن من ريبو GitHub على لينك جاهز.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني للريبو العام. الريبو الخاص محتاج GitHub Pro أو Team.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>PWA أو ديمو HTML وCSS وجافاسكريبت من غير سيرفر، زي minifathy و designs.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج باك إند أو داتابيز، أو موقع تجاري (شروط GitHub بتمنع الاستخدام ده).</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Cloudflare Workers أو Cloudflare Pages.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">docs.github.com/pages ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Cloudflare Workers</h3>
+      <p class="what">كود JavaScript بيشتغل على الحافة من غير سيرفر: API صغير أو بروكسي.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>خطة مجانية 100,000 طلب في اليوم. المدفوع من 5 دولار في الشهر للحساب.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج endpoint صغير، أو تخبّي مفتاح API بعيد عن المتصفح.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>شغل CPU طويل (10 مللي ثانية في المجاني)، أو قاعدة بيانات علائقية كاملة.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Supabase Edge Functions، أو سيرفر محلي زي backend/server.py في minifathy.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://developers.cloudflare.com/workers/platform/pricing/" target="_blank" rel="noopener">developers.cloudflare.com/workers ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Supabase</h3>
+      <p class="what">Postgres وتسجيل دخول وتخزين ملفات وRealtime في خدمة واحدة.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني بـ0 دولار (مشروعين، 500 ميجا داتابيز، وبيتوقف بعد أسبوع خمول). Pro من 25 دولار في الشهر.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج داتابيز ومستخدمين بسرعة من غير ما تدير سيرفر.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج تخزين بسيط جدًا، أو التطبيق لازم يشتغل من غير نت (زي minifathy).</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Firebase.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://supabase.com/pricing" target="_blank" rel="noopener">supabase.com/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Firebase</h3>
+      <p class="what">داتابيز وأوث واستضافة وتحليلات من Google.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>Spark مجاني، وBlaze دفع حسب الاستخدام.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>تطبيق موبايل أو ويب محتاج أوث وداتابيز فورية.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج SQL (ده Supabase)، أو خايف من فاتورة مفتوحة على Blaze.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Supabase.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://firebase.google.com/pricing" target="_blank" rel="noopener">firebase.google.com/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Groq</h3>
+      <p class="what">استدلال سريع جدًا للموديلات المفتوحة على شرائح LPU.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>حد مجاني بحدود طلبات وتوكنز في الدقيقة واليوم، ومدفوع حسب التوكن.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج ردود سريعة جدًا، أو راوتر أو وكيل بيرد في لحظة.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج موديلات مقفولة (OpenAI أو Anthropic)، أو سياق ضخم جدًا.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>OpenRouter، أو Gemini API.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener">console.groq.com/docs/rate-limits ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>OpenRouter</h3>
+      <p class="what">بوابة بمفتاح واحد لمئات الموديلات من مزودين مختلفين.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>فيه 25+ موديل مجاني (50 طلب في اليوم في الخطة المجانية). الدفع حسب الاستخدام زائد 5.5% رسوم منصة.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج تبدّل بين موديلات أو تجرب الأرخص لكل مهمة.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج موديل واحد وطلبه أرخص مباشرة من المزوّد.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Groq للسرعة، أو Gemini API للسعر.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://openrouter.ai/pricing" target="_blank" rel="noopener">openrouter.ai/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Pollinations</h3>
+      <p class="what">API واحد لصور ونص وصوت وفيديو، ومعاه استضافة موقع ساكن.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني بحدود: الـAPI الكلاسيك بيطلّع صورة كل 45 ثانية من غير مفتاح، وفيه كريدتس مجانية من مهام Quests، ودفع حسب الاستخدام.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج صور أو صوت بسرعة من غير حساب ولا كارت.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج أعلى جودة أو ضمان توفر (SLA).</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Gemini API للصور والنص.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://pollinations.ai/" target="_blank" rel="noopener">pollinations.ai ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Gemini AI Studio</h3>
+      <p class="what">تجربة موديلات Gemini وبناء البرومبتات، ونفس المفاتيح بتشتغل في الكود.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>خطة مجانية بحدود، ومدفوع حسب التوكن.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>محتاج موديل قوي بسياق طويل أو تحليل صور.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>بيانات حساسة على الخطة المجانية (المحتوى بيتستخدم لتحسين المنتج).</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Groq للسرعة، أو OpenRouter للتنويع.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/pricing ↗</a>
+      </div>
+    </article>
+    <article class="card tool">
+      <h3>Playwright</h3>
+      <p class="what">أتمتة متصفح حقيقي (Chromium وFirefox وWebKit) واختبارات end-to-end.</p>
+      <dl>
+      <div class="f"><dt>مجاني ولا بفلوس</dt><dd>مجاني ومفتوح المصدر.</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>اختبار موقع، أو سحب بيانات من صفحة محتاجة متصفح حقيقي.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>محتاج API بسيط (fetch أوفر)، أو موقع بيمنع البوتات.</dd></div>
+      <div class="f"><dt>البديل</dt><dd>Playwright MCP لو اللي بيشتغل وكيل AI.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://playwright.dev/" target="_blank" rel="noopener">playwright.dev ↗</a>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="additions">
+    <div class="sec-head"><h2>إضافات جديدة</h2><p>كل حاجة كويسة نلاقيها بتتكتب هنا بتاريخها.</p></div>
+    <div class="note"><b>الصيغة:</b> التاريخ · اسم الأداة · اللينك · بيعمل إيه في سطر · مجاني ولا بفلوس · امتى تستخدمه.</div>
+    <div class="empty" id="additions-list">لسه فاضي — أول إضافة بتتكتب هنا بالتاريخ.</div>
+    <!--
+      قالب إضافة جديدة (انسخه وحطه جوّه #additions-list):
+      <article class="card tool">
+        <h3>اسم الأداة</h3>
+        <p class="what">التاريخ: 31 ديسمبر 2026 — بيعمل إيه في سطر.</p>
+        <dl>
+          <div class="f"><dt>مجاني ولا بفلوس</dt><dd>…</dd></div>
+          <div class="f"><dt>امتى تستخدمه</dt><dd>…</dd></div>
+          <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>…</dd></div>
+          <div class="f"><dt>البديل</dt><dd>…</dd></div>
+        </dl>
+        <div class="links"><a class="out" href="https://…" target="_blank" rel="noopener">اللينك ↗</a></div>
+      </article>
+    -->
+  </section>
+
+  <footer>الأسعار والخطط اتأكدت من صفحات المواقع الرسمية يوم 31 ديسمبر 2026. أي مدخل مكتوب جنبه «محتاج تأكيد» لسه محتاج مراجعة قبل أي دفع.<br>
+  نسخة نصية للوكلاء: <code>maktaba-merged.md</code> في نفس المجلد.</footer>
+</div>
+<script>
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase();
+    document.querySelectorAll('.tool').forEach(function (el) {
+      el.classList.toggle('hide', v !== '' && el.textContent.toLowerCase().indexOf(v) === -1);
+    });
+    document.querySelectorAll('section').forEach(function (sec) {
+      if (sec.id === 'additions') return;
+      var cards = sec.querySelectorAll('.tool');
+      var shown = sec.querySelectorAll('.tool:not(.hide)').length;
+      sec.classList.toggle('hide', v !== '' && cards.length > 0 && shown === 0);
+    });
+  });
+</script>
+</body>
+</html>
