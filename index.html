@@ -223,7 +223,22 @@
   .wcard.ok .wstate{ color:var(--info); }
   .wcard.dim .wstate{ color:var(--dim); }
   .wcard .actchip{ margin:0; }
+  .tm{ margin-top:12px; padding:var(--sp4); background:var(--panel); border:1px solid var(--line); border-radius:var(--r); touch-action:none; }
+  .tm .tlab{ font-size:var(--fs-s); color:var(--dim); margin:0; }
+  .tm .tnum{ font-size:calc(40px * var(--fscale)); font-weight:700; line-height:1.05; margin:2px 0 0; font-variant-numeric:tabular-nums; }
+  .tm .tnum.paused{ color:var(--dim); }
+  .tm .track{ position:relative; height:26px; margin:10px 0 4px; }
+  .tm .tline{ position:absolute; inset-inline:0; top:12px; height:4px; background:var(--line); border-radius:2px; }
+  .tm .tfill{ position:absolute; top:12px; height:4px; background:var(--accent); border-radius:2px; }
+  .tm .tchar{ position:absolute; top:0; width:26px; height:26px; border-radius:50%; object-fit:cover; border:1px solid var(--line); background:var(--panel); }
+  .tm .tmeta{ display:flex; align-items:center; gap:var(--sp2); margin-top:6px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .tm .tbtn{ font:inherit; font-size:13px; min-height:38px; padding:0 12px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
+  .tm .tbtn.pri{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .tm .thint{ font-size:11.5px; color:var(--dim); margin-top:6px; }
+  .tm .tdone{ font-size:var(--fs-s); color:var(--ok); font-weight:700; margin:6px 0 0; }
   .wsub{ font-size:12px; color:var(--dim); font-weight:700; margin:8px 0 6px; }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+  .chips button{ font:inherit; font-size:13px; min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
   .note2{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:11px var(--sp4); margin-bottom:7px; cursor:pointer; }
   .note2 .nt{ font-size:calc(14px * var(--fscale)); font-weight:700; margin:0; }
   .note2 .nx{ font-size:13px; color:var(--soft); margin:3px 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -336,7 +351,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=129"></script>
+<script src="theme.js?v=130"></script>
 </head>
 <body>
 
@@ -356,6 +371,7 @@
 
   <section id="homeView" hidden>
     <div id="widgetCard"></div>
+    <div id="timerCard"></div>
     <div class="board">
       <div id="boss"></div>
       <div id="gaugeBox"></div>
@@ -478,6 +494,18 @@
 </div>
 
 
+<div class="sheet" id="timerSheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead"><span>تايمر جديد</span><button class="x" id="tmClose" type="button">تم</button></div>
+    <label class="fld"><span>بتعمل إيه؟</span><input id="tmLabel" type="text" placeholder="مذاكرة تفاضل" autocomplete="off"></label>
+    <div class="chips" id="tmPresets"></div>
+    <label class="fld"><span>المدة (دقايق)</span><input id="tmMins" type="number" inputmode="numeric" min="1" max="240" value="25"></label>
+    <label class="fld"><span>مربوط بمهمة (اختياري)</span><select id="tmTask"></select></label>
+    <div class="act"><button class="btn pri" id="tmStart" type="button">ابدأ</button></div>
+    <p class="note" id="tmMsg"></p>
+  </div>
+</div>
+
 <div class="sheet" id="noteSheet" aria-hidden="true">
   <div class="sheetbox">
     <div class="sheethead"><span id="noteTitleLabel">نوت</span><button class="x" id="noteClose" type="button">تم</button></div>
@@ -521,8 +549,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=129"></script>
-<script src="minifathy-cloud.js?v=129"></script>
-<script src="dashboard.js?v=129"></script>
+<script src="tz.js?v=130"></script>
+<script src="minifathy-cloud.js?v=130"></script>
+<script src="dashboard.js?v=130"></script>
 </body>
 </html>

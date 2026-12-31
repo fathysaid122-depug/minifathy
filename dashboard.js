@@ -312,15 +312,152 @@
     var mins = Math.max(0, Math.round((now - t) / 60000));
     return { k: st.activity, label: st.activity_label || actLabel(st.activity), mins: mins, ago: mins < 1 ? "دلوقتي" : "من " + (mins < 60 ? mins + " دقيقة" : Math.round(mins / 60) + " ساعة") };
   }
-  function setActivity(k) {
-    var doc = { activity: k, activity_label: k === "auto" ? "تلقائي" : actLabel(k), set_at: new Date().toISOString() };
+  function stateDoc() {
+    var s = S.state && typeof S.state === "object" ? S.state : {};
+    return { activity: s.activity || "auto", activity_label: s.activity_label || "تلقائي", set_at: s.set_at || "", timer: s.timer || null };
+  }
+  function saveState(msg) {
+    var doc = stateDoc();
     S.state = doc;
-    writeJson(STATE, doc, S.stateSha, "حالة: " + doc.activity_label).then(function (r) {
+    writeJson(STATE, doc, S.stateSha, msg).then(function (r) {
       if (r.ok) { if (r.sha) S.stateSha = r.sha; }
-      else toast("الاختيار ما اتحفظش — جرّب تاني");
+      else toast("ما اتحفظش — جرّب تاني");
       renderAll();
     });
     renderAll();
+  }
+  function setActivity(k) {
+    var doc = stateDoc();
+    doc.activity = k;
+    doc.activity_label = k === "auto" ? "تلقائي" : actLabel(k);
+    doc.set_at = new Date().toISOString();
+    S.state = doc;
+    saveState("حالة: " + doc.activity_label);
+  }
+
+  /* ── التايمر: محسوب من end_at مش بعدّاد ── */
+  function timerGet() {
+    var t = S.state && S.state.timer;
+    return t && t.end_at ? t : null;
+  }
+  function timerLeft(t, now) {
+    if (!t) return 0;
+    if (t.paused) return Math.max(0, Number(t.remaining_ms) || 0);
+    if (t.mode === "countup") return Math.max(0, now - Date.parse(t.start_at));
+    return Math.max(0, Date.parse(t.end_at) - now);
+  }
+  function fmtDur(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
+  }
+  function timerStart(mins, label, taskId) {
+    var now = Date.now();
+    var doc = stateDoc();
+    doc.timer = {
+      label: label || "تايمر",
+      start_at: new Date(now).toISOString(),
+      end_at: new Date(now + mins * 60000).toISOString(),
+      mode: "countdown",
+      task_id: taskId || "",
+      paused: false,
+      remaining_ms: 0,
+      notified: false
+    };
+    S.state = doc;
+    saveState("تايمر: بدأ " + doc.timer.label);
+    startTick();
+  }
+  function timerPatch(patch, msg) {
+    var doc = stateDoc();
+    if (!doc.timer) return;
+    Object.keys(patch).forEach(function (k) { doc.timer[k] = patch[k]; });
+    S.state = doc;
+    saveState(msg || "تايمر: تعديل");
+  }
+  function timerPause() {
+    var t = timerGet();
+    if (!t) return;
+    if (t.paused) {
+      timerPatch({ paused: false, end_at: new Date(Date.now() + (Number(t.remaining_ms) || 0)).toISOString() }, "تايمر: كمّل");
+      startTick();
+    } else {
+      timerPatch({ paused: true, remaining_ms: timerLeft(t, Date.now()) }, "تايمر: وقف");
+      stopTick();
+    }
+  }
+  function timerAdd(mins) {
+    var t = timerGet();
+    if (!t) return;
+    if (t.paused) timerPatch({ remaining_ms: (Number(t.remaining_ms) || 0) + mins * 60000 }, "تايمر: +" + mins);
+    else timerPatch({ end_at: new Date(Date.parse(t.end_at) + mins * 60000).toISOString() }, "تايمر: +" + mins);
+  }
+  function timerSpent(t, now) {
+    var start = Date.parse(t.start_at);
+    if (!isFinite(start)) return 0;
+    return Math.max(0, Math.min(now, Date.parse(t.end_at) || now) - start);
+  }
+  function timerFinish(undoMs) {
+    var t = timerGet();
+    if (!t) return;
+    var now = Date.now();
+    var spent = timerSpent(t, now);
+    var doc = stateDoc();
+    doc.timer = null;
+    S.state = doc;
+    if (t.task_id) {
+      var task = S.tasks.filter(function (x) { return x.id === t.task_id; })[0];
+      if (task) {
+        task.spent_ms = (Number(task.spent_ms) || 0) + spent;
+        task.updated_at = new Date().toISOString();
+        saveTasks("مهام: وقت " + Math.round(spent / 60000) + "د على " + task.title.slice(0, 30));
+      }
+    }
+    saveState("تايمر: خلص " + t.label);
+    S.lastTimer = { label: t.label, ms: spent, at: now };
+    toast("خلص — " + fmtDur(spent));
+    if (undoMs) {
+      S.timerUndo = setTimeout(function () { S.lastTimer = null; renderAll(); }, undoMs);
+    }
+  }
+  function timerAtZero() {
+    var t = timerGet();
+    if (!t || t.notified) return;
+    if (timerLeft(t, Date.now()) > 0) return;
+    timerPatch({ notified: true, paused: true, remaining_ms: 0 }, "تايمر: وصل للصفر");
+    stopTick();
+    if ("Notification" in root && Notification.permission === "granted") {
+      try { new Notification("خلص وقت " + t.label, { body: fmtDur(timerSpent(t, Date.now())) + " — خد استراحة ٥ دقايق", tag: "mf-timer" }); } catch (e) {}
+    }
+    renderAll();
+  }
+
+  var tickHandle = null;
+  function stopTick() { if (tickHandle) { clearInterval(tickHandle); tickHandle = null; } }
+  function startTick() {
+    stopTick();
+    tickHandle = setInterval(function () {
+      var t = timerGet();
+      if (!t) { stopTick(); return; }
+      paintTimer();
+      timerAtZero();
+    }, 1000);
+  }
+  function paintTimer() {
+    var t = timerGet();
+    var box = $("timerCard");
+    if (!box || !t) return;
+    var now = Date.now();
+    var left = timerLeft(t, now);
+    var total = Math.max(1, Date.parse(t.end_at) - Date.parse(t.start_at));
+    var pct = t.mode === "countup" ? Math.min(100, (left / total) * 100) : Math.min(100, ((total - left) / total) * 100);
+    var num = box.querySelector(".tnum");
+    if (num) { num.textContent = fmtDur(left); num.className = "tnum" + (t.paused ? " paused" : ""); }
+    var fill = box.querySelector(".tfill");
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+    var ch = box.querySelector(".tchar");
+    if (ch) ch.style.insetInlineStart = "calc(" + pct.toFixed(1) + "% - 13px)";
   }
   function cairoHour(now) {
     if (root.MF_TZ) return root.MF_TZ.parts(now).h;
@@ -389,6 +526,87 @@
     var b = bossBlock(now);
     var tone = m.k === "مضغوط" ? "bad" : m.k === "شغال" ? "work" : m.k === "مرتاح" ? "ok" : "dim";
     return { k: m.k, line: b ? b.t : "مفيش حاجة عليك", tone: tone, mood: m };
+  }
+
+  function renderTimer(now) {
+    var box = $("timerCard");
+    if (!box) return;
+    if (stateKind() !== "ok") { box.innerHTML = ""; stopTick(); return; }
+    var t = timerGet();
+    if (!t) {
+      stopTick();
+      var lt = S.lastTimer;
+      box.innerHTML = (lt
+        ? '<div class="tm"><p class="tdone">خلص ' + esc(lt.label) + " — " + fmtDur(lt.ms) + "</p>" +
+          '<div class="tmeta"><button class="tbtn pri" id="tmBreak" type="button">استراحة ٥ دقايق</button>' +
+          '<button class="tbtn" id="tmNew2" type="button">تايمر جديد</button></div></div>'
+        : '<div class="tm"><div class="tmeta" style="justify-content:space-between"><span>مفيش تايمر شغال</span>' +
+          '<button class="tbtn pri" id="tmNew" type="button">ابدأ تايمر</button></div></div>');
+      var n1 = $("tmNew") || $("tmNew2");
+      if (n1) n1.addEventListener("click", function () { openTimerSheet(); });
+      var bk = $("tmBreak");
+      if (bk) bk.addEventListener("click", function () { timerStart(5, "استراحة", ""); });
+      return;
+    }
+    var left = timerLeft(t, now);
+    var total = Math.max(1, Date.parse(t.end_at) - Date.parse(t.start_at));
+    var pct = t.mode === "countup" ? Math.min(100, (left / total) * 100) : Math.min(100, ((total - left) / total) * 100);
+    var task = t.task_id ? S.tasks.filter(function (x) { return x.id === t.task_id; })[0] : null;
+    box.innerHTML = '<div class="tm" id="tmBox">' +
+      '<p class="tlab">' + esc(t.label) + (task ? " · " + esc(task.title) : "") + "</p>" +
+      '<p class="tnum' + (t.paused ? " paused" : "") + '">' + fmtDur(left) + "</p>" +
+      '<div class="track"><span class="tline"></span><span class="tfill" style="width:' + pct.toFixed(1) + '%"></span>' +
+      '<img class="tchar" src="icons/icon-192.png" alt="" style="inset-inline-start:calc(' + pct.toFixed(1) + '% - 13px)"></div>' +
+      '<div class="tmeta"><button class="tbtn" id="tmToggle" type="button">' + (t.paused ? "كمّل" : "وقف") + "</button>" +
+      '<button class="tbtn" id="tmPlus" type="button">+٥ دقايق</button>' +
+      '<button class="tbtn" id="tmEnd" type="button">خلّص</button></div>' +
+      '<p class="thint">تاپ = وقف/كمّل · ضغط طويل = خلّص · سحب لفوق = +٥ دقايق</p></div>';
+    var tg = $("tmToggle");
+    if (tg) tg.addEventListener("click", timerPause);
+    var pl = $("tmPlus");
+    if (pl) pl.addEventListener("click", function () { timerAdd(5); });
+    var en = $("tmEnd");
+    if (en) en.addEventListener("click", function () { timerFinish(6000); });
+    var tb = $("tmBox");
+    if (tb && !tb._wired) {
+      tb._wired = true;
+      var pressTimer = null, startY = 0, longFired = false;
+      tb.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button")) return;
+        longFired = false; startY = e.clientY;
+        pressTimer = setTimeout(function () { longFired = true; timerFinish(6000); }, 700);
+      });
+      tb.addEventListener("pointerup", function (e) {
+        if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+        if (longFired || e.target.closest("button")) return;
+        var dy = startY - e.clientY;
+        if (dy > 50) { timerAdd(5); toast("+٥ دقايق"); return; }
+        if (Math.abs(dy) < 20) timerPause();
+      });
+      tb.addEventListener("pointercancel", function () { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } });
+    }
+    if (!t.paused) startTick(); else stopTick();
+  }
+
+  function openTimerSheet() {
+    var sel = $("tmTask");
+    if (sel) {
+      var open = S.tasks.filter(function (t) { return t.status !== "done"; }).slice(0, 60);
+      sel.innerHTML = '<option value="">بدون مهمة</option>' + open.map(function (t) {
+        return '<option value="' + esc(t.id) + '">' + esc(t.title.slice(0, 50)) + "</option>";
+      }).join("");
+    }
+    var pr = $("tmPresets");
+    if (pr && !pr._filled) {
+      pr._filled = true;
+      pr.innerHTML = [15, 25, 45, 60].map(function (m) { return '<button type="button" data-min="' + m + '">' + m + " دقيقة</button>"; }).join("");
+      pr.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-min]");
+        if (b) $("tmMins").value = b.getAttribute("data-min");
+      });
+    }
+    $("tmMsg").textContent = "";
+    openSheet("timerSheet");
   }
 
   function renderWidget(now) {
@@ -817,6 +1035,7 @@
     }
     meta.push("<span>" + esc(sectName(sectionOf(t))) + "</span>");
     if (t.postpone) meta.push("<span>اتأجلت " + t.postpone + "×</span>");
+    if (t.spent_ms) meta.push("<span>" + Math.round(t.spent_ms / 60000) + " دقيقة وقت</span>");
     return '<div class="task ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" data-id="' + esc(t.id) + '">' +
       '<button class="chk" type="button" aria-label="خلص" data-act="toggle">' + (t.status === "done" ? "✓" : "") + "</button>" +
       '<div class="mid" data-act="edit"><p class="ti">' + esc(t.title) + "</p>" +
@@ -914,6 +1133,7 @@
     renderState();
     renderBoss(now);
     renderWidget(now);
+    renderTimer(now);
     if (stateKind() === "ok") {
       renderCards(now);
       renderWeekEntry(now);
@@ -1091,6 +1311,19 @@
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    // التايمر
+    var tc = $("tmClose");
+    if (tc) tc.addEventListener("click", function () { closeSheet("timerSheet"); });
+    var ts = $("timerSheet");
+    if (ts) ts.addEventListener("click", function (e) { if (e.target === ts) closeSheet("timerSheet"); });
+    var tst = $("tmStart");
+    if (tst) tst.addEventListener("click", function () {
+      var m = Number($("tmMins").value);
+      if (!m || m < 1 || m > 240) { $("tmMsg").textContent = "المدة من ١ لـ٢٤٠ دقيقة."; $("tmMsg").className = "note bad"; return; }
+      timerStart(m, $("tmLabel").value.trim() || "تايمر", $("tmTask").value);
+      closeSheet("timerSheet");
+    });
+
     // النوتس
     var nq = $("nq");
     if (nq) nq.addEventListener("input", function (e) { S.nq = e.target.value.trim(); renderNotes(nowMs()); });
@@ -1209,7 +1442,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      ["taskSheet", "syncSheet", "setSheet", "navSheet", "installSheet", "actSheet"].forEach(function (id) {
+      ["taskSheet", "syncSheet", "setSheet", "navSheet", "installSheet", "actSheet", "timerSheet"].forEach(function (id) {
         if ($(id)) closeSheet(id);
       });
     });
