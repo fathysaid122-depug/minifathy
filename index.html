@@ -175,6 +175,10 @@
     background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
   header{ transition:transform .22s ease; }
   header.hide{ transform:translateY(-100%); }
+  .navrow{ display:flex; align-items:center; min-height:52px; width:100%; padding:0 14px; margin-bottom:8px;
+    border-radius:12px; border:1px solid var(--line); background:var(--panel2); color:var(--ink);
+    font:inherit; font-size:15px; font-weight:600; text-decoration:none; cursor:pointer; }
+  .navrow:active{ border-color:var(--accent); }
   .updbar{ position:fixed; inset-inline:0; bottom:0; z-index:40; padding:13px 16px; text-align:center; cursor:pointer;
     background:var(--accent); color:var(--on-accent); font-size:16px; font-weight:700; border:0; width:100%; font-family:inherit; }
   .warnbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 0; padding:12px 16px;
@@ -230,7 +234,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=70"></script>
+<script src="theme.js?v=72"></script>
 </head>
 <body>
 
@@ -239,6 +243,7 @@
     <img class="avatar" src="icons/icon-192.png" alt="">
     <h1>على مزاجك</h1>
     <span class="spacer"></span>
+    <button class="icobtn" id="navBtn" type="button">الأقسام</button>
     <button class="icobtn" id="setBtn" type="button">الشكل</button>
     <button class="icobtn" id="syncBtn" type="button">المزامنة</button>
   </div>
@@ -331,10 +336,21 @@
   </div>
 </div>
 
+
+<div class="sheet" id="navSheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead"><span>أقسام الموقع</span><button class="x" id="navClose" type="button">تم</button></div>
+    <button class="navrow" type="button" data-nav="home">المهام</button>
+    <button class="navrow" type="button" data-nav="agents">الوكلاء</button>
+    <a class="navrow" href="maktaba/index.html">المكتبة</a>
+    <a class="navrow" href="designs/index.html">التصاميم</a>
+  </div>
+</div>
+
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=70"></script>
-<script src="dashboard.js?v=70"></script>
+<script src="minifathy-cloud.js?v=72"></script>
+<script src="dashboard.js?v=72"></script>
 </body>
 </html>

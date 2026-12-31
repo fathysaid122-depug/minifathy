@@ -285,7 +285,6 @@
       html += '<button class="card done" type="button" data-s="done"><span class="cn">خلص مؤخرًا</span><span class="cc">' + done.length + '</span><span class="cs">تم</span></button>';
     }
     html += '<button class="card" type="button" data-s="all"><span class="cn">القايمة الكاملة</span><span class="cc">' + open.length + '</span><span class="cs">كل المهام في شاشة واحدة</span></button>';
-    html += '<button class="card" type="button" data-s="agents"><span class="cn">الوكلاء</span><span class="cc">' + (S.agents || []).length + '</span><span class="cs">مين شغال ومين واقف</span></button>';
     box.innerHTML = html;
   }
 
@@ -295,12 +294,6 @@
     if (!box) return;
     var list = (S.agents || []).filter(function (a) { return a && typeof a === "object"; });
     if (!list.length) { box.innerHTML = '<p class="empty">مفيش وكلاء في المخزن.</p>'; return; }
-    var order = { blocked: 0, idle: 1, working: 2, done: 3 };
-    list.sort(function (x, y) {
-      var ox = order[x.status] === undefined ? 4 : order[x.status];
-      var oy = order[y.status] === undefined ? 4 : order[y.status];
-      return ox - oy;
-    });
     function row(a) {
       var st = ST_LABEL[a.status] ? a.status : "unknown";
       var what = "";
@@ -309,11 +302,20 @@
       else what = String(a.role || a.doing || "");
       return '<div class="agent"><span class="dotst ' + st + '"></span><span class="n">' + esc(a.name || a.id) + '</span><span class="w">' + esc(what) + "</span></div>";
     }
-    var known = list.filter(function (a) { return ST_LABEL[a.status]; });
-    var unknown = list.filter(function (a) { return !ST_LABEL[a.status]; });
-    var html = known.map(row).join("");
-    if (unknown.length) html += '<details class="grp"><summary>' + unknown.length + " وكيل مفيش بيانات نشاط عنهم</summary>" + unknown.map(row).join("") + "</details>";
-    box.innerHTML = html;
+    var groups = [
+      { k: "working", name: "شغال" },
+      { k: "idle", name: "واقف" },
+      { k: "blocked", name: "متوقف" },
+      { k: "done", name: "خلص" },
+      { k: "unknown", name: "مفيش بيانات" }
+    ];
+    box.innerHTML = groups.map(function (g) {
+      var rows = list.filter(function (a) {
+        return g.k === "unknown" ? !ST_LABEL[a.status] : a.status === g.k;
+      });
+      if (!rows.length) return "";
+      return '<section class="sec"><h2>' + g.name + ' <span class="c">' + rows.length + "</span></h2>" + rows.map(row).join("") + "</section>";
+    }).join("");
   }
 
   function renderRules() {
@@ -548,6 +550,22 @@
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    var navBtn = $("navBtn"), navSheet = $("navSheet"), navClose = $("navClose");
+    if (navBtn) navBtn.addEventListener("click", function () { if (navSheet) navSheet.setAttribute("aria-hidden", "false"); });
+    if (navClose) navClose.addEventListener("click", function () { navSheet.setAttribute("aria-hidden", "true"); });
+    if (navSheet) {
+      navSheet.addEventListener("click", function (e) { if (e.target === navSheet) navSheet.setAttribute("aria-hidden", "true"); });
+      [].slice.call(navSheet.querySelectorAll("[data-nav]")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var v = b.getAttribute("data-nav");
+          S.view = { kind: v === "agents" ? "agents" : "home", section: "all" };
+          navSheet.setAttribute("aria-hidden", "true");
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
     var hdr = document.querySelector("header");
     var lastY = window.scrollY;
     window.addEventListener("scroll", function () {
