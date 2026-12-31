@@ -186,16 +186,24 @@
       return ox - oy;
     });
     $("agentsCount").textContent = list.length + " وكيل";
-    box.innerHTML = list.map(function (a) {
+    function row(a) {
       var st = ST_LABEL[a.status] ? a.status : "unknown";
       var what = "";
       if (st === "working") what = String(a.doing || "").replace(/^شغال على:\s*/, "");
-      else if (st === "unknown") what = "مفيش بيانات نشاط عنه";
+      else if (st === "unknown") what = String(a.role || "");
       else what = String(a.role || a.doing || "");
       return '<div class="agent"><span class="dotst ' + st + '"></span>' +
         '<span class="n">' + esc(a.name || a.id) + "</span>" +
         '<span class="w">' + esc(what) + "</span></div>";
-    }).join("");
+    }
+    var known = list.filter(function (a) { return ST_LABEL[a.status]; });
+    var unknown = list.filter(function (a) { return !ST_LABEL[a.status]; });
+    var html = known.map(row).join("");
+    if (unknown.length) {
+      html += '<details class="grp"><summary>' + unknown.length + ' وكيل مفيش بيانات نشاط عنهم</summary>' +
+        unknown.map(row).join("") + "</details>";
+    }
+    box.innerHTML = html;
   }
 
   /* ── المهام ── */
