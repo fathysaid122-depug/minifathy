@@ -662,14 +662,14 @@
     box.innerHTML = '<div class="boss"><div class="dtext">' +
       '<span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
       '<p class="why">' + esc(b.why) + (soon || late ? ' · <span class="remtag">تذكير</span>' : "") +
-      (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") +
-      ' <button class="whybtn" id="whyLink" type="button">ليه دي؟</button></p>' +
+      (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") + "</p>" +
       '<div class="act" id="bossAct">' +
         (started
           ? '<button class="btn pri" id="bossDone" type="button">خلص</button>'
           : '<button class="btn pri" id="bossStart" type="button">ابدأ</button><button class="btn" id="bossDone2" type="button">خلص</button>') +
         '<button class="btn" id="bossSkip" type="button">مش دلوقتي</button>' +
       "</div>" +
+      '<p class="whyrow"><button class="whybtn" id="whyLink" type="button">ليه دي؟</button></p>' +
       '<p class="rule" id="ruleLine" hidden>القرار: متأخر ← ميعاد خلال ٢٤ ساعة ← ميعاد النهاردة ← وكيل موقّف ← الأقدم</p>' +
       "</div>" + gaugeHtml(now) + "</div>";
     var wl = $("whyLink");
