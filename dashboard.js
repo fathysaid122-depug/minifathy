@@ -189,7 +189,7 @@
       var st = ST_LABEL[a.status] ? a.status : "unknown";
       var what = "";
       if (st === "working") what = String(a.doing || "").replace(/^شغال على:\s*/, "");
-      else if (st === "unknown") what = "";
+      else if (st === "unknown") what = "مفيش بيانات نشاط عنه";
       else what = String(a.role || a.doing || "");
       return '<div class="agent"><span class="dotst ' + st + '"></span>' +
         '<span class="n">' + esc(a.name || a.id) + "</span>" +
