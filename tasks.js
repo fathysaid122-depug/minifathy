@@ -635,7 +635,126 @@
     }
   }
 
+  // ── المخزن المشترك على GitHub للمهام ──
+
+  var TASKS_FILE = "tasks.json";
+
+  function cloudCfgTasks() {
+    try {
+      if (!root.MFCloud || !root.MFCloud.ready || !root.MFCloud.ready()) return null;
+      return root.MFCloud.cfg();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function cloudTasksUrl(c) {
+    return "https://api.github.com/repos/" + c.repo + "/contents/" + TASKS_FILE;
+  }
+
+  function cloudHeadersTasks(c) {
+    return { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + c.token };
+  }
+
+  async function cloudPullTasks() {
+    var c = cloudCfgTasks();
+    if (!c) return { ok: false, error: "مفيش مخزن متظبط" };
+    var res;
+    try {
+      res = await fetch(cloudTasksUrl(c) + "?ref=" + encodeURIComponent(c.branch) + "&t=" + Date.now(), {
+        headers: cloudHeadersTasks(c),
+        cache: "no-store"
+      });
+    } catch (e) {
+      return { ok: false, error: "الشبكة: " + ((e && e.message) || e) };
+    }
+    if (res.status === 404) return { ok: true, doc: null, sha: null };
+    if (!res.ok) return { ok: false, error: "رد " + res.status };
+    var j = await res.json();
+    var doc = null;
+    try {
+      doc = JSON.parse(root.MFCloud.b64dec(j.content));
+    } catch (e) {
+      return { ok: false, error: "ملف المهام مش JSON سليم" };
+    }
+    return { ok: true, doc: doc, sha: j.sha };
+  }
+
+  async function cloudPushTasks(doc) {
+    var c = cloudCfgTasks();
+    if (!c) return { ok: false, error: "مفيش مخزن متظبط" };
+    var cur = await cloudPullTasks();
+    if (!cur.ok) return cur;
+    var body = {
+      message: "على مزاجك: تحديث المهام " + new Date().toISOString(),
+      content: root.MFCloud.b64enc(JSON.stringify(doc)),
+      branch: c.branch
+    };
+    if (cur.sha) body.sha = cur.sha;
+    var res;
+    try {
+      res = await fetch(cloudTasksUrl(c), {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, cloudHeadersTasks(c)),
+        body: JSON.stringify(body)
+      });
+    } catch (e) {
+      return { ok: false, error: "الشبكة: " + ((e && e.message) || e) };
+    }
+    if (!res.ok) return { ok: false, error: "رد " + res.status };
+    return { ok: true };
+  }
+
+  async function pullCloud() {
+    try {
+      var r = await cloudPullTasks();
+      if (!r.ok) {
+        setSync("local", r.error || "");
+        return { ok: false, error: r.error };
+      }
+      var remote = normalizeList(r.doc && r.doc.tasks);
+      var merged = mergeLists(S.tasks, remote);
+      if (!sameList(S.tasks, merged)) {
+        S.tasks = pruneTombstones(merged);
+        saveLocal();
+        render();
+      }
+      if (!sameList(S.tasks, remote)) {
+        S.dirty = true;
+        await pushCloud();
+      } else {
+        S.dirty = false;
+        setSync("synced", "");
+      }
+      return { ok: true };
+    } catch (e) {
+      var msg = (e && e.message) || String(e);
+      setSync("local", msg);
+      return { ok: false, error: msg };
+    }
+  }
+
+  async function pushCloud() {
+    if (S.pushing) return { ok: false, error: "بيكتب دلوقتي" };
+    S.pushing = true;
+    try {
+      var w = await cloudPushTasks({ tasks: S.tasks });
+      if (!w.ok) throw new Error(w.error || "فشل");
+      S.dirty = false;
+      setSync("synced", "");
+      return { ok: true };
+    } catch (e) {
+      var msg = (e && e.message) || String(e);
+      S.dirty = true;
+      setSync("local", msg);
+      return { ok: false, error: msg };
+    } finally {
+      S.pushing = false;
+    }
+  }
+
   async function pull() {
+    if (cloudCfgTasks()) return pullCloud();
     if (!hasBase()) return { ok: false, error: "مفيش لابتوب" };
     try {
       var res = await fetch(S.base + "/tasks", { cache: "no-store" });
@@ -668,6 +787,7 @@
   }
 
   async function push() {
+    if (cloudCfgTasks()) return pushCloud();
     if (!hasBase() || S.pushing) return { ok: false, error: "مفيش لابتوب" };
     S.pushing = true;
     try {
