@@ -32,10 +32,28 @@
 
   var S = {
     agents: null, state: null, stateSha: null, lastFetchAt: 0,
-    notes: [], notesSha: null, rulesList: [], rulesSha: null, noteEdit: null, nq: "", rules: [], reminders: [], files: [],
+    notes: [], notesSha: null, rulesList: [], rulesSha: null, noteEdit: null, nq: "", reminders: [], files: [],
     tasks: [], taskSha: null, agentsSha: null, oldTasks: false, rawDoc: null,
     filter: "all", q: "", editing: null, loading: true, error: "", weekOff: 0, view: { kind: "home", section: "all" }
   };
+
+  var SYSTEM_OWNER = "النظام";
+  function ownerName() {
+    var c = {}, best = "", n = 0;
+    (S.tasks || []).forEach(function (t) {
+      var o = t && t.owner;
+      if (!o || o === SYSTEM_OWNER) return;
+      c[o] = (c[o] || 0) + 1;
+    });
+    Object.keys(c).forEach(function (k) { if (c[k] > n) { n = c[k]; best = k; } });
+    return best;
+  }
+  function poseFor(tone) {
+    return tone === "work" ? "poses/quarter-laptop.png"
+      : tone === "ok" ? "poses/quarter-laugh.png"
+      : tone === "bad" ? "poses/quarter-thinking.png"
+      : "poses/fallback.png";
+  }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -483,10 +501,9 @@
   }
 
   function gaugeHtml(now) {
-    var mine = S.tasks.filter(function (t) { return t.owner === "فتحي"; });
-    var mineDone = mine.filter(function (t) { return t.status === "done"; }).length;
-    var total = mine.length;
-    var pct = total ? mineDone / total : 0;
+    var total = S.tasks.length;
+    var doneCount = S.tasks.filter(function (t) { return t.status === "done"; }).length;
+    var pct = total ? doneCount / total : 0;
     var C = Math.PI * 64;
     var col = pct > 0 ? "var(--ok)" : "var(--line)";
     return '<div class="dgauge">' +
@@ -495,7 +512,7 @@
         '<path d="M16 80 A64 64 0 0 1 144 80" fill="none" stroke="' + col + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + " " + C.toFixed(1) + '"/>' +
       "</svg>" +
       '<div class="gnum"><b>' + Math.round(pct * 100) + "%</b></div>" +
-      '<div class="glabel">خلصت ' + mineDone + " من " + total + " عليك</div></div>";
+      '<div class="glabel">خلصت ' + doneCount + " من " + total + " مهمة</div></div>";
   }
 
   function persona() {
@@ -547,7 +564,7 @@
       '<p class="tlab">' + esc(t.label) + (task ? " · " + esc(task.title) : "") + "</p>" +
       '<p class="tnum' + (t.paused ? " paused" : "") + '">' + fmtDur(left) + "</p>" +
       '<div class="track"><span class="tline"></span><span class="tfill" style="width:' + pct.toFixed(1) + '%"></span>' +
-      '<img class="tchar" src="icons/icon-192.png" alt="" style="inset-inline-start:calc(' + pct.toFixed(1) + '% - 13px)"></div>' +
+      '<img class="tchar" src="' + poseFor(statusNow(now).tone) + '" alt="" style="inset-inline-start:calc(' + pct.toFixed(1) + '% - 13px)"></div>' +
       '<div class="tmeta"><button class="tbtn" id="tmToggle" type="button">' + (t.paused ? "كمّل" : "وقف") + "</button>" +
       '<button class="tbtn" id="tmPlus" type="button">+٥ دقايق</button>' +
       '<button class="tbtn" id="tmEnd" type="button">خلّص</button></div>' +
@@ -607,7 +624,7 @@
     var s = statusNow(now);
     var upd = S.lastFetchAt ? "آخر تحديث " + clock(S.lastFetchAt) : "";
     box.innerHTML = '<div class="wcard ' + s.tone + '">' +
-      '<img class="wimg" src="icons/mood-' + s.tone + '.png" alt="" data-mood="' + s.tone + '" onerror="this.onerror=null;this.src=\'icons/icon-192.png\'">' +
+      '<img class="wimg" src="' + poseFor(s.tone) + '" alt="" data-mood="' + s.tone + '" onerror="this.onerror=null;this.src=\'icons/icon-192.png\'">' +
       '<div class="wbody"><p class="wstate">' + esc(s.k) + "</p>" +
       '<p class="wline">' + esc(s.line) + "</p>" +
       '<div class="wfoot">' + actChip(now) + (upd ? '<span class="wupd">' + esc(upd) + "</span>" : "") + "</div></div></div>";
@@ -738,6 +755,7 @@
   function renderCards(now) {
     var box = $("cardsGrid");
     if (!box) return;
+    var who = ownerName();
     var open = S.tasks.filter(function (t) { return t.status !== "done"; });
     box.innerHTML = SECTIONS.map(function (s) {
       var list = open.filter(function (t) { return sectionOf(t) === s.key; });
@@ -745,7 +763,7 @@
       var late = list.filter(function (t) { return isLate(t, now); }).length;
       var doing = list.filter(function (t) { return t.status === "doing"; }).length;
       var todo = list.length - late - doing;
-      var mine = list.filter(function (t) { return t.owner === "فتحي"; }).length;
+      var mine = who ? list.filter(function (t) { return t.owner === who; }).length : 0;
       var w = function (n) { return Math.max(0, Math.round((n / list.length) * 100)); };
       var mineTxt = mine ? "<b>" + mine + " عليك</b>" : "كله عند النظام";
       var sysTxt = (mine && list.length - mine) ? " · " + (list.length - mine) + " عند النظام" : "";
@@ -936,7 +954,7 @@
       if (s) s.addEventListener("click", function () {
         var today = dkey(new Date().toISOString());
         S.rulesList = SEED_RULES.map(function (r, i) {
-          return { id: "r" + (Date.now() + i).toString(36), text: r, source: "تصحيح من فتحي", from: "مراجعات الموقع", date: today };
+          return { id: "r" + (Date.now() + i).toString(36), text: r, source: "تصحيح منك", from: "مراجعات الموقع", date: today };
         });
         saveRules("قواعد: الخمس قواعد الأولى");
         renderAll();
@@ -978,14 +996,6 @@
       if (!rows.length) return "";
       return '<section class="sec"><h2>' + g.name + ' <span class="c">' + rows.length + "</span></h2>" + rows.map(row).join("") + "</section>";
     }).join("");
-  }
-
-  function renderRules() {
-    var box = $("rulesList");
-    if (!box) return;
-    box.innerHTML = S.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
-    var sec = $("rulesSec");
-    if (sec) sec.hidden = !S.rules.length;
   }
 
   /* ── قايمة المهام (شاشة قسم) ── */
@@ -1116,7 +1126,6 @@
       fillActSheet(now);
       notifyDue(now);
       renderAgents();
-      renderRules();
       renderList(now);
     }
     showScreen();
@@ -1137,7 +1146,6 @@
       if (a.ok) {
         var d = a.doc || {};
         S.agents = Array.isArray(d.agents) ? d.agents : [];
-        S.rules = (d.rules || []).map(function (r) { return typeof r === "string" ? r : (r && r.text) || ""; }).filter(Boolean);
         S.files = d.files || [];
         S.agentsSha = a.sha;
       }
@@ -1346,7 +1354,7 @@
       if (e.key !== "Enter") return;
       var v = qr.value.trim();
       if (!v) return;
-      S.rulesList.push({ id: "r" + Date.now().toString(36), text: v, source: "من فتحي", from: "", date: dkey(new Date().toISOString()) });
+      S.rulesList.push({ id: "r" + Date.now().toString(36), text: v, source: "منك", from: "", date: dkey(new Date().toISOString()) });
       qr.value = "";
       saveRules("قواعد: إضافة");
       renderAll();
@@ -1448,19 +1456,6 @@
     var wp = $("wkPrev"), wn = $("wkNext");
     if (wp) wp.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) - 1; renderAll(); });
     if (wn) wn.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) + 1; renderAll(); });
-    var rs = $("remSec");
-    if (rs) rs.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("[data-rem]") : null;
-      if (!b) return;
-      var id = b.getAttribute("data-id");
-      var t = S.tasks.filter(function (x) { return x.id === id; })[0];
-      if (!t) return;
-      if (b.getAttribute("data-rem") === "done") { setStatus(id, "done"); return; }
-      var muted = lsGet("mf.muted", {});
-      muted[id] = t.due;
-      lsSet("mf.muted", muted);
-      renderAll();
-    });
     var wl = $("weekList");
     if (wl) wl.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-wid]") : null;
@@ -1475,7 +1470,7 @@
       var title = qa.value.trim();
       if (!title) return;
       var end = cairoEndOfToday();
-      var nt = { id: "t" + Date.now().toString(36), title: title, owner: "فتحي", due: end.toISOString(), status: "todo", note: "", updated_at: new Date().toISOString() };
+      var nt = { id: "t" + Date.now().toString(36), title: title, owner: ownerName(), due: end, status: "todo", note: "", updated_at: new Date().toISOString() };
       S.tasks.push(nt);
       if (S.view.kind === "tasks" && S.view.section !== "all" && S.view.section !== "done") SECT[nt.id] = S.view.section;
       qa.value = "";

@@ -5,23 +5,23 @@
   var PAL = {
     clay: {
       name: "كريمي طيني",
-      light: { bg: "#f6f1e7", panel: "#fffdf8", panel2: "#efe7d8", line: "#ded3c0", ink: "#1c1a17", dim: "#6b6255", soft: "#423d34", accent: "#a94e28", warn: "#8a5a12", danger: "#a3342c" , ok: "#2f6b32" },
-      dark:  { bg: "#17140f", panel: "#1f1b15", panel2: "#14110c", line: "#3a3226", ink: "#f2ece0", dim: "#a89e8c", soft: "#d8cfbe", accent: "#e08a55", warn: "#e0a94a", danger: "#ef7b6b" , ok: "#7fbf6a" }
+      light: { bg: "#f6f1e7", panel: "#fffdf8", panel2: "#efe7d8", line: "#ded3c0", ink: "#1c1a17", dim: "#6b6255", soft: "#423d34", accent: "#a94e28", warn: "#8a5a12", danger: "#a3342c" , ok: "#2f6b32" , info: "#2f6fa8" },
+      dark:  { bg: "#17140f", panel: "#1f1b15", panel2: "#14110c", line: "#3a3226", ink: "#f2ece0", dim: "#a89e8c", soft: "#d8cfbe", accent: "#e08a55", warn: "#e0a94a", danger: "#ef7b6b" , ok: "#7fbf6a" , info: "#8ab4e8" }
     },
     slate: {
       name: "أزرق حجري",
-      light: { bg: "#eef1f4", panel: "#ffffff", panel2: "#e3e8ee", line: "#cfd7e0", ink: "#161a1f", dim: "#5a636f", soft: "#333b45", accent: "#96562a", warn: "#7d5310", danger: "#a03028" , ok: "#2c6b4f" },
-      dark:  { bg: "#10151a", panel: "#161d24", panel2: "#0c1116", line: "#2b3742", ink: "#eef2f6", dim: "#9aa6b3", soft: "#ccd5de", accent: "#d99a63", warn: "#dcaa52", danger: "#f07d6e" , ok: "#6fc79b" }
+      light: { bg: "#eef1f4", panel: "#ffffff", panel2: "#e3e8ee", line: "#cfd7e0", ink: "#161a1f", dim: "#5a636f", soft: "#333b45", accent: "#96562a", warn: "#7d5310", danger: "#a03028" , ok: "#2c6b4f" , info: "#2f6fa8" },
+      dark:  { bg: "#10151a", panel: "#161d24", panel2: "#0c1116", line: "#2b3742", ink: "#eef2f6", dim: "#9aa6b3", soft: "#ccd5de", accent: "#d99a63", warn: "#dcaa52", danger: "#f07d6e" , ok: "#6fc79b" , info: "#8ab4e8" }
     },
     charcoal: {
       name: "فحمي",
-      light: { bg: "#f4f4f2", panel: "#ffffff", panel2: "#e9e9e6", line: "#d5d5d0", ink: "#14140f", dim: "#5c5c55", soft: "#35352f", accent: "#7d5f27", warn: "#6f4b0c", danger: "#9c2f27" , ok: "#3b6b2b" },
-      dark:  { bg: "#0d0d0c", panel: "#161615", panel2: "#0a0a09", line: "#2f2f2b", ink: "#f3f2ec", dim: "#a3a29a", soft: "#d6d5cc", accent: "#c9a95e", warn: "#d3a94f", danger: "#ee7a6a" , ok: "#8fc46a" }
+      light: { bg: "#f4f4f2", panel: "#ffffff", panel2: "#e9e9e6", line: "#d5d5d0", ink: "#14140f", dim: "#5c5c55", soft: "#35352f", accent: "#7d5f27", warn: "#6f4b0c", danger: "#9c2f27" , ok: "#3b6b2b" , info: "#2f6fa8" },
+      dark:  { bg: "#0d0d0c", panel: "#161615", panel2: "#0a0a09", line: "#2f2f2b", ink: "#f3f2ec", dim: "#a3a29a", soft: "#d6d5cc", accent: "#c9a95e", warn: "#d3a94f", danger: "#ee7a6a" , ok: "#8fc46a" , info: "#8ab4e8" }
     },
     olive: {
       name: "أخضر زيتي",
-      light: { bg: "#f1f3ea", panel: "#fbfdf6", panel2: "#e6ead9", line: "#d2d8c2", ink: "#171a12", dim: "#59614b", soft: "#333a28", accent: "#4f6b31", warn: "#6f5410", danger: "#9c3129" , ok: "#2f7a3a" },
-      dark:  { bg: "#12150f", panel: "#191d16", panel2: "#0e110c", line: "#2f3728", ink: "#eef1e6", dim: "#9aa48c", soft: "#cfd6c2", accent: "#a6c470", warn: "#d5ab55", danger: "#ef7d6d" , ok: "#79d18d" }
+      light: { bg: "#f1f3ea", panel: "#fbfdf6", panel2: "#e6ead9", line: "#d2d8c2", ink: "#171a12", dim: "#59614b", soft: "#333a28", accent: "#4f6b31", warn: "#6f5410", danger: "#9c3129" , ok: "#2f7a3a" , info: "#2f6fa8" },
+      dark:  { bg: "#12150f", panel: "#191d16", panel2: "#0e110c", line: "#2f3728", ink: "#eef1e6", dim: "#9aa48c", soft: "#cfd6c2", accent: "#a6c470", warn: "#d5ab55", danger: "#ef7d6d" , ok: "#79d18d" , info: "#8ab4e8" }
     }
   };
 
@@ -90,7 +90,7 @@
         "--bg": p.bg, "--panel": p.panel, "--panel2": p.panel2, "--line": p.line,
         "--ink": p.ink, "--dim": p.dim, "--soft": p.soft,
         "--accent": accent, "--on-accent": onAccent(accent),
-        "--warn": p.warn, "--danger": p.danger, "--ok": p.ok,
+        "--warn": p.warn, "--danger": p.danger, "--ok": p.ok, "--info": p.info,
         "--amber": p.warn, "--red": p.danger, "--ok": p.ok
       }
     };
