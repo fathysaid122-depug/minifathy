@@ -198,8 +198,9 @@
     var updated = parseIso(data.updated_at);
     var exp = Number(data.expires_in_minutes);
     var safeExp = isFinite(exp) && exp > 0 && exp <= 10080 ? exp : DEFAULT_EXPIRES;
-    var ageMs = updated ? Math.max(0, now - updated.getTime()) : null;
-    var future = updated ? now - updated.getTime() < -5 * 60 * 1000 : false;
+    var rawAge = updated ? now - updated.getTime() : null;
+    var future = rawAge !== null && rawAge < -5 * 60 * 1000;
+    var ageMs = rawAge === null ? null : Math.max(0, rawAge);
     var stale = ageMs === null || future || ageMs > safeExp * 60000;
     var fb = o.fallbackFile || "fallback.png";
 
@@ -211,7 +212,7 @@
       line: data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الأيجنت",
       status: status,
       color: stale ? STATUS_COLORS.idle : statusColor(status),
-      timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت مش معروف",
+      timeText: updated ? formatClock(updated) + " · " + (future ? "وقت في المستقبل" : formatAge(ageMs)) : "وقت مش معروف",
       poseFile: hit ? hit.file : fb,
       poseMissing: !hit,
       note: !hit ? "مفيش صورة للحالة دي — دي البديلة" : future ? "وقت التحديث مش مظبوط" : "",
@@ -314,13 +315,29 @@
   }
 
   // مين الأحدث: الحالة المحلية ولا اللي جاية من اللابتوب؟
+  // نفس المحتوى ولا لأ — للمقارنة لما الوقت يبقى متساوي
+  function sameState(a, b) {
+    if (!a || !b) return false;
+    var keys = ["state", "line", "label", "status", "priority", "expires_in_minutes"];
+    for (var i = 0; i < keys.length; i++) {
+      var va = a[keys[i]] === undefined || a[keys[i]] === null ? "" : String(a[keys[i]]);
+      var vb = b[keys[i]] === undefined || b[keys[i]] === null ? "" : String(b[keys[i]]);
+      if (va !== vb) return false;
+    }
+    return true;
+  }
+
   function mergeRouter(local, remote) {
     var l = parseIso(local && local.updated_at);
     var r = parseIso(remote && remote.updated_at);
-    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "اللابتوب مبعتلوش حالة" };
+    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "المخزن مبعتلوش حالة" };
     if (!l) return { take: "remote", reason: "مفيش وقت محلي" };
-    if (!r) return { take: "local", reason: "وقت اللابتوب مش مفهوم" };
-    if (r.getTime() > l.getTime()) return { take: "remote", reason: "اللابتوب أحدث" };
+    if (!r) return { take: "local", reason: "وقت المخزن مش مفهوم" };
+    if (r.getTime() > l.getTime()) return { take: "remote", reason: "المخزن أحدث" };
+    // نفس الثانية والمحتوى مختلف: المحلي هو اللي يكتب، عشان النسختين مايفضلوش مختلفين
+    if (r.getTime() === l.getTime() && local && !sameState(local, remote)) {
+      return { take: "local", push: true, reason: "نفس الوقت والمحتوى مختلف — المحلي يكتب" };
+    }
     return { take: "local", reason: "المحلي أحدث أو نفس الوقت" };
   }
 
@@ -583,6 +600,8 @@
         S.state = r.doc;
         saveState(r.doc);
         render();
+      } else if (decision.push) {
+        await pushToCloud();
       }
     }
     S.sync = { synced: true, blocked: "", at: Date.now(), detail: formatClock(new Date()) };
@@ -662,8 +681,8 @@
     }
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) return blocked;
-    if (S.sync.synced) return "متزامن مع اللابتوب · " + (S.sync.detail || "آخر تزامن دلوقتي");
-    if (S.sync.detail) return "اللابتوب مش متاح · " + S.sync.detail;
+    if (S.sync.synced) return "متزامن مع المخزن · " + (S.sync.detail || "آخر تزامن دلوقتي");
+    if (S.sync.detail) return "المخزن مش متاح · " + S.sync.detail;
     return "لسه مجرّبناش";
   }
 

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>على مزاجك</title>
 <meta name="description" content="على مزاجك — حالته في إيده: صورة، سطر، وقت، ومهام.">
 <meta name="mf-app-version" content="2.2.0">
@@ -87,9 +87,11 @@
   <div class="sheethead"><span>المزامنة</span><button class="x" type="button" data-close="router">تم</button></div>
   <div class="sheetbody">
     <p class="hint">المخزن المشترك على GitHub — التطبيق بيقرا الحالة منه ويكتبها فيه من أي شبكة، من غير لابتوب شغال.</p>
+    <form id="cloudForm" onsubmit="return false">
     <label class="fld"><span>توكن GitHub</span><input id="cloudToken" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
     <label class="fld"><span>الريبو</span><input id="cloudRepo" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="اسمك/minifathy-data"></label>
     <button class="send" id="cloudSave" type="button">احفظ وجرّب</button>
+    </form>
     <p class="rstate" id="cloudState">لسه مفيش توكن</p>
     <p class="rstate" id="routerState">لسه مجرّبناش</p>
     <button class="send" id="retryRouter" type="button">زامن دلوقتي</button>
