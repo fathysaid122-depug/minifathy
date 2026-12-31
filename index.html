@@ -6,7 +6,7 @@
 <title>على مزاجك</title>
 <meta name="description" content="لوحة الوكلاء والمهام.">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#08070d">
+<meta name="theme-color" content="#f6f1e7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -214,13 +214,15 @@
   .actchip b{ color:var(--ink); font-weight:700; }
   .remtag{ color:var(--warn); font-weight:700; }
   .whyrow{ margin:var(--sp2) 0 0; }
-  .whybtn{ font:inherit; font-size:13px; color:var(--dim); background:none; border:1px dashed var(--line); border-radius:999px; padding:0 14px; min-height:44px; cursor:pointer; }
+  .whybtn{ font:inherit; font-size:13.5px; color:var(--soft); background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:0 16px; min-height:44px; cursor:pointer; }
+  .whybtn[aria-expanded="true"]{ border-color:var(--ink); color:var(--ink); }
   .pp{ color:var(--dim); }
   .rlab{ font-size:var(--fs-s); color:var(--dim); align-self:center; }
   .rbtn{ font-size:13px; padding:0 12px; }
   .wcard{ display:flex; align-items:center; gap:var(--sp4); margin-top:14px; padding:var(--sp4);
     background:var(--panel); border:1px solid var(--line); border-radius:var(--r); }
   .wcard .wimg{ flex:0 0 auto; width:72px; height:72px; border-radius:50%; object-fit:cover; object-position:top center; border:1px solid var(--line); background:var(--panel2); }
+  .avatar, .tchar{ background:var(--panel2); }
   .wcard .wbody{ flex:1 1 auto; min-width:0; }
   .wcard .wstate{ font-size:calc(22px * var(--fscale)); font-weight:700; line-height:1.2; margin:0; }
   .wcard .wline{ font-size:var(--fs-s); color:var(--soft); margin:3px 0 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -377,13 +379,13 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=137"></script>
+<script src="theme.js?v=138"></script>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <img class="avatar" src="icons/icon-192.png" alt="">
+    <img class="avatar" src="icons/icon-192.png" alt="" onerror="this.onerror=null;mfPerson(this)">
     <h1>على مزاجك</h1>
     <span class="spacer"></span>
     <button class="icobtn" id="navBtn" type="button">الأقسام</button>
@@ -574,8 +576,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=137"></script>
-<script src="minifathy-cloud.js?v=137"></script>
-<script src="dashboard.js?v=137"></script>
+<script src="tz.js?v=138"></script>
+<script src="minifathy-cloud.js?v=138"></script>
+<script src="dashboard.js?v=138"></script>
 </body>
 </html>

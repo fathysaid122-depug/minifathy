@@ -48,6 +48,8 @@
     Object.keys(c).forEach(function (k) { if (c[k] > n) { n = c[k]; best = k; } });
     return best;
   }
+  var PERSON_URI = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7.6" fill="none" stroke="#a89e8c" stroke-width="2.6"/><path d="M9 41c0-8.4 6.9-13.4 15-13.4S39 32.6 39 41" fill="none" stroke="#a89e8c" stroke-width="2.6" stroke-linecap="round"/></svg>');
+  root.mfPerson = function (img) { if (img) img.src = PERSON_URI; };
   function poseFor(tone) {
     return tone === "work" ? "poses/quarter-laptop.png"
       : tone === "ok" ? "poses/quarter-laugh.png"
@@ -564,7 +566,7 @@
       '<p class="tlab">' + esc(t.label) + (task ? " · " + esc(task.title) : "") + "</p>" +
       '<p class="tnum' + (t.paused ? " paused" : "") + '">' + fmtDur(left) + "</p>" +
       '<div class="track"><span class="tline"></span><span class="tfill" style="width:' + pct.toFixed(1) + '%"></span>' +
-      '<img class="tchar" src="' + poseFor(statusNow(now).tone) + '" alt="" style="inset-inline-start:calc(' + pct.toFixed(1) + '% - 13px)"></div>' +
+      '<img class="tchar" src="' + poseFor(statusNow(now).tone) + '" alt="" onerror="this.onerror=null;mfPerson(this)" style="inset-inline-start:calc(' + pct.toFixed(1) + '% - 13px)"></div>' +
       '<div class="tmeta"><button class="tbtn" id="tmToggle" type="button">' + (t.paused ? "كمّل" : "وقف") + "</button>" +
       '<button class="tbtn" id="tmPlus" type="button">+٥ دقايق</button>' +
       '<button class="tbtn" id="tmEnd" type="button">خلّص</button></div>' +
@@ -624,7 +626,7 @@
     var s = statusNow(now);
     var upd = S.lastFetchAt ? "آخر تحديث " + clock(S.lastFetchAt) : "";
     box.innerHTML = '<div class="wcard ' + s.tone + '">' +
-      '<img class="wimg" src="' + poseFor(s.tone) + '" alt="" data-mood="' + s.tone + '" onerror="this.onerror=null;this.src=\'icons/icon-192.png\'">' +
+      '<img class="wimg" src="' + poseFor(s.tone) + '" alt="" data-mood="' + s.tone + '" onerror="this.onerror=null;mfPerson(this)">' +
       '<div class="wbody"><p class="wstate">' + esc(s.k) + "</p>" +
       '<p class="wline">' + esc(s.line) + "</p>" +
       '<div class="wfoot">' + actChip(now) + (upd ? '<span class="wupd">' + esc(upd) + "</span>" : "") + "</div></div></div>";
@@ -693,6 +695,7 @@
     if (wl) wl.addEventListener("click", function () {
       var rl = $("ruleLine");
       if (rl) rl.hidden = !rl.hidden;
+      wl.setAttribute("aria-expanded", rl && !rl.hidden ? "true" : "false");
     });
     var st1 = $("bossStart");
     if (st1) st1.addEventListener("click", function () { setStatus(b.task.id, "doing"); });

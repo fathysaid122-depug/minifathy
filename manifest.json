@@ -1,120 +1,85 @@
 {
-  "id": "./",
-  "name": "على مزاجك",
-  "short_name": "على مزاجك",
-  "description": "على مزاجك — حالته في إيده: صورة من ٢٨ وضعية، سطر، وقت، وكالندر مهام.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./?source=pwa",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui",
-    "browser"
-  ],
-  "orientation": "portrait-primary",
-  "background_color": "#0B0E13",
-  "theme_color": "#0B0E13",
-  "categories": [
-    "lifestyle",
-    "productivity"
-  ],
-  "prefer_related_applications": false,
-  "icons": [
-    {
-      "src": "icons/icon-96.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-1024.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshots/home.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "الشاشة الرئيسية"
-    },
-    {
-      "src": "screenshots/poses.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "اختيار الوضعية"
-    },
-    {
-      "src": "screenshots/desktop.png",
-      "sizes": "1280x800",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "على الكمبيوتر"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "المهام",
-      "short_name": "المهام",
-      "url": "./?sheet=tasks",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "غيّر حالتي",
-      "short_name": "غيّر حالتي",
-      "url": "./?sheet=poses",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "اكتب سطري",
-      "short_name": "سطري",
-      "url": "./?sheet=line",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
-  ]
+ "id": "./",
+ "name": "على مزاجك",
+ "short_name": "على مزاجك",
+ "description": "على مزاجك — حالته في إيده: صورة من ٢٨ وضعية، سطر، وقت، وكالندر مهام.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui",
+  "browser"
+ ],
+ "orientation": "portrait-primary",
+ "background_color": "#f6f1e7",
+ "theme_color": "#f6f1e7",
+ "categories": [
+  "lifestyle",
+  "productivity"
+ ],
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "icons/icon-96.png",
+   "sizes": "96x96",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-1024.png",
+   "sizes": "1024x1024",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshots/home.png",
+   "sizes": "390x844",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "الشاشة الرئيسية"
+  },
+  {
+   "src": "screenshots/poses.png",
+   "sizes": "390x844",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "اختيار الوضعية"
+  },
+  {
+   "src": "screenshots/desktop.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "على الكمبيوتر"
+  }
+ ]
 }

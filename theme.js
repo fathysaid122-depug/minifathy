@@ -91,6 +91,7 @@
         "--ink": p.ink, "--dim": p.dim, "--soft": p.soft,
         "--accent": accent, "--on-accent": onAccent(accent),
         "--warn": p.warn, "--danger": p.danger, "--ok": p.ok, "--info": p.info,
+        "--bg-live": p.bg,
         "--amber": p.warn, "--red": p.danger, "--ok": p.ok
       }
     };
@@ -102,6 +103,8 @@
     el.style.setProperty("--fscale", String(FS[settings.fscale] || 1));
     el.style.colorScheme = v.mode;
     el.setAttribute("data-mode", v.mode);
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute("content", v.set["--bg"]);
     el.setAttribute("data-palette", v.palette);
     paintUI();
   }
