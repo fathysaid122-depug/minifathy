@@ -1,0 +1,6 @@
+{
+  "host": "",
+  "port": 0,
+  "path": "/state",
+  "timeout_ms": 4000
+}

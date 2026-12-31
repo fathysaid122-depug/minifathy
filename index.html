@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>ميني فتحي</title>
+<meta name="description" content="ميني فتحي — حالته في إيده: صورة، سطر، ووقت.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ميني فتحي">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="icon" href="icons/icon-96.png" sizes="96x96">
+<link rel="apple-touch-startup-image" href="splash/splash-750x1334.png" media="(device-width:375px) and (device-height:667px)">
+<link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="(device-width:414px) and (device-height:896px)">
+<link rel="apple-touch-startup-image" href="splash/splash-1125x2436.png" media="(device-width:375px) and (device-height:812px)">
+<link rel="apple-touch-startup-image" href="splash/splash-1170x2532.png" media="(device-width:390px) and (device-height:844px)">
+<link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="(device-width:428px) and (device-height:926px)">
+<link rel="apple-touch-startup-image" href="splash/splash-1668x2388.png" media="(device-width:834px) and (device-height:1194px)">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="icons/icon-192.png" alt="" width="96" height="96">
+  <span>ميني فتحي</span>
+</div>
+
+<div class="app" id="app">
+
+  <header class="top">
+    <span class="brand">ميني فتحي</span>
+    <div class="topright">
+      <span class="sync" id="sync" title="">محلي</span>
+      <button class="installbtn" id="installBtn" type="button" hidden aria-label="ثبّت التطبيق"><span aria-hidden="true">⤓</span><span class="lbl" id="installLbl">ثبّت</span></button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="الوضع الليلي">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img id="pose" alt="ميني فتحي" src="" decoding="async">
+    <div class="nopose" id="noPose" hidden>مفيش صورة</div>
+  </section>
+
+  <main class="info">
+    <div class="titlerow"><span class="dot" id="dot"></span><h1 id="label">مفيش حالة</h1></div>
+    <p class="line" id="line">لسه مفيش حالة متكتوبة</p>
+    <p class="note" id="note" hidden></p>
+    <p class="time" id="time">—</p>
+  </main>
+
+  <nav class="bar">
+    <button class="btn" id="btnPoses" type="button"><b>غيّر حالتي</b><small><span id="posesCount">0</span> وضعية</small></button>
+    <button class="btn" id="btnLine" type="button"><b>اكتب سطري</b><small>سطر الوكيل</small></button>
+    <button class="btn" id="btnRouter" type="button"><b>الراوتر</b><small>الشبكة المحلية</small></button>
+  </nav>
+</div>
+
+<!-- شبكة الوضعيات -->
+<div class="sheet" id="sheet-poses" aria-hidden="true" role="dialog" aria-label="اختار وضعيتك">
+  <div class="sheethead"><span>اختار وضعيتك</span><button class="x" type="button" data-close="poses">تم</button></div>
+  <div class="sheetbody"><div class="grid" id="grid"></div></div>
+</div>
+
+<!-- سطر الوكيل -->
+<div class="sheet" id="sheet-line" aria-hidden="true" role="dialog" aria-label="اكتب سطر الوكيل">
+  <div class="sheethead"><span>سطر الوكيل</span><button class="x" type="button" data-close="line">إلغاء</button></div>
+  <div class="sheetbody">
+    <p class="hint">اكتب السطر اللي يبان تحت صورتك. ٦٠ حرف بيظهروا، والباقي بيتقص.</p>
+    <textarea id="lineText" maxlength="300" rows="3" placeholder="مثال: شغال على الكود، خلصت النص"></textarea>
+    <p class="hint small" id="lineCount">0 / 300</p>
+    <button class="send" id="saveLine" type="button">احفظ السطر</button>
+  </div>
+</div>
+
+<!-- الراوتر -->
+<div class="sheet" id="sheet-router" aria-hidden="true" role="dialog" aria-label="الراوتر">
+  <div class="sheethead"><span>الراوتر</span><button class="x" type="button" data-close="router">تم</button></div>
+  <div class="sheetbody">
+    <p class="hint">التطبيق بيحاول يقرا الحالة من الراوتر على اللابتوب ويكتبها فيه. مش لاقيه؟ بيكمل بالحالة المحلية وبيقول إنه مش متزامن.</p>
+    <p class="rstate" id="routerState">لسه مجرّبناش</p>
+    <button class="send" id="retryRouter" type="button">جرّب تاني</button>
+    <p class="hint small">الإعدادات في <code>config.json</code> — host و port و path.</p>
+  </div>
+</div>
+
+<!-- شرح التثبيت على iOS (مفيش install prompt هناك) -->
+<div class="sheet" id="sheet-install" aria-hidden="true" role="dialog" aria-label="ثبّت التطبيق">
+  <div class="sheethead"><span>ثبّت ميني فتحي</span><button class="x" type="button" data-close="install">تم</button></div>
+  <div class="sheetbody">
+    <p class="hint" id="installHow">دوس على زرار المشاركة في سفاري، وبعدين «إضافة إلى الشاشة الرئيسية».</p>
+    <ol class="steps">
+      <li>افتح الصفحة في <b>Safari</b> (مش من داخل تطبيق تاني).</li>
+      <li>دوس على <b>مربّع المشاركة</b> تحت في النص.</li>
+      <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      <li>دوس <b>إضافة</b> — الأيقونة هتظهر باسم «ميني فتحي».</li>
+    </ol>
+    <p class="hint small">على ويندوز: من Edge دوس على أيقونة التثبيت في شريط العنوان، أو زرار «ثبّت التطبيق» فوق.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
