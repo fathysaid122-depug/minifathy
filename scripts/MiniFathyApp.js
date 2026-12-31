@@ -900,6 +900,16 @@ const APP = (function () {
       if (busy) return;
       busy = true;
       try {
+        if (cb.action === "pose" || cb.action === "ask") {
+          // مفيش مجلد على الجهاز؟ نعرض بس، ونقول ليه مش بنكتب.
+          if (!data.found || !data.found.fm) {
+            push({
+              error: "مفيش مجلد MiniFathy على الجهاز — العرض شغال، والكتابة لأ",
+              toast: "مش قادر أكتب: مفيش مجلد MiniFathy",
+            });
+            return;
+          }
+        }
         if (cb.action === "pose") {
           const built = buildStateForPose(cb.params.name, data.poses, data.stateObj, Date.now(), isoLocal);
           if (!built.ok) {
