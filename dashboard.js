@@ -154,7 +154,8 @@
     if (!q || !current) return;
     var list = (current.agents || []).filter(function (a) { return a && typeof a === "object"; });
     list.forEach(function (a) { if (!a.status || !STATE_LABEL[a.status]) a.__st = "unknown"; else a.__st = a.status; });
-    list.sort(function (x, y) { return (ORDER[x.__st] || 4) - (ORDER[y.__st] || 4); });
+    function ord(v) { var o = ORDER[v]; return o === undefined ? 4 : o; }
+    list.sort(function (x, y) { return ord(x.__st) - ord(y.__st); });
     if (filter !== "all") list = list.filter(function (a) { return a.__st === filter; });
     q.innerHTML = list.map(function (a, i) { return rowHTML(a, i + 1, current.files, Date.now()); }).join("");
     q.querySelectorAll(".line").forEach(function (btn) {
