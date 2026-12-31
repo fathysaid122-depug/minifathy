@@ -16,6 +16,7 @@ const POSES_DIR = "poses";
 const INDEX_FILE = "index.json";
 const MAX_LINE = 60;
 const MAX_LABEL = 22;
+const MAX_ASK = 60; // سؤال فتحي بيتقص عند ٦٠ حرف في الودجت
 const MAX_AGE_MINUTES = 10080; // أسبوع
 const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
 
@@ -31,6 +32,7 @@ const DEFAULT_STATUS = "busy";
 const FALLBACK_BASES = ["fallback", "_fallback", "default", "_default", "none"];
 const IMAGE_EXT = [".png", ".jpg", ".jpeg", ".webp"];
 const GRAY = "#8E8E93";
+const APP_URL = "scriptable:///run/MiniFathyApp";
 const RED = "#FF453A";
 
 // ───────────────────────── منطق خالص (بيتختبر في نود) ─────────────────────────
@@ -44,7 +46,7 @@ function truncate(text, max) {
 }
 
 function normalizeName(value) {
-  let t = String(value === null || value === undefined ? "" : value).trim();
+  let t = String(icloudPlaceholderName(value) || (value === null || value === undefined ? "" : value)).trim();
   try {
     t = t.normalize("NFC");
   } catch (e) {}
@@ -58,9 +60,18 @@ function normalizeName(value) {
   return t.replace(/\s+/g, " ").trim();
 }
 
+// ملف iCloud لسه مش منزّل اسمه ".front-happy.png.icloud" — بنعرف الاسم الحقيقي منه.
+function icloudPlaceholderName(name) {
+  if (typeof name !== "string") return null;
+  if (name.charAt(0) !== "." || name.slice(-7) !== ".icloud") return null;
+  const real = name.slice(1, -7);
+  return real || null;
+}
+
 function isImageName(name) {
-  if (typeof name !== "string" || !name || name.charAt(0) === ".") return false;
-  const low = name.toLowerCase();
+  const real = icloudPlaceholderName(name) || name;
+  if (typeof real !== "string" || !real || real.charAt(0) === ".") return false;
+  const low = real.toLowerCase();
   for (let i = 0; i < IMAGE_EXT.length; i++) if (low.slice(-IMAGE_EXT[i].length) === IMAGE_EXT[i]) return true;
   return false;
 }
@@ -83,21 +94,31 @@ function toNumber(value) {
   return null;
 }
 
+// أرقام عربية-هندية زي التطبيق بالظبط (نفس الدالة في الملفين).
+function ar(n) {
+  const digits = "٠١٢٣٤٥٦٧٨٩";
+  return String(n).replace(/[0-9]/g, function (d) {
+    return digits.charAt(Number(d));
+  });
+}
+
+function arabicCount(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return ar(n) + " " + few;
+  return ar(n) + " " + many;
+}
+
+// عمر الحالة: «من ٥ دقايق» · «من ساعتين» · «من ٣ أيام». نفس التطبيق بالظبط.
 function formatAge(ms) {
-  const m = Math.floor(Math.max(0, ms) / 60000);
+  if (!Number.isFinite(ms) || ms < 0) return "وقت التحديث مش مظبوط";
+  const m = Math.floor(ms / 60000);
   if (m < 1) return "دلوقتي";
-  if (m === 1) return "من دقيقة";
-  if (m === 2) return "من دقيقتين";
-  if (m < 60) return "من " + m + " د";
+  if (m < 60) return "من " + arabicCount(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
   const h = Math.floor(m / 60);
-  if (h === 1) return "من ساعة";
-  if (h === 2) return "من ساعتين";
-  if (h < 24) return "من " + h + " س";
+  if (h < 24) return "من " + arabicCount(h, "ساعة", "ساعتين", "ساعات", "ساعة");
   const d = Math.floor(h / 24);
-  if (d === 1) return "من يوم";
-  if (d === 2) return "من يومين";
-  if (d <= 10) return "من " + d + " أيام";
-  return "من " + d + " يوم";
+  return "من " + arabicCount(d, "يوم", "يومين", "أيام", "يوم");
 }
 
 function formatClock(date) {
@@ -289,8 +310,23 @@ function analyze(raw, now, readError, index) {
   let status = typeof data.status === "string" && data.status.trim() ? data.status.trim() : (meta.status || DEFAULT_STATUS);
   if (!Object.prototype.hasOwnProperty.call(STATUS_COLORS, status)) status = DEFAULT_STATUS;
 
-  const lineRaw = typeof data.line === "string" ? data.line : "";
-  const line = lineRaw.trim() === "" ? "مفيش سطر من الوكيل" : truncate(lineRaw, MAX_LINE);
+  // سؤال فتحي من التطبيق: حقل لوحده، مش سطر الأيجنت.
+  // (1.4.0 كان بيكتب السؤال في line — بنقراه ونعرضه كسؤال، مش كسطر أيجنت.)
+  const qField = typeof data.question === "string" ? data.question.trim() : "";
+  const legacyQuestion =
+    !qField &&
+    typeof data.source === "string" &&
+    data.source.indexOf("سؤال") !== -1 &&
+    typeof data.line === "string"
+      ? data.line.trim()
+      : "";
+  const question = qField || legacyQuestion ? truncate(qField || legacyQuestion, MAX_ASK) : "";
+  const lineRaw = typeof data.line === "string" && !legacyQuestion ? data.line : "";
+  const line = lineRaw.trim() === "" ? "مفيش سطر من الأيجنت" : truncate(lineRaw, MAX_LINE);
+
+  // priority بقى بيتقرا: 0-1 عادي، 2 مهم، 3 عاجل.
+  const prioNum = toNumber(data.priority);
+  const priority = prioNum !== null && prioNum >= 0 && prioNum <= 3 && Math.floor(prioNum) === prioNum ? prioNum : 1;
 
   const expires = new Date(when.getTime() + mins * 60000);
   const stale = t > expires.getTime();
@@ -305,6 +341,8 @@ function analyze(raw, now, readError, index) {
     kind: stale ? "stale" : "fresh",
     label: stale ? "قديم · " + label : label,
     line: line,
+    question: question,
+    priority: priority,
     timeText: timeText,
     color: stale ? GRAY : STATUS_COLORS[status],
     poseFile: poseFile,
@@ -330,19 +368,11 @@ function candidates() {
   } catch (e) {
     ic = null;
   }
+  // مكان واحد معروف للاتنين (التطبيق والشورت كت): iCloud Drive/Scriptable/MiniFathy.
+  // الـbookmarks بتتفتح جوه التطبيق بس، فمش بنعتمد عليها هنا.
   if (ic) {
     try {
-      if (typeof ic.bookmarkExists === "function" && ic.bookmarkExists("MiniFathy")) {
-        add(ic, ic.bookmarkedPath("MiniFathy"), "bookmark:MiniFathy");
-      }
-    } catch (e) {}
-    try {
-      if (typeof ic.bookmarkExists === "function" && ic.bookmarkExists("iCloud Drive")) {
-        add(ic, ic.joinPath(ic.bookmarkedPath("iCloud Drive"), FOLDER), "bookmark:iCloud Drive");
-      }
-    } catch (e) {}
-    try {
-      add(ic, ic.joinPath(ic.documentsDirectory(), FOLDER), "Scriptable iCloud");
+      add(ic, ic.joinPath(ic.documentsDirectory(), FOLDER), "iCloud Drive/Scriptable/MiniFathy");
     } catch (e) {}
   }
   try {
@@ -355,6 +385,22 @@ function candidates() {
 async function findState() {
   const list = candidates();
   const checked = [];
+  // أول مجلد مرشح موجود فعلاً — بيرجع حتى لو مفيش state.json، عشان الشورت كت
+  // يعرف يكتب أول ملف بدل ما يقول «مش لاقي المجلد».
+  let fallback = null;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    let isDir = false;
+    try {
+      isDir = c.fm.fileExists(c.dir) && c.fm.isDirectory(c.dir);
+    } catch (e) {
+      isDir = false;
+    }
+    if (isDir) {
+      fallback = c;
+      break;
+    }
+  }
   for (let i = 0; i < list.length; i++) {
     const c = list[i];
     let path = null;
@@ -384,7 +430,19 @@ async function findState() {
     }
     return { raw: raw, error: error, fm: c.fm, dir: c.dir, src: c.src, path: path, checked: checked };
   }
-  return { raw: null, error: null, fm: null, dir: null, src: null, path: null, checked: checked };
+  if (fallback) {
+    return {
+      raw: null,
+      error: null,
+      fm: fallback.fm,
+      dir: fallback.dir,
+      src: fallback.src,
+      path: null,
+      exists: false,
+      checked: checked,
+    };
+  }
+  return { raw: null, error: null, fm: null, dir: null, src: null, path: null, exists: false, checked: checked };
 }
 
 function poseDirs(fm, dir) {
@@ -413,6 +471,10 @@ async function readPoseIndex(fm, dir) {
     } catch (e) {
       names = [];
     }
+    // ملفات iCloud اللي لسه مش منزّلة بتيجي باسم ".x.png.icloud" — بنرجّع الاسم الحقيقي
+    names = (names || []).map(function (n) {
+      return icloudPlaceholderName(n) || n;
+    });
     if (!names || !names.length) continue;
     const built = buildPoseIndex(names);
     if (!built.names.length && !built.fallback) continue;
@@ -483,6 +545,26 @@ async function loadPoseImage(fm, dir, fileName) {
       exists = fm.fileExists(path);
     } catch (e) {
       exists = false;
+    }
+    if (!exists) {
+      // ممكن يكون موجود بس لسه مش منزّل: ".name.png.icloud"
+      const ph = fm.joinPath(dirs[i], "." + fileName + ".icloud");
+      let phExists = false;
+      try {
+        phExists = fm.fileExists(ph);
+      } catch (e) {
+        phExists = false;
+      }
+      if (phExists) {
+        try {
+          await fm.downloadFileFromiCloud(ph);
+        } catch (e) {}
+        try {
+          exists = fm.fileExists(path);
+        } catch (e) {
+          exists = false;
+        }
+      }
     }
     if (!exists) continue;
     try {
@@ -601,7 +683,8 @@ function buildShortcutState(req, now) {
   return out;
 }
 
-// كتابة ذرّية: ملف مؤقت ← شيل القديم ← نقل. الاسم المستهدف مش بيتكتب فيه نص ناقص أبدًا.
+// كتابة على الهدف مباشرة: مفيش لحظة الملف مش موجود.
+// (قبل كده كنا ب نحذف الهدف وبعدين ننقل — بينهم كان فيه وقت الودجت بيقرا فيه ملف مش موجود.)
 function writeStateAtomic(fm, dir, stateObj) {
   const text = JSON.stringify(stateObj, null, 2) + "\n";
   let created = false;
@@ -612,12 +695,19 @@ function writeStateAtomic(fm, dir, stateObj) {
     }
   } catch (e) {}
   const target = fm.joinPath(dir, STATE_FILE);
-  const tmp = fm.joinPath(dir, "." + STATE_FILE + ".tmp");
-  fm.writeString(tmp, text);
+  fm.writeString(target, text);
+  let back = null;
   try {
-    if (fm.fileExists(target)) fm.remove(target);
-  } catch (e) {}
-  fm.move(tmp, target);
+    back = fm.readString(target);
+  } catch (e) {
+    back = null;
+  }
+  if (back !== text) {
+    // محاولة تانية لو الكتابة اتقطعت في النص
+    fm.writeString(target, text);
+    back = fm.readString(target);
+    if (back !== text) throw new Error("الملف مش اتكتب صح");
+  }
   return { path: target, createdDir: created };
 }
 
@@ -686,15 +776,142 @@ function secondaryText() {
   return Color.dynamic(new Color("#6B7280"), new Color("#9BA1AC"));
 }
 
+// ── مساعدات الرسم ──
+
+// العربي بيبدأ من اليمين. كل نص في الودجت بيتحاذى يمين.
+function rtl(textObj) {
+  try {
+    if (typeof textObj.rightAlignText === "function") textObj.rightAlignText();
+  } catch (e) {}
+  return textObj;
+}
+
+function priorityBadge(priority) {
+  if (priority === 3) return { text: "عاجل", color: RED };
+  if (priority === 2) return { text: "مهم", color: "#FF9F0A" };
+  return null;
+}
+
+// ميعاد التحديث اللي بنطلبه: الأقرب من انتهاء الحالة أو ١٥ دقيقة
+// (و٥ دقايق لو الحالة مهمة). iOS مش ملزم، بس ده أقرب طلب.
+function nextRefreshDate(view) {
+  const now = Date.now();
+  const base = view && view.priority >= 2 ? 5 * 60000 : 15 * 60000;
+  const soon = now + base;
+  const exp = view && view.expiresAt instanceof Date ? view.expiresAt.getTime() : 0;
+  return new Date(exp > now ? Math.min(exp, soon) : soon);
+}
+
+function addPoseImage(row, poseImage, view, height) {
+  const wi = row.addImage(poseImage);
+  const h = height;
+  const wd = Math.round((h * poseImage.size.width) / poseImage.size.height);
+  wi.imageSize = new Size(wd, h);
+  wi.applyFittingContentMode();
+  wi.imageOpacity = view.kind === "stale" ? 0.35 : view.poseMissing ? 0.55 : 1;
+  return wi;
+}
+
+function addPlaceholderCard(row, view, size) {
+  const card = row.addStack();
+  card.layoutVertically();
+  card.centerAlignContent();
+  card.setPadding(10, 10, 10, 10);
+  card.cornerRadius = size.radius;
+  card.backgroundColor = Color.dynamic(new Color("#F2F3F5"), new Color("#2B2F37"));
+  const ph = card.addText("؟");
+  ph.font = Font.systemFont(size.label + 6);
+  ph.textColor = secondaryText();
+  ph.centerAlignText();
+  return card;
+}
+
+// شاشة القفل: مقاسات مختلفة خالص، مش medium مصغّر.
+function buildLockWidget(view, poseImage, family) {
+  const w = new ListWidget();
+  w.backgroundColor = Color.clear;
+  try {
+    w.url = APP_URL;
+  } catch (e) {}
+
+  if (family === "accessoryInline") {
+    const t = w.addText("● " + view.label + (view.kind === "stale" ? " · قديم" : ""));
+    t.font = Font.systemFont(13);
+    t.textColor = new Color(view.color);
+    t.lineLimit = 1;
+    return w;
+  }
+
+  if (family === "accessoryCircular") {
+    const hasImg = poseImage && poseImage.size && poseImage.size.height > 0;
+    if (hasImg) {
+      const wi = w.addImage(poseImage);
+      wi.imageSize = new Size(44, 44);
+      wi.applyFittingContentMode();
+      wi.imageOpacity = view.kind === "stale" ? 0.35 : 1;
+    } else {
+      const t = w.addText("؟");
+      t.font = Font.systemFont(22);
+      t.centerAlignText();
+      t.textColor = secondaryText();
+    }
+    w.setPadding(2, 2, 2, 2);
+    return w;
+  }
+
+  // accessoryRectangular
+  w.setPadding(2, 4, 2, 4);
+  const row = w.addStack();
+  row.layoutHorizontally();
+  row.centerAlignContent();
+  row.spacing = 6;
+  const hasImg = poseImage && poseImage.size && poseImage.size.height > 0;
+  if (hasImg) addPoseImage(row, poseImage, view, 34);
+  const col = row.addStack();
+  col.layoutVertically();
+  col.spacing = 1;
+  const name = rtl(col.addText(view.label));
+  name.font = Font.boldSystemFont(12);
+  name.textColor = primaryText();
+  name.lineLimit = 1;
+  name.minimumScaleFactor = 0.7;
+  const lineText = rtl(col.addText(view.question ? "سؤالك: " + view.question : view.line));
+  lineText.font = Font.systemFont(9);
+  lineText.textColor = secondaryText();
+  lineText.lineLimit = 1;
+  const timeText = rtl(col.addText(view.timeText));
+  timeText.font = Font.systemFont(8);
+  timeText.textColor = secondaryText();
+  timeText.lineLimit = 1;
+  return w;
+}
+
 function buildWidget(view, poseImage, family) {
+  if (family === "accessoryInline" || family === "accessoryCircular" || family === "accessoryRectangular") {
+    return buildLockWidget(view, poseImage, family);
+  }
+
   const s = SIZES[family] || SIZES.medium;
   const w = new ListWidget();
   w.backgroundColor = Color.dynamic(new Color("#FFFFFF"), new Color("#1B1E24"));
   w.setPadding(s.pad, s.pad + 2, s.pad, s.pad - 2);
+  // الدوسة على الودجت تفتح التطبيق (مش تشغّل سكربت الودجت).
+  try {
+    w.url = APP_URL;
+  } catch (e) {}
 
   const row = w.addStack();
   row.layoutHorizontally();
   row.centerAlignContent();
+
+  // العربي بيبدأ من اليمين: الصورة على الشمال والكلام على اليمين.
+  if (poseImage && poseImage.size && poseImage.size.height > 0) {
+    addPoseImage(row, poseImage, view, s.imgH);
+  } else {
+    addPlaceholderCard(row, view, s);
+  }
+
+  row.addSpacer(s.gap);
 
   const col = row.addStack();
   col.layoutVertically();
@@ -705,59 +922,51 @@ function buildWidget(view, poseImage, family) {
   head.layoutHorizontally();
   head.centerAlignContent();
   head.spacing = 5;
-  const dot = head.addText("●");
-  dot.font = Font.systemFont(9);
-  dot.textColor = new Color(view.color);
+  head.addSpacer(); // يزق محتوى الهيدر لليمين
   const name = head.addText("ميني فتحي");
   name.font = Font.mediumSystemFont(10);
   name.textColor = secondaryText();
+  const dot = head.addText("●");
+  dot.font = Font.systemFont(9);
+  dot.textColor = new Color(view.color);
+  const badge = priorityBadge(view.priority);
+  if (badge) {
+    const b = head.addText(badge.text);
+    b.font = Font.boldSystemFont(9);
+    b.textColor = new Color(badge.color);
+  }
 
-  const stateText = col.addText(view.label);
+  const stateText = rtl(col.addText(view.label));
   stateText.font = Font.boldSystemFont(s.label);
   stateText.textColor = primaryText();
   stateText.lineLimit = 1;
   stateText.minimumScaleFactor = 0.6;
 
-  const lineText = col.addText(view.line);
+  const lineText = rtl(col.addText(view.line));
   lineText.font = Font.systemFont(s.line);
   lineText.textColor = view.kind === "stale" ? secondaryText() : primaryText();
   lineText.lineLimit = family === "small" ? 1 : 2;
   lineText.minimumScaleFactor = 0.8;
 
+  // سؤال فتحي: سطر صغير لوحده، مش مكان سطر الأيجنت.
+  if (view.question) {
+    const q = rtl(col.addText("سؤالك: " + view.question));
+    q.font = Font.systemFont(s.line - 1);
+    q.textColor = secondaryText();
+    q.lineLimit = 1;
+    q.minimumScaleFactor = 0.8;
+  }
+
   col.addSpacer(null); // مساحة مرنة: بتزق وقت آخر تحديث لتحت، زي المعاينة بالظبط
 
-  const timeText = col.addText(view.timeText);
+  const timeText = rtl(col.addText(view.timeText));
   timeText.font = Font.systemFont(s.time);
   timeText.textColor = secondaryText();
   timeText.lineLimit = 1;
   timeText.minimumScaleFactor = 0.7;
 
-  row.addSpacer(s.gap);
-
-  if (poseImage && poseImage.size && poseImage.size.height > 0) {
-    const wi = row.addImage(poseImage);
-    const h = s.imgH;
-    const wd = Math.round((h * poseImage.size.width) / poseImage.size.height);
-    wi.imageSize = new Size(wd, h);
-    wi.resizable = false;
-    wi.applyFittingContentMode();
-    wi.imageOpacity = view.kind === "stale" ? 0.35 : (view.poseMissing ? 0.55 : 1);
-  } else {
-    const card = row.addStack();
-    card.layoutVertically();
-    card.centerAlignContent();
-    card.setPadding(10, 10, 10, 10);
-    card.cornerRadius = s.radius;
-    card.backgroundColor = Color.dynamic(new Color("#F2F3F5"), new Color("#2B2F37"));
-    const ph = card.addText("؟");
-    ph.font = Font.systemFont(s.label + 6);
-    ph.textColor = secondaryText();
-    ph.centerAlignText();
-  }
-
   try {
-    const soon = new Date(Date.now() + 20 * 60000);
-    w.refreshAfterDate = view.expiresAt && view.expiresAt.getTime() > Date.now() ? view.expiresAt : soon;
+    w.refreshAfterDate = nextRefreshDate(view);
   } catch (e) {}
 
   return w;
@@ -809,6 +1018,9 @@ async function main() {
     );
     if (family === "small") await w.presentSmall();
     else if (family === "large") await w.presentLarge();
+    else if (family === "accessoryRectangular" && typeof w.presentAccessoryRectangular === "function") await w.presentAccessoryRectangular();
+    else if (family === "accessoryInline" && typeof w.presentAccessoryInline === "function") await w.presentAccessoryInline();
+    else if (family === "accessoryCircular" && typeof w.presentAccessoryCircular === "function") await w.presentAccessoryCircular();
     else await w.presentMedium();
 
     if (view.kind === "missing" || view.kind === "broken" || view.poseMissing) {
@@ -851,12 +1063,20 @@ const MF = {
   readPoseIndex: readPoseIndex,
   loadPoseImage: loadPoseImage,
   buildWidget: buildWidget,
+  buildLockWidget: buildLockWidget,
+  nextRefreshDate: nextRefreshDate,
+  priorityBadge: priorityBadge,
+  icloudPlaceholderName: icloudPlaceholderName,
+  ar: ar,
+  arabicCount: arabicCount,
   isoLocal: isoLocal,
   buildShortcutState: buildShortcutState,
   writeStateAtomic: writeStateAtomic,
 };
 
-if (typeof module !== "undefined" && module.exports) {
+// في نود: FileManager مش موجود. في Scriptable: موجود. الحارس على module لوحده
+// ممكن يطلع صح غلط فيسيب الودجت فاضي.
+if (typeof FileManager === "undefined" && typeof module !== "undefined" && module.exports) {
   module.exports = MF;
 } else {
   main().catch(function (err) {

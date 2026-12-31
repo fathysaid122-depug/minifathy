@@ -23,7 +23,7 @@ const APP = (function () {
   const INBOX_FILE = "inbox.json";
   const ROUTER_FILE = "router.json";
   const SCHEME = "mfathy://";
-  const APP_VERSION = "1.4.0";
+  const APP_VERSION = "1.5.0";
   const SITE_BASE = "https://fathysaid122-depug.github.io/minifathy";
   const REMOTE_POSES = SITE_BASE + "/poses/poses.json";
   const CACHE_FILE = ".poses-cache.json";
@@ -305,7 +305,15 @@ const APP = (function () {
     const future = updated ? now - updated.getTime() < -5 * 60 * 1000 : false;
     const stale = ageMs === null || future || ageMs > safeExpires * 60000;
 
-    const line = data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الأيجنت";
+    // سؤال فتحي حقل لوحده. ملفات 1.4.0 كانت بتكتبه في line مع source — بنقراها كسؤال.
+    const qField = typeof data.question === "string" ? data.question.trim() : "";
+    const legacyQ =
+      !qField && typeof data.source === "string" && data.source.indexOf("سؤال") !== -1 && typeof data.line === "string"
+        ? data.line.trim()
+        : "";
+    const question = truncate(qField || legacyQ, MAX_ASK);
+    const agentLine = legacyQ ? "" : data.line;
+    const line = agentLine ? truncate(agentLine, MAX_LINE) : "مفيش سطر من الأيجنت";
 
     let poseFile = "";
     let poseMissing = false;
@@ -321,6 +329,7 @@ const APP = (function () {
       stateKey: stateKey,
       label: stale ? "قديم · " + label : label,
       line: line,
+      question: question,
       status: metaStatus,
       color: stale ? STATUS_COLORS.idle : statusColor(metaStatus),
       dot: stale ? STATUS_COLORS.idle : statusColor(metaStatus),
@@ -383,12 +392,17 @@ const APP = (function () {
       expires_in_minutes: Number.isFinite(Number(p.expires_in_minutes)) && Number(p.expires_in_minutes) > 0
         ? Math.min(10080, Number(p.expires_in_minutes))
         : 60,
-      priority: 2,
+      priority: 1,
       label: hit.label,
       status: hit.status,
       agent: "فتحي",
       source: "تطبيق ميني فتحي",
     };
+    // السؤال لسه موجود لحد ما الأيجنت يرد — مش بنمسحه لما الحالة تتغير.
+    if (typeof p.question === "string" && p.question.trim()) {
+      out.question = truncate(p.question, MAX_ASK);
+      if (p.question_at) out.question_at = p.question_at;
+    }
     return { ok: true, state: out };
   }
 
@@ -411,7 +425,10 @@ const APP = (function () {
 
     const state = {
       state: hit ? hit.key : currentKey || "ask",
-      line: truncate(clean, MAX_LINE),
+      // سطر الأيجنت بيفضل مكانه — سؤال فتحي حقل لوحده عشان الودجت ميعرضوش كسطر أيجنت.
+      line: truncate(p.line || "", MAX_LINE),
+      question: clean,
+      question_at: iso(new Date(now)),
       updated_at: iso(new Date(now)),
       expires_in_minutes: 60,
       priority: 2,
@@ -512,6 +529,8 @@ const APP = (function () {
       '<main class="info">' +
       '<div class="titlerow"><span class="dot" id="dot"></span><h1 id="label">' + esc(v.label || "مفيش حالة") + "</h1></div>" +
       '<p class="line" id="line">' + esc(v.line || "") + "</p>" +
+      '<p class="question" id="question"' + (v.question ? "" : ' style="display:none"') + ">" +
+      (v.question ? "سؤالك: " + esc(v.question) : "") + "</p>" +
       note +
       '<p class="time" id="time">' + esc(v.timeText || "—") + "</p>" +
       stateLine +
@@ -571,6 +590,7 @@ const APP = (function () {
     "box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}",
     "h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.2px}",
     ".line{font-size:15px;color:#C6CBD3;margin:8px 0 0;line-height:1.5;min-height:22px}",
+    ".question{margin:2px 0 0;font-size:13px;line-height:1.5;color:#9BA1AC}",
     ".note{font-size:12px;color:#FF9F0A;margin:6px 0 0}",
     ".time{font-size:12px;color:#7C838E;margin:10px 0 0;font-variant-numeric:tabular-nums}",
     ".status{font-size:12px;color:#7C838E;margin:6px 0 0;min-height:0}",
@@ -649,6 +669,7 @@ const APP = (function () {
     "if(pend.label)q('label').textContent=pend.label;}",
     "if(p.ok&&p.label)q('label').textContent=p.label;",
     "if(p.line)q('line').textContent=p.line;",
+    "if(typeof p.question==='string'){var qe=q('question');if(qe){qe.textContent=p.question?'سؤالك: '+p.question:'';qe.style.display=p.question?'block':'none'}}",
     "if(p.timeText)q('time').textContent=p.timeText;",
     "if(p.color){document.getElementById('app').style.setProperty('--c',p.color);}",
     "if(p.note){var n=q('poseNote');n.textContent=p.note;n.style.display='block'}",
@@ -1061,8 +1082,9 @@ const APP = (function () {
           push({
             ok: true,
             line: built.state.line,
+            question: built.state.question || "",
             timeText: formatClock(new Date()) + " · دلوقتي",
-            toast: "السطر اتحفظ · الأيجنت بيقراه في أول مرة يشيّك بعدها",
+            toast: "السؤال اتحفظ · الأيجنت بيقراه في أول مرة يشيّك بعدها",
           });
         } else if (cb.action === "router") {
           const cfg = readJsonFile(data.found.fm, data.found.fm.joinPath(data.found.dir, ROUTER_FILE));
