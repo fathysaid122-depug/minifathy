@@ -23,6 +23,7 @@ const APP = (function () {
   const INBOX_FILE = "inbox.json";
   const ROUTER_FILE = "router.json";
   const SCHEME = "mfathy://";
+  const APP_VERSION = "1.2.0";
   const SITE_BASE = "https://fathysaid122-depug.github.io/minifathy";
   const REMOTE_POSES = SITE_BASE + "/poses/poses.json";
   const CACHE_FILE = ".poses-cache.json";
@@ -219,11 +220,16 @@ const APP = (function () {
         label: "مفيش وضعيات",
         line: "مجلد poses فاضي — حط الصور جواه",
         note: "مفيش ولا صورة في poses/",
+        poseFile: fbFile,
+        poseSrc: imageBase + fbFile,
       });
     }
     if (raw === null || raw === undefined || String(raw).trim() === "") {
+      // مفيش حالة ≠ مفيش شخصية. البديلة بتظهر دايماً، والناقص هو الحالة.
       return Object.assign({}, base, {
         kind: "missing",
+        poseFile: fbFile,
+        poseSrc: imageBase + fbFile,
         line: o.error ? "مش قادر أقرا الملف: " + truncate(o.error, 60) : "لسه مفيش state.json",
         note: o.error ? "خطأ قراءة" : "الملف مش موجود",
       });
@@ -476,6 +482,7 @@ const APP = (function () {
       '<meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
       '<meta name="color-scheme" content="dark">' +
+      '<meta name="mf-version" content="' + esc(APP_VERSION) + '">' +
       "<title>ميني فتحي</title>" +
       "<style>" + CSS + "</style>" +
       "</head><body>" +
@@ -674,7 +681,18 @@ const APP = (function () {
         if (list[i].fm.fileExists(list[i].dir)) return list[i];
       } catch (e) {}
     }
-    return list.length ? list[0] : null;
+    // مفيش مجلد خالص: بنعمل واحد محلي. Scriptable بيسمح بالكتابة هناك دايماً،
+    // ومن غير أي إعداد من فتحي.
+    try {
+      const lf = FileManager.local();
+      const dir = lf.joinPath(lf.documentsDirectory(), FOLDER);
+      try {
+        if (!lf.fileExists(dir)) lf.createDirectory(dir, true);
+      } catch (e) {}
+      return { fm: lf, dir: dir, src: "local-created", created: true };
+    } catch (e) {
+      return null;
+    }
   }
 
   function readJsonFile(fm, path) {
@@ -1024,6 +1042,12 @@ const APP = (function () {
     buildPoseList: buildPoseList,
     findFallback: findFallback,
     loadRemote: loadRemote,
+    loadAll: loadAll,
+    firstExistingDir: firstExistingDir,
+    dirCandidates: dirCandidates,
+    writeJsonAtomic: writeJsonAtomic,
+    resolveView: resolveView,
+    APP_VERSION: APP_VERSION,
     fetchJson: fetchJson,
     scheduleOnce: scheduleOnce,
     angleWord: angleWord,
