@@ -84,12 +84,16 @@
 
 <!-- الراوتر -->
 <div class="sheet" id="sheet-router" aria-hidden="true" role="dialog" aria-label="الراوتر">
-  <div class="sheethead"><span>الراوتر</span><button class="x" type="button" data-close="router">تم</button></div>
+  <div class="sheethead"><span>المزامنة</span><button class="x" type="button" data-close="router">تم</button></div>
   <div class="sheetbody">
-    <p class="hint">التطبيق بيحاول يقرا الحالة من الراوتر على اللابتوب ويكتبها فيه. مش لاقيه؟ بيكمل بالحالة المحلية وبيقول إنه مش متزامن.</p>
+    <p class="hint">المخزن المشترك على GitHub — التطبيق بيقرا الحالة منه ويكتبها فيه من أي شبكة، من غير لابتوب شغال.</p>
+    <label class="fld"><span>توكن GitHub</span><input id="cloudToken" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+    <label class="fld"><span>الريبو</span><input id="cloudRepo" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="اسمك/minifathy-data"></label>
+    <button class="send" id="cloudSave" type="button">احفظ وجرّب</button>
+    <p class="rstate" id="cloudState">لسه مفيش توكن</p>
     <p class="rstate" id="routerState">لسه مجرّبناش</p>
-    <button class="send" id="retryRouter" type="button">جرّب تاني</button>
-    <p class="hint small">الإعدادات في <code>config.json</code> — host و port و path.</p>
+    <button class="send" id="retryRouter" type="button">زامن دلوقتي</button>
+    <p class="hint small">التوكن بيتخزن على جهازك بس. الراوتر على نفس الواي فاي لسه شغال كبديل لو حبيت: <code>config.json</code> — host و port و path.</p>
   </div>
 </div>
 
@@ -147,6 +151,7 @@
 </div>
 
 <script src="tz.js"></script>
+<script src="minifathy-cloud.js"></script>
 <script src="app.js"></script>
 <script src="tasks.js"></script>
 </body>
