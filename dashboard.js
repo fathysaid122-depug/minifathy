@@ -158,10 +158,27 @@
   function renderBoss(now) {
     var box = $("boss");
     if (!box) return;
+    var k = stateKind();
+
+    if (k === "token" || k === "empty" || k === "old" || k === "error") {
+      var t = k === "token" ? "لسه مربوطش المخزن" : k === "old" ? "ملف المهام بشكل قديم" : k === "empty" ? "لسه مفيش بيانات في المخزن" : "مش قادر أقرا البيانات";
+      var w = k === "token" ? "اربطه مرة واحدة وهيفضل معاك على أي جهاز." : k === "old" ? "مش هكتب فوقه — محتاج نظبطه الأول." : k === "empty" ? "المخزن فاضي، مفيش وكلاء ولا مهام." : "جرّب تحديث الصفحة.";
+      box.innerHTML = '<div class="boss"><span class="k">البداية</span><p class="t">' + esc(t) + "</p>" +
+        '<p class="why">' + esc(w) + "</p>" +
+        '<div class="act"><button class="btn pri" id="bossConnect" type="button">اربط المخزن</button></div></div>';
+      var c = $("bossConnect");
+      if (c) c.addEventListener("click", function () { openSheet("syncSheet"); });
+      return;
+    }
+    if (k !== "ok") { box.innerHTML = ""; return; }
+
     var b = bossBlock(now);
     if (!b) {
-      box.innerHTML = '<div class="boss"><span class="k">دلوقتي</span><p class="t">مفيش حاجة مطلوبة منك</p>' +
-        '<p class="why">ضيف مهمة وأنا أقولك الأهم فيها.</p></div>';
+      box.innerHTML = '<div class="boss"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p>' +
+        '<p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
+        '<div class="act"><button class="btn pri" id="bossAdd" type="button">+ مهمة</button></div></div>';
+      var a = $("bossAdd");
+      if (a) a.addEventListener("click", function () { openTask(null); });
       return;
     }
     box.innerHTML = '<div class="boss"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + "</p>" +
@@ -177,7 +194,7 @@
     var sec = $("agentsSec"), box = $("agentsList");
     if (!sec || !box) return;
     var list = (S.agents || []).filter(function (a) { return a && typeof a === "object"; });
-    if (!list.length) { sec.hidden = true; return; }
+    if (!list.length || stateKind() !== "ok") { sec.hidden = true; return; }
     sec.hidden = false;
     var order = { blocked: 0, idle: 1, working: 2, done: 3 };
     list.sort(function (x, y) {
@@ -210,7 +227,10 @@
   function renderTasks(now) {
     var sec = $("tasksSec"), box = $("taskList");
     if (!sec || !box) return;
-    sec.hidden = false;
+    sec.hidden = !S.tasks.length || stateKind() !== "ok";
+    var ex = $("exportBtn");
+    if (ex) { ex.disabled = !S.tasks.length; ex.style.opacity = S.tasks.length ? "" : ".45"; }
+    if (sec.hidden) return;
     var open = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
     $("tasksCount").textContent = open ? open + " مفتوحة" : "مفيش مفتوح";
 
@@ -282,7 +302,7 @@
       (days[key] = days[key] || []).push(t);
     });
     var keys = Object.keys(days);
-    if (!keys.length) { sec.hidden = true; return; }
+    if (!keys.length || stateKind() !== "ok") { sec.hidden = true; return; }
     sec.hidden = false;
     $("calCount").textContent = keys.length + " يوم فيه حاجة";
     keys.sort(function (a, b) { return new Date(a) - new Date(b); });
@@ -298,33 +318,39 @@
   function renderRules() {
     var sec = $("rulesSec"), box = $("rulesList");
     if (!sec || !box) return;
-    if (!S.rules.length) { sec.hidden = true; return; }
+    if (!S.rules.length || stateKind() !== "ok") { sec.hidden = true; return; }
     sec.hidden = false;
     box.innerHTML = S.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+  }
+
+  function stateKind() {
+    if (!ready()) return "token";
+    if (S.loading) return "loading";
+    if (S.error === "auth") return "auth";
+    if (S.error === "net") return "net";
+    if (S.error) return "error";
+    if (S.oldTasks) return "old";
+    if (!S.agents && !S.tasks.length) return "empty";
+    return "ok";
   }
 
   function renderState() {
     var box = $("stateBox");
     if (!box) return;
-    if (!ready()) {
-      box.innerHTML = '<div class="state">محتاج توكن المخزن عشان يقرا بياناتك. <button class="btn" id="openSync" type="button">افتح المزامنة</button></div>';
-      var b = $("openSync");
-      if (b) b.addEventListener("click", function () { openSheet("syncSheet"); });
-      return;
+    var k = stateKind();
+    if (k === "auth") {
+      box.innerHTML = '<div class="warnbar"><span>التوكن مرفوض — الصفحة مش بتقرا بياناتك.</span>' +
+        '<button class="btn" id="fixToken" type="button">حدّث التوكن</button></div>';
+    } else if (k === "net") {
+      box.innerHTML = '<div class="warnbar"><span>مش قادر أوصل للمخزن.</span>' +
+        '<button class="btn" id="retryNet" type="button">جرّب تاني</button></div>';
+    } else {
+      box.innerHTML = "";
     }
-    if (S.loading) { box.innerHTML = '<div class="state">بقرا…</div>'; return; }
-    if (S.error === "auth") { box.innerHTML = '<div class="state">التوكن مرفوض. حدّثه من المزامنة.</div>'; return; }
-    if (S.error === "net") { box.innerHTML = '<div class="state">مش قادر أوصل للمخزن. اتأكد من النت.</div>'; return; }
-    if (S.error) { box.innerHTML = '<div class="state">مش قادر أقرا البيانات.</div>'; return; }
-    if (S.oldTasks) {
-      box.innerHTML = '<div class="state">ملف المهام في المخزن بشكل قديم — مش هكتب فوقه. قوللي وأنا أظبطه.</div>';
-      return;
-    }
-    if (!S.agents && !S.tasks.length) {
-      box.innerHTML = '<div class="state">لسه مفيش بيانات في المخزن.</div>';
-      return;
-    }
-    box.innerHTML = "";
+    var b1 = $("fixToken");
+    if (b1) b1.addEventListener("click", function () { openSheet("syncSheet"); });
+    var b2 = $("retryNet");
+    if (b2) b2.addEventListener("click", function () { refresh(); });
   }
 
   function renderAll() {
