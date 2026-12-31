@@ -378,6 +378,17 @@
     }).join("");
   }
 
+  function stateKind() {
+    if (!ready()) return "token";
+    if (S.loading) return "loading";
+    if (S.error === "auth") return "auth";
+    if (S.error === "net") return "net";
+    if (S.error) return "error";
+    if (S.oldTasks) return "old";
+    if (!S.agents && !S.tasks.length) return "empty";
+    return "ok";
+  }
+
   function renderState() {
     var box = $("stateBox");
     if (!box) return;
