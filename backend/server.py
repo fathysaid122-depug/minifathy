@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-server.py — راوتر ميني فتحي (سيرفر محلي)
+server.py — راوتر على مزاجك (سيرفر محلي)
 
 بيشتغل على اللابتوب، وبيخلي الـPWA والودجت يقرأوا ويكتبوا الحالة في مكان واحد.
 
@@ -650,7 +650,7 @@ def create_server(folder, port=DEFAULT_PORT, host="0.0.0.0", site_dir=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="راوتر ميني فتحي — سيرفر محلي")
+    parser = argparse.ArgumentParser(description="راوتر على مزاجك — سيرفر محلي")
     parser.add_argument("--path", help="مجلد MiniFathy (افتراضي: بيدوّر في iCloud)")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="البورت (افتراضي 8787)")
     parser.add_argument("--host", default="0.0.0.0", help="العنوان اللي يسمع عليه (افتراضي 0.0.0.0)")
@@ -660,7 +660,7 @@ def main(argv=None):
     folder, exists, tried = find_folder(args.path)
 
     say("")
-    print("  ميني فتحي — الراوتر")
+    print("  على مزاجك — الراوتر")
     say("  ────────────────────")
     if not exists:
         say("  تحذير: المجلد مش موجود:")
