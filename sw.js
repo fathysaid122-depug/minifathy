@@ -2,12 +2,14 @@
 // offline-first: الملفات الأساسية تتخزن في الأول، وصور الوضعيات تتخزن من poses.json.
 // أي طلب مش من نفس الأصل (زي اللابتوب على الشبكة المحلية) مش بيتلمس خالص.
 
-var VERSION = "mf-v17";
+var VERSION = "mf-v18";
 var SHELL = [
   "./",
   "index.html",
   "dashboard.js",
   "theme.js",
+  "cairo-arabic.woff2",
+  "cairo-latin.woff2",
   "minifathy-cloud.js",
   "manifest.json",
   "maktaba/index.html",

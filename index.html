@@ -16,6 +16,12 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <style>
+  @font-face{ font-family:'Cairo'; font-style:normal; font-weight:400 700; font-display:swap;
+    src:url('cairo-arabic.woff2') format('woff2');
+    unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+  @font-face{ font-family:'Cairo'; font-style:normal; font-weight:400 700; font-display:swap;
+    src:url('cairo-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
   :root{
     --bg:#f6f1e7; --panel:#fffdf8; --panel2:#efe7d8; --line:#ded3c0;
     --ink:#1c1a17; --dim:#6b6255; --soft:#423d34;
@@ -26,7 +32,7 @@
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink); }
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+    font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
     line-height:1.6; min-height:100dvh; padding-bottom:30px;
   }
   .wrap{ max-width:640px; margin:0 auto; padding:0 14px; }
@@ -54,7 +60,7 @@
     font:inherit; font-size:calc(14px * var(--fscale)); font-weight:600; cursor:pointer; padding:7px 13px;
     border-radius:9px; border:1px solid var(--line); background:#141220; color:var(--ink);
   }
-  .btn.pri{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .btn.pri{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); min-height:52px; font-size:15px; }
 
   /* عناوين الأقسام */
   .sec{ margin-top:20px; }
@@ -141,6 +147,34 @@
   .note{ font-size:calc(14px * var(--fscale)); color:var(--dim); margin:6px 0 0; }
   .note.bad{ color:var(--amber); }
 
+  /* الكروت + القوس + الرجوع + الهيدر المتحرك */
+  .board{ display:grid; gap:14px; margin-top:14px; }
+  @media (min-width:900px){ .board{ grid-template-columns:300px minmax(0,1fr); align-items:start; } }
+  .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
+  .gauge{ width:100%; max-width:210px; display:block; margin:0 auto; }
+  .gnum{ margin-top:-52px; display:flex; align-items:baseline; justify-content:center; gap:5px; }
+  .gnum b{ font-size:calc(34px * var(--fscale)); line-height:1; }
+  .gnum span{ font-size:14px; color:var(--dim); }
+  .glabel{ margin-top:6px; font-size:14px; color:var(--dim); }
+  .gstate{ margin-top:8px; font-size:14px; font-weight:700; }
+  .gstate.ok{ color:var(--accent); }
+  .gstate.bad{ color:var(--danger); }
+  .cards{ display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (min-width:900px){ .cards{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .card{ display:flex; flex-direction:column; gap:5px; text-align:start; cursor:pointer; font:inherit; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; min-height:104px; }
+  .card:active{ transform:scale(.995); }
+  .card .cn{ font-size:15px; font-weight:700; }
+  .card .cc{ font-size:calc(26px * var(--fscale)); font-weight:700; line-height:1.1; }
+  .card .cs{ font-size:14px; color:var(--dim); }
+  .cbar{ display:block; height:3px; background:var(--line); border-radius:2px; margin-top:auto; }
+  .cbar i{ display:block; height:3px; background:var(--accent); border-radius:2px; }
+  .listhead{ display:flex; align-items:center; gap:10px; margin:16px 0 10px; }
+  .listhead h2{ font-size:17px; margin:0; font-weight:700; }
+  .backbtn{ font:inherit; font-size:14px; min-height:44px; padding:0 14px; border-radius:10px; cursor:pointer;
+    background:var(--panel2); color:var(--ink); border:1px solid var(--line); }
+  header{ transition:transform .22s ease; }
+  header.hide{ transform:translateY(-100%); }
   .updbar{ position:fixed; inset-inline:0; bottom:0; z-index:40; padding:13px 16px; text-align:center; cursor:pointer;
     background:var(--accent); color:var(--on-accent); font-size:16px; font-weight:700; border:0; width:100%; font-family:inherit; }
   .warnbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 0; padding:12px 16px;
@@ -196,7 +230,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=62"></script>
+<script src="theme.js?v=70"></script>
 </head>
 <body>
 
@@ -212,21 +246,20 @@
 
 <main class="wrap">
   <div id="stateBox"></div>
-  <div class="cols">
-    <div class="col side">
-      <div id="boss"></div>
-  <section class="sec" id="agentsSec" hidden>
-    <h2>الوكلاء <span class="c" id="agentsCount"></span></h2>
-    <div id="agentsList"></div>
-  </section>
-  <section class="sec" id="rulesSec" hidden>
-    <h2>القواعد</h2>
-    <ol class="rules" id="rulesList"></ol>
-  </section>
+  <div id="boss"></div>
+
+  <section id="homeView" hidden>
+    <div class="board">
+      <div id="gaugeBox"></div>
+      <div id="cardsGrid" class="cards"></div>
     </div>
-    <div class="col main">
-  <section class="sec" id="tasksSec" hidden>
-    <h2>المهام <span class="c" id="tasksCount"></span></h2>
+  </section>
+
+  <section id="listView" hidden>
+    <div class="listhead">
+      <button class="backbtn" id="backBtn" type="button">رجوع</button>
+      <h2 id="listTitle"></h2>
+    </div>
     <div class="tools">
       <input class="search" id="q" type="search" placeholder="دوّر على مهمة" autocomplete="off">
       <button class="icobtn" id="addBtn" type="button">+ مهمة</button>
@@ -235,12 +268,18 @@
     <div class="filters" id="filters"></div>
     <div id="taskList"></div>
   </section>
-  <section class="sec" id="calSec" hidden>
-    <h2>الأسبوع <span class="c" id="calCount"></span></h2>
-    <div id="calList"></div>
-  </section>
+
+  <section id="agentsView" hidden>
+    <div class="listhead">
+      <button class="backbtn" id="backBtn2" type="button">رجوع</button>
+      <h2>الوكلاء</h2>
     </div>
-  </div>
+    <div id="agentsList"></div>
+    <section class="sec" id="rulesSec" hidden>
+      <h2>القواعد</h2>
+      <ol class="rules" id="rulesList"></ol>
+    </section>
+  </section>
 </main>
 
 <div class="sheet" id="taskSheet" aria-hidden="true">
@@ -295,7 +334,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=62"></script>
-<script src="dashboard.js?v=62"></script>
+<script src="minifathy-cloud.js?v=70"></script>
+<script src="dashboard.js?v=70"></script>
 </body>
 </html>

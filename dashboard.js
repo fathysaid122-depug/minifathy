@@ -13,7 +13,7 @@
   var S = {
     agents: null, rules: [], reminders: [], files: [],
     tasks: [], taskSha: null, agentsSha: null, oldTasks: false,
-    filter: "all", q: "", editing: null, loading: true, error: ""
+    filter: "all", q: "", editing: null, loading: true, error: "", view: { kind: "home", section: "all" }
   };
 
   function $(id) { return document.getElementById(id); }
@@ -125,33 +125,88 @@
     }, 700);
   }
 
+  /* ── الأقسام ── */
+  var SECTIONS = [
+    { key: "apps", name: "تطبيقات ومواقع" },
+    { key: "rnd", name: "بحث وتطوير" },
+    { key: "projects", name: "مشاريع شغال عليها" },
+    { key: "bank", name: "بنك الأسئلة والدراسة" },
+    { key: "videos", name: "فيديوهات" },
+    { key: "personal", name: "شخصي" },
+    { key: "other", name: "باقي المهام" }
+  ];
+  var SECT = {
+    "todo-01MAYD21PWGVH92MPQRV5J7V3M": "projects",
+    "todo-01M98CCDBSB93E0W9YMKBRRWRC": "projects",
+    "todo-01M98D6P18BV5D1TCQHXBS309R": "projects",
+    "todo-01MAWCK8J5CT9JM40Q1GA4VK1K": "projects",
+    "todo-01M95SAA8J727KE8QPW5GFT4TP": "projects",
+    "todo-01M8QM9YGZT4PQXPS3KA2YVN1J": "projects",
+    "todo-01MB1JFGZQQYZKVC7KDWFW5VTB": "projects",
+    "todo-01MAZ1FF5HT1FPK86NS9AETM3X": "videos",
+    "todo-01MAWCBWJ58BT6N9J3RTRQZ70Q": "videos",
+    "todo-01MB65AHR2JZSTWME3ZX16Q5SC": "videos",
+    "todo-01MB6CT4CGH3HJE8TAB82BSWNM": "videos",
+    "todo-01MB49EKXJS2D4MHMA6F54TA2H": "videos",
+    "todo-01MB4Z0T6KGT29VNX8B0R16PK7": "videos",
+    "todo-01MAQ802XESJR7TSAP3QF4792K": "bank",
+    "todo-01M982C445QHXF7PKX5TBH31EY": "bank",
+    "todo-01M986F3QGN4BYXF7X6A92Q2HB": "bank",
+    "todo-01M98C3SNYX7JYGFRD48W0MN0Q": "bank",
+    "todo-01M9KSVMCK5JCJDNCE206W2BF4": "bank",
+    "todo-01MARP66J9P0QPR30TDC6202H0": "bank",
+    "todo-01MAW8SZ5954GSKW64N042S6H1": "bank",
+    "todo-01MB4RVG6RE4XM1T1CZH9277ST": "apps",
+    "todo-01MB50D51V1TDX70AWTDCNE8MC": "apps",
+    "todo-01MB513S1QZCAEG9PXBSEF2S0Y": "apps",
+    "todo-01MB6J0Y32W4214HH5C1VMA30H": "apps",
+    "todo-01MAYE155ZJSK26R10A3895KJ0": "apps",
+    "todo-01MB6D1MHYG2KSGVDVWQZZEZWQ": "apps",
+    "todo-01MB5499AWZ86TB8XBXKK9P6QQ": "apps",
+    "todo-01MB6DTJ6DHXQSZE04BYP171W0": "apps",
+    "todo-01M8RVVS8RRM5W6NF924HZKS09": "apps",
+    "todo-01M9865DRG41129YEPH409ANCE": "apps",
+    "todo-01MB3V7Q7MNSHFEYDP6VKVPFFN": "apps",
+    "todo-01MB3YR2ERZ8Z6944BDE0YAX5Q": "apps",
+    "todo-01M9E5WCZ1254H8T4NH8TPNFRX": "apps",
+    "todo-01M858EJNKASVGSD6PPZDY1GXJ": "apps",
+    "todo-01MB4DQAMPKF7DJD655J4BCCWP": "rnd",
+    "todo-01M9BAF6BKP12HCNP7G79Q8J0Y": "rnd",
+    "todo-01M85H0B069ENW5F01GJT19ZTZ": "rnd",
+    "todo-01M8A19QCFAKZW379NFV3XC51Y": "rnd",
+    "todo-01M94CMJ8WGH8RXVRNFWMCXBV7": "rnd",
+    "todo-01M95RMHRQFC62GJMPW6514MDP": "rnd",
+    "todo-01MAMH5JA1SQT52Q736EATBWEB": "rnd",
+    "todo-01MB6G565E7G380B4F7GTSNMCT": "rnd",
+    "todo-01MASPME877PBFVRSHMMD1HHP8": "personal",
+    "todo-01MAW8K115B1KCMDERKXT4Q0MJ": "personal",
+    "todo-01MB3PPKA7WP777WXB32ZHQZ1X": "personal",
+    "todo-01MA9WV8GX40GM8F7HWT8CK3BS": "personal",
+    "todo-01MAVNBE6BJY88EA27NSEPNS4G": "personal"
+  };
+  function sectionOf(t) { return SECT[t.id] || "other"; }
+  function sectName(k) {
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === k) return SECTIONS[i].name;
+    return k;
+  }
+
   /* ── المشرف: قرار واحد ── */
   function bossBlock(now) {
     var late = S.tasks.filter(function (t) { return isLate(t, now); });
     if (late.length) {
       var t = sortTasks(late, now)[0];
-      return {
-        k: "أهم حاجة دلوقتي",
-        t: t.title,
-        why: (t.owner ? t.owner + " · " : "") + lateText(t.due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : ""),
-        task: t
-      };
+      return { k: "أهم حاجة دلوقتي", t: t.title, why: (t.owner ? t.owner + " · " : "") + lateText(t.due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : ""), task: t };
     }
     var soon = sortTasks(S.tasks.filter(function (t) { return t.status !== "done" && t.due; }), now)[0];
     if (soon) {
       var d = new Date(soon.due);
       var same = d.toDateString() === new Date(now).toDateString();
-      return {
-        k: "اللي جاي",
-        t: soon.title,
-        why: (soon.owner ? soon.owner + " · " : "") + (same ? "النهاردة " + clock(soon.due) : dayName(d) + " · " + clock(soon.due)),
-        task: soon
-      };
+      return { k: "اللي جاي", t: soon.title, why: (soon.owner ? soon.owner + " · " : "") + (same ? "النهاردة " + clock(soon.due) : dayName(d) + " · " + clock(soon.due)), task: soon };
     }
-    var todo = S.tasks.filter(function (t) { return t.status === "todo"; })[0];
-    if (todo) return { k: "مفيش ميعاد محدد", t: todo.title, why: todo.owner || "مهمة مفتوحة من غير ميعاد", task: todo };
-    var blocked = (S.agents || []).filter(function (a) { return a && a.status === "blocked"; })[0];
-    if (blocked) return { k: "وكيل واقف", t: blocked.name || blocked.id, why: blocked.doing || "محتاج قرار", task: null };
+    var mine = sortTasks(S.tasks.filter(function (t) { return t.status !== "done" && t.owner === "فتحي"; }), now)[0];
+    if (mine) return { k: "أهم حاجة دلوقتي", t: mine.title, why: "مطلوب منك · " + sectName(sectionOf(mine)), task: mine };
+    var todo = S.tasks.filter(function (t) { return t.status !== "done"; })[0];
+    if (todo) return { k: "أهم حاجة دلوقتي", t: todo.title, why: (todo.owner || "") + " · " + sectName(sectionOf(todo)), task: todo };
     return null;
   }
 
@@ -159,23 +214,19 @@
     var box = $("boss");
     if (!box) return;
     var k = stateKind();
-
     if (k === "token" || k === "empty" || k === "old" || k === "error") {
       var t = k === "token" ? "لسه مربوطش المخزن" : k === "old" ? "ملف المهام بشكل قديم" : k === "empty" ? "لسه مفيش بيانات في المخزن" : "مش قادر أقرا البيانات";
       var w = k === "token" ? "اربطه مرة واحدة وهيفضل معاك على أي جهاز." : k === "old" ? "مش هكتب فوقه — محتاج نظبطه الأول." : k === "empty" ? "المخزن فاضي، مفيش وكلاء ولا مهام." : "جرّب تحديث الصفحة.";
-      box.innerHTML = '<div class="boss"><span class="k">البداية</span><p class="t">' + esc(t) + "</p>" +
-        '<p class="why">' + esc(w) + "</p>" +
+      box.innerHTML = '<div class="boss"><span class="k">البداية</span><p class="t">' + esc(t) + '</p><p class="why">' + esc(w) + "</p>" +
         '<div class="act"><button class="btn pri" id="bossConnect" type="button">اربط المخزن</button></div></div>';
       var c = $("bossConnect");
       if (c) c.addEventListener("click", function () { openSheet("syncSheet"); });
       return;
     }
     if (k !== "ok") { box.innerHTML = ""; return; }
-
     var b = bossBlock(now);
     if (!b) {
-      box.innerHTML = '<div class="boss"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p>' +
-        '<p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
+      box.innerHTML = '<div class="boss"><span class="k">دلوقتي</span><p class="t">مفيش مهام</p><p class="why">أول مهمة تضيفها هتبقى أهم حاجة.</p>' +
         '<div class="act"><button class="btn pri" id="bossAdd" type="button">+ مهمة</button></div></div>';
       var a = $("bossAdd");
       if (a) a.addEventListener("click", function () { openTask(null); });
@@ -183,88 +234,128 @@
     }
     box.innerHTML = '<div class="boss"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + "</p>" +
       '<p class="why">' + esc(b.why) + "</p>" +
-      (b.task && b.task.status !== "done" ? '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button></div>' : "") +
+      (b.task && b.task.status !== "done" ? '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button></div>' : "") + "</div>";
+    var dd = $("bossDone");
+    if (dd) dd.addEventListener("click", function () { setStatus(b.task.id, "done"); });
+  }
+
+  /* ── قوس الحالة ── */
+  function renderGauge(now) {
+    var box = $("gaugeBox");
+    if (!box) return;
+    var open = S.tasks.filter(function (t) { return t.status !== "done"; });
+    var mine = open.filter(function (t) { return t.owner === "فتحي"; });
+    var late = open.filter(function (t) { return isLate(t, now); });
+    var total = open.length;
+    var pct = total ? mine.length / total : 0;
+    var C = Math.PI * 64;
+    var color = late.length ? "var(--danger)" : "var(--accent)";
+    var state = late.length ? "متأخر" : mine.length ? "على المسار" : "كله عند النظام";
+    box.innerHTML =
+      '<div class="gaugecard">' +
+        '<svg class="gauge" viewBox="0 0 160 96" aria-hidden="true">' +
+          '<path d="M16 80 A64 64 0 0 1 144 80" fill="none" stroke="var(--line)" stroke-width="11" stroke-linecap="round"/>' +
+          '<path d="M16 80 A64 64 0 0 1 144 80" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + " " + C.toFixed(1) + '"/>' +
+        "</svg>" +
+        '<div class="gnum"><b>' + mine.length + "</b><span>من " + total + "</span></div>" +
+        '<div class="glabel">مطلوب منك</div>' +
+        '<div class="gstate ' + (late.length ? "bad" : "ok") + '">' + state + (late.length ? " · " + late.length : "") + "</div>" +
       "</div>";
-    var d = $("bossDone");
-    if (d) d.addEventListener("click", function () { setStatus(b.task.id, "done"); });
+  }
+
+  /* ── كروت الأقسام ── */
+  function renderCards(now) {
+    var box = $("cardsGrid");
+    if (!box) return;
+    var open = S.tasks.filter(function (t) { return t.status !== "done"; });
+    var done = S.tasks.filter(function (t) { return t.status === "done"; });
+    var html = SECTIONS.map(function (s) {
+      var list = open.filter(function (t) { return sectionOf(t) === s.key; });
+      if (!list.length) return "";
+      var late = list.filter(function (t) { return isLate(t, now); }).length;
+      var mine = list.filter(function (t) { return t.owner === "فتحي"; }).length;
+      return '<button class="card" type="button" data-s="' + s.key + '">' +
+        '<span class="cn">' + esc(s.name) + "</span>" +
+        '<span class="cc">' + list.length + "</span>" +
+        '<span class="cs">' + (mine ? "منها " + mine + " عليك" : "كله عند النظام") + (late ? " · " + late + " متأخر" : "") + "</span>" +
+        '<span class="cbar"><i style="width:' + Math.round((mine / list.length) * 100) + '%"></i></span>' +
+        "</button>";
+    }).join("");
+    if (done.length) {
+      html += '<button class="card done" type="button" data-s="done"><span class="cn">خلص مؤخرًا</span><span class="cc">' + done.length + '</span><span class="cs">تم</span></button>';
+    }
+    html += '<button class="card" type="button" data-s="all"><span class="cn">القايمة الكاملة</span><span class="cc">' + open.length + '</span><span class="cs">كل المهام في شاشة واحدة</span></button>';
+    html += '<button class="card" type="button" data-s="agents"><span class="cn">الوكلاء</span><span class="cc">' + (S.agents || []).length + '</span><span class="cs">مين شغال ومين واقف</span></button>';
+    box.innerHTML = html;
   }
 
   /* ── الوكلاء ── */
   function renderAgents() {
-    var sec = $("agentsSec"), box = $("agentsList");
-    if (!sec || !box) return;
+    var box = $("agentsList");
+    if (!box) return;
     var list = (S.agents || []).filter(function (a) { return a && typeof a === "object"; });
-    if (!list.length || stateKind() !== "ok") { sec.hidden = true; return; }
-    sec.hidden = false;
+    if (!list.length) { box.innerHTML = '<p class="empty">مفيش وكلاء في المخزن.</p>'; return; }
     var order = { blocked: 0, idle: 1, working: 2, done: 3 };
     list.sort(function (x, y) {
       var ox = order[x.status] === undefined ? 4 : order[x.status];
       var oy = order[y.status] === undefined ? 4 : order[y.status];
       return ox - oy;
     });
-    $("agentsCount").textContent = list.length + " وكيل";
     function row(a) {
       var st = ST_LABEL[a.status] ? a.status : "unknown";
       var what = "";
       if (st === "working") what = String(a.doing || "").replace(/^شغال على:\s*/, "");
       else if (st === "unknown") what = String(a.role || "");
       else what = String(a.role || a.doing || "");
-      return '<div class="agent"><span class="dotst ' + st + '"></span>' +
-        '<span class="n">' + esc(a.name || a.id) + "</span>" +
-        '<span class="w">' + esc(what) + "</span></div>";
+      return '<div class="agent"><span class="dotst ' + st + '"></span><span class="n">' + esc(a.name || a.id) + '</span><span class="w">' + esc(what) + "</span></div>";
     }
     var known = list.filter(function (a) { return ST_LABEL[a.status]; });
     var unknown = list.filter(function (a) { return !ST_LABEL[a.status]; });
     var html = known.map(row).join("");
-    if (unknown.length) {
-      html += '<details class="grp"><summary>' + unknown.length + ' وكيل مفيش بيانات نشاط عنهم</summary>' +
-        unknown.map(row).join("") + "</details>";
-    }
+    if (unknown.length) html += '<details class="grp"><summary>' + unknown.length + " وكيل مفيش بيانات نشاط عنهم</summary>" + unknown.map(row).join("") + "</details>";
     box.innerHTML = html;
   }
 
-  /* ── المهام ── */
-  function renderTasks(now) {
-    var sec = $("tasksSec"), box = $("taskList");
-    if (!sec || !box) return;
-    sec.hidden = !S.tasks.length || stateKind() !== "ok";
-    var ex = $("exportBtn");
-    if (ex) { ex.disabled = !S.tasks.length; ex.style.opacity = S.tasks.length ? "" : ".45"; }
-    if (sec.hidden) return;
-    var open = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
-    $("tasksCount").textContent = open ? open + " مفتوحة" : "مفيش مفتوح";
+  function renderRules() {
+    var box = $("rulesList");
+    if (!box) return;
+    box.innerHTML = S.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+    var sec = $("rulesSec");
+    if (sec) sec.hidden = !S.rules.length;
+  }
 
-    var counts = { all: S.tasks.length, todo: 0, doing: 0, done: 0, late: 0 };
-    S.tasks.forEach(function (t) {
-      counts[t.status] = (counts[t.status] || 0) + 1;
-      if (isLate(t, now)) counts.late++;
-    });
-    var chips = [["all", "الكل"], ["late", "متأخر"], ["todo", "لسه"], ["doing", "شغال"], ["done", "خلص"]]
-      .filter(function (c) { return counts[c[0]] > 0 || c[0] === "all"; });
-    if (chips.length > 2) {
-      $("filters").innerHTML = chips.map(function (c) {
-        return '<button class="fchip" data-f="' + c[0] + '" aria-pressed="' + (S.filter === c[0]) + '">' + c[1] + " " + counts[c[0]] + "</button>";
-      }).join("");
-    } else {
-      $("filters").innerHTML = "";
-    }
+  /* ── قايمة المهام (شاشة قسم) ── */
+  function viewTasks() {
+    var v = S.view;
+    var list = sortTasks(S.tasks, nowMs());
+    if (v.section === "done") list = list.filter(function (t) { return t.status === "done"; });
+    else if (v.section === "all") list = list.filter(function (t) { return t.status !== "done"; });
+    else list = list.filter(function (t) { return t.status !== "done" && sectionOf(t) === v.section; });
+    return list;
+  }
 
-    var list = sortTasks(S.tasks, now);
-    if (S.filter === "late") list = list.filter(function (t) { return isLate(t, now); });
-    else if (S.filter !== "all") list = list.filter(function (t) { return t.status === S.filter; });
+  function renderList(now) {
+    var box = $("taskList");
+    if (!box) return;
+    var v = S.view;
+    var list = viewTasks();
     if (S.q) {
       var q = S.q.toLowerCase();
-      list = list.filter(function (t) {
-        return (t.title + " " + t.owner + " " + t.note).toLowerCase().indexOf(q) >= 0;
-      });
+      list = list.filter(function (t) { return (t.title + " " + t.owner + " " + t.note).toLowerCase().indexOf(q) >= 0; });
     }
+    if (S.filter === "late") list = list.filter(function (t) { return isLate(t, now); });
+    else if (S.filter === "todo" || S.filter === "doing") list = list.filter(function (t) { return t.status === S.filter; });
 
-    if (!S.tasks.length) {
-      box.innerHTML = '<p class="empty">مفيش مهام لسه. دوس «+ مهمة».</p>';
-      return;
-    }
+    var counts = { all: viewTasks().length, late: 0, todo: 0, doing: 0 };
+    viewTasks().forEach(function (t) { counts[t.status] = (counts[t.status] || 0) + 1; if (isLate(t, now)) counts.late++; });
+    var chips = [["all", "الكل"], ["late", "متأخر"], ["todo", "لسه"], ["doing", "شغال"]].filter(function (c) { return counts[c[0]] > 0 || c[0] === "all"; });
+    var fb = $("filters");
+    if (fb) fb.innerHTML = chips.length > 2 ? chips.map(function (c) {
+      return '<button class="fchip" data-f="' + c[0] + '" aria-pressed="' + (S.filter === c[0]) + '">' + c[1] + " " + counts[c[0]] + "</button>";
+    }).join("") : "";
+
     if (!list.length) {
-      box.innerHTML = '<p class="empty">' + (S.q ? "مفيش مهمة بالبحث ده." : "مفيش مهام في الفلتر ده.") + "</p>";
+      box.innerHTML = '<p class="empty">' + (S.q ? "مفيش مهمة بالبحث ده." : "مفيش مهام هنا.") + "</p>";
       return;
     }
     box.innerHTML = list.map(function (t) {
@@ -277,7 +368,6 @@
         meta.push((same ? "النهاردة " : dayName(d) + " ") + clock(t.due));
       }
       if (late) meta.push('<span class="lt">' + lateText(t.due, now) + "</span>");
-      if (t.status === "doing") meta.push("شغال");
       return '<div class="task ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" data-id="' + esc(t.id) + '">' +
         '<button class="chk" type="button" aria-label="خلص" data-act="toggle">' + (t.status === "done" ? "✓" : "") + "</button>" +
         '<div class="mid" data-act="edit"><p class="ti">' + esc(t.title) + "</p>" +
@@ -286,83 +376,50 @@
     }).join("");
   }
 
-  /* ── الأسبوع ── */
-  function renderCalendar(now) {
-    var sec = $("calSec"), box = $("calList");
-    if (!sec || !box) return;
-    var start = new Date(now);
-    start.setHours(0, 0, 0, 0);
-    var end = start.getTime() + 7 * 864e5;
-    var days = {};
-    S.tasks.forEach(function (t) {
-      if (!t.due || t.status === "done") return;
-      var d = new Date(t.due).getTime();
-      if (isNaN(d) || d < start.getTime() || d >= end) return;
-      var key = new Date(t.due).toDateString();
-      (days[key] = days[key] || []).push(t);
-    });
-    var keys = Object.keys(days);
-    if (!keys.length || stateKind() !== "ok") { sec.hidden = true; return; }
-    sec.hidden = false;
-    $("calCount").textContent = keys.length + " يوم فيه حاجة";
-    keys.sort(function (a, b) { return new Date(a) - new Date(b); });
-    box.innerHTML = keys.map(function (k) {
-      var items = days[k].sort(function (a, b) { return new Date(a.due) - new Date(b.due); });
-      return '<div class="day"><div class="d">' + esc(dayName(new Date(k))) + "</div>" +
-        items.map(function (t) {
-          return '<div class="ev"><span class="h">' + esc(clock(t.due)) + "</span><span>" + esc(t.title) + "</span></div>";
-        }).join("") + "</div>";
-    }).join("");
-  }
-
-  function renderRules() {
-    var sec = $("rulesSec"), box = $("rulesList");
-    if (!sec || !box) return;
-    if (!S.rules.length || stateKind() !== "ok") { sec.hidden = true; return; }
-    sec.hidden = false;
-    box.innerHTML = S.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
-  }
-
-  function stateKind() {
-    if (!ready()) return "token";
-    if (S.loading) return "loading";
-    if (S.error === "auth") return "auth";
-    if (S.error === "net") return "net";
-    if (S.error) return "error";
-    if (S.oldTasks) return "old";
-    if (!S.agents && !S.tasks.length) return "empty";
-    return "ok";
-  }
-
   function renderState() {
     var box = $("stateBox");
     if (!box) return;
     var k = stateKind();
     if (k === "auth") {
-      box.innerHTML = '<div class="warnbar"><span>التوكن مرفوض — الصفحة مش بتقرا بياناتك.</span>' +
-        '<button class="btn" id="fixToken" type="button">حدّث التوكن</button></div>';
+      box.innerHTML = '<div class="warnbar"><span>التوكن مرفوض — الصفحة مش بتقرا بياناتك.</span><button class="btn" id="fixToken" type="button">حدّث التوكن</button></div>';
     } else if (k === "net") {
-      box.innerHTML = '<div class="warnbar"><span>مش قادر أوصل للمخزن.</span>' +
-        '<button class="btn" id="retryNet" type="button">جرّب تاني</button></div>';
+      box.innerHTML = '<div class="warnbar"><span>مش قادر أوصل للمخزن.</span><button class="btn" id="retryNet" type="button">جرّب تاني</button></div>';
     } else {
       box.innerHTML = "";
     }
-    var cols = document.querySelector(".cols");
-    if (cols) cols.classList.toggle("solo", k !== "ok");
     var b1 = $("fixToken");
     if (b1) b1.addEventListener("click", function () { openSheet("syncSheet"); });
     var b2 = $("retryNet");
     if (b2) b2.addEventListener("click", function () { refresh(); });
   }
 
+  /* ── الشاشات ── */
+  function showScreen() {
+    var k = stateKind();
+    var home = $("homeView"), list = $("listView"), agents = $("agentsView");
+    var v = S.view;
+    var ok = k === "ok";
+    if (home) home.hidden = !(ok && v.kind === "home");
+    if (list) list.hidden = !(ok && v.kind === "tasks");
+    if (agents) agents.hidden = !(ok && v.kind === "agents");
+    if (v.kind === "tasks") {
+      $("listTitle").textContent = v.section === "all" ? "كل المهام" : v.section === "done" ? "خلص مؤخرًا" : sectName(v.section);
+      $("addBtn").hidden = false;
+    }
+  }
+
   function renderAll() {
     var now = nowMs();
     renderState();
     renderBoss(now);
-    renderAgents();
-    renderTasks(now);
-    renderCalendar(now);
-    renderRules();
+    if (stateKind() === "ok") {
+      renderGauge(now);
+      renderCards(now);
+      renderAgents();
+      renderRules();
+      renderList(now);
+    }
+    showScreen();
   }
 
   /* ── تحميل ── */
@@ -475,6 +532,32 @@
     if (ss) ss.addEventListener("click", function (e) { if (e.target === ss) closeSheet("syncSheet"); });
     $("taskClose").addEventListener("click", function () { closeSheet("taskSheet"); });
     $("syncClose").addEventListener("click", function () { closeSheet("syncSheet"); });
+    function goHome() { S.view = { kind: "home", section: "all" }; S.q = ""; S.filter = "all"; var qi = $("q"); if (qi) qi.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    ["backBtn", "backBtn2"].forEach(function (id) {
+      var bb = $(id);
+      if (bb) bb.addEventListener("click", goHome);
+    });
+    var grid = $("cardsGrid");
+    if (grid) grid.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".card") : null;
+      if (!b) return;
+      var s2 = b.getAttribute("data-s");
+      if (s2 === "agents") S.view = { kind: "agents", section: "all" };
+      else S.view = { kind: "tasks", section: s2 };
+      S.q = ""; S.filter = "all";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    var hdr = document.querySelector("header");
+    var lastY = window.scrollY;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      if (!hdr) return;
+      if (y > lastY + 6 && y > 60) hdr.classList.add("hide");
+      else if (y < lastY - 6) hdr.classList.remove("hide");
+      lastY = y;
+    }, { passive: true });
+
     $("syncBtn").addEventListener("click", function () {
       if (root.MFCloud) {
         var c = root.MFCloud.cfg();
