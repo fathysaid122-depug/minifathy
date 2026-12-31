@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ميني فتحي — نظام</title>
+<style>
+  :root{
+    --status:#34C759;
+    --bg:#F2F2F7; --card:#FFFFFF; --ink:#0B0B0F; --muted:#8A8A8E; --hair:rgba(60,60,67,.14);
+    --blue:#0A84FF; --radius:18px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#000;--card:#1C1C1E;--ink:#F2F2F7;--muted:#8E8E93;--hair:rgba(255,255,255,.12)}
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+  body{font-family:-apple-system,"SF Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  body.locked{overflow:hidden}
+  .app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:560px;margin:0 auto}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 6px}
+  .nav h1{margin:0;font-size:17px;font-weight:600;letter-spacing:-.02em}
+  .nav .pill{font-size:11.5px;font-weight:600;color:var(--muted);background:rgba(120,120,128,.12);padding:5px 10px;border-radius:999px}
+
+  .content{padding:6px 16px 8px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+  .hero{background:var(--card);border-radius:22px;padding:10px 10px 0;display:flex;align-items:flex-end;justify-content:center;flex:1 1 auto;min-height:260px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .hero img{width:min(92%,300px);height:auto;display:block}
+  .hero img.is-missing{opacity:.25}
+
+  .group{background:var(--card);border-radius:var(--radius);overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--hair)}
+  .row:last-child{border-bottom:0}
+  .row .k{font-size:14px;color:var(--muted);flex:0 0 auto;min-width:78px}
+  .row .v{font-size:14.5px;flex:1;text-align:left;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .v.big{font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:normal}
+  .row .dot{width:10px;height:10px;border-radius:50%;background:var(--status);flex:0 0 auto;box-shadow:0 0 0 3px color-mix(in srgb,var(--status) 20%,transparent)}
+  .note{font-size:12px;color:#C77B14;padding:0 4px;margin:-4px 0 0}
+
+  .toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+  .tb{appearance:none;border:0;background:var(--card);border-radius:16px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:inherit;color:var(--ink);cursor:pointer;transition:transform .1s}
+  .tb:active{transform:scale(.97)}
+  .tb i{font-style:normal;font-size:19px;line-height:1;color:var(--blue)}
+  .tb span{font-size:11px;font-weight:500;color:var(--ink)}
+
+  /* شيت نظام */
+  .panel{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .22s}
+  .panel.open{opacity:1;visibility:visible}
+  .sheet{position:absolute;inset:auto 0 0 0;max-height:88vh;background:var(--bg);border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column}
+  .panel.open .sheet{transform:translateY(0)}
+  .grabber{width:38px;height:5px;border-radius:3px;background:rgba(120,120,128,.35);margin:8px auto 4px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:600}
+  .sheet-head button{appearance:none;border:0;background:none;color:var(--blue);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:4px}
+  .sheet-body{overflow:auto;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+  .list{background:var(--card);border-radius:var(--radius);overflow:hidden}
+  .pick-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--hair);padding:10px 14px;font-family:inherit;color:var(--ink);cursor:pointer;text-align:right}
+  .pick-row:last-child{border-bottom:0}
+  .pick-row:active{background:rgba(120,120,128,.1)}
+  .pick-row-img{width:40px;height:40px;flex:0 0 auto}
+  .pick-row-img img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+  .pick-row-name{flex:1;font-size:15px}
+  .pick-row-name small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .pick-row-check{color:var(--blue);font-size:15px;opacity:.25}
+  .pick-row:hover .pick-row-check{opacity:1}
+
+  .linebox{padding:0}
+  .linebox textarea{width:100%;background:var(--card);border:0;border-radius:var(--radius);padding:14px;font-family:inherit;font-size:16px;color:var(--ink);resize:none;line-height:1.6}
+  .linebox textarea:focus{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 45%,transparent)}
+  .linebox button{margin-top:12px;width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-family:inherit;font-weight:600;font-size:16px;padding:15px;cursor:pointer}
+
+  .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:rgba(28,28,30,.96);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .pick-empty{color:var(--muted);text-align:center;font-size:13px;padding:26px}
+
+  /* لابتوب: نافذة بعمودين */
+  @media (min-width:900px){
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#E9E9EE}
+    @media (prefers-color-scheme:dark){body{background:#0A0A0C}}
+    .app{width:min(1180px,94vw);max-width:none;height:min(760px,92vh);min-height:0;background:var(--bg);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.22);grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr auto;grid-template-areas:"nav nav" "side hero" "tb hero";column-gap:18px;padding:0 18px 18px}
+    .nav{grid-area:nav;padding:16px 4px 10px;border-bottom:1px solid var(--hair)}
+    .content{display:contents}
+    .hero{grid-area:hero;min-height:0;height:100%;padding:14px 14px 0;border-radius:20px}
+    .hero img{width:auto;max-width:100%;height:100%;max-height:560px;object-fit:contain;object-position:bottom}
+    .side{grid-area:side;display:flex;flex-direction:column;gap:12px;padding:6px 0;min-height:0;overflow:auto;justify-content:flex-start}
+    .toolbar{grid-area:tb;padding:0}
+    .sheet{inset:0 0 0 auto;width:min(520px,52vw);max-height:none;border-radius:0;transform:translateX(-102%);box-shadow:20px 0 60px rgba(0,0,0,.2)}
+    .panel.open .sheet{transform:translateX(0)}
+    .grabber{display:none}
+    .sheet-head{padding-top:18px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="nav">
+    <h1>ميني فتحي</h1>
+    <span class="pill">محلي</span>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <img data-bind="pose" src="../poses/fallback.png" alt="ميني فتحي">
+    </section>
+
+    <div class="side">
+      <div class="group">
+        <div class="row"><span class="dot"></span><span class="v big" data-bind="label">مفيش حالة</span></div>
+        <div class="row"><span class="k">الحالة</span><span class="v" data-bind="statusWord">فاضي</span></div>
+        <div class="row"><span class="k">السطر</span><span class="v" data-bind="line">لسه مفيش حالة متكتوبة</span></div>
+        <div class="row"><span class="k">آخر تحديث</span><span class="v" data-bind="time">—</span></div>
+      </div>
+      <p class="note" data-bind="note" hidden></p>
+    </div>
+  </div>
+
+  <nav class="toolbar">
+    <button type="button" class="tb" data-open="poses"><i>▦</i><span>الوضعيات</span></button>
+    <button type="button" class="tb" data-open="line"><i>✎</i><span>سطري</span></button>
+    <button type="button" class="tb" data-open="about"><i>ⓘ</i><span>عن التطبيق</span></button>
+  </nav>
+</div>
+
+<div class="panel" data-panel="poses">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>اختار وضعيتك</h2><button type="button" data-close>تم</button></div>
+    <div class="sheet-body"><div class="list" data-picker-list data-mode="list"></div></div>
+  </div>
+</div>
+
+<div class="panel" data-panel="line">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>سطرك</h2><button type="button" data-close>إلغاء</button></div>
+    <div class="sheet-body">
+      <div class="linebox">
+        <textarea data-line-input rows="3" maxlength="60" placeholder="سطر واحد قصير…"></textarea>
+        <button type="button" data-save-line>احفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" data-panel="about">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>عن التطبيق</h2><button type="button" data-close>تم</button></div>
+    <div class="sheet-body">
+      <div class="group" style="padding:14px 16px">
+        <p style="margin:0;font-size:14px;line-height:1.8;color:var(--muted)">اتجاه «نظام» — كروت، حواف ناعمة، وأزرار واضحة على طريقة iOS.<br>الحالة محفوظة على الجهاز · ٢٨ وضعية من الشيت الأصلي.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" data-toast></div>
+<script src="../designs.js"></script>
+</body>
+</html>
