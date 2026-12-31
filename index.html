@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>ميني فتحي</title>
-<meta name="description" content="ميني فتحي — حالته في إيده: صورة، سطر، ووقت.">
+<meta name="description" content="ميني فتحي — حالته في إيده: صورة، سطر، وقت، ومهام.">
+<meta name="mf-app-version" content="2.0.0">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
@@ -53,12 +54,14 @@
     <p class="line" id="line">لسه مفيش حالة متكتوبة</p>
     <p class="note" id="note" hidden></p>
     <p class="time" id="time">—</p>
+    <button class="nextline" id="nextTask" type="button">مفيش مهام النهاردة</button>
   </main>
 
   <nav class="bar">
     <button class="btn" id="btnPoses" type="button"><b>غيّر حالتي</b><small><span id="posesCount">0</span> وضعية</small></button>
-    <button class="btn" id="btnLine" type="button"><b>اكتب سطري</b><small>سطر الوكيل</small></button>
-    <button class="btn" id="btnRouter" type="button"><b>الراوتر</b><small>الشبكة المحلية</small></button>
+    <button class="btn" id="btnLine" type="button"><b>اكتب سطري</b><small>سطري</small></button>
+    <button class="btn" id="btnRouter" type="button"><b>الراوتر</b><small>الشبكة</small></button>
+    <button class="btn" id="btnTasks" type="button"><b>المهام</b><small><span id="taskCount">0</span> النهاردة</small></button>
   </nav>
 </div>
 
@@ -107,6 +110,43 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<!-- المهام والكالندر -->
+<div class="sheet" id="sheet-tasks" aria-hidden="true" role="dialog" aria-label="المهام">
+  <div class="sheethead">
+    <span>المهام</span>
+    <div class="headright">
+      <button class="addbtn" id="taskAdd" type="button" aria-label="مهمة جديدة">+</button>
+      <button class="x" type="button" data-close="tasks">تم</button>
+    </div>
+  </div>
+  <div class="seg" role="tablist" aria-label="عرض المهام">
+    <button class="segbtn on" data-mode="today" type="button" role="tab">النهاردة</button>
+    <button class="segbtn" data-mode="week" type="button" role="tab">الأسبوع</button>
+    <button class="segbtn" data-mode="all" type="button" role="tab">الكل</button>
+  </div>
+  <div class="sheetbody"><div class="tasklist" id="taskList"></div></div>
+  <div class="taskfoot">
+    <span class="tasksync" id="taskSync">محلي</span>
+    <span class="tfootnote">محفوظة على جهازك</span>
+  </div>
+</div>
+
+<!-- محرر المهمة -->
+<div class="sheet" id="sheet-taskedit" aria-hidden="true" role="dialog" aria-label="مهمة">
+  <div class="sheethead"><span id="taskEditTitle">مهمة جديدة</span><button class="x" type="button" data-close="taskedit">إلغاء</button></div>
+  <div class="sheetbody">
+    <label class="fld"><span>العنوان</span><input id="taskTitle" type="text" maxlength="80" placeholder="مثال: مكالمة مع أحمد" autocomplete="off" enterkeyhint="done"></label>
+    <div class="row2">
+      <label class="fld"><span>التاريخ</span><input id="taskDate" type="date" dir="ltr"></label>
+      <label class="fld"><span>الوقت (اختياري)</span><input id="taskTime" type="time" dir="ltr"></label>
+    </div>
+    <label class="fld"><span>ملاحظة (اختياري)</span><textarea id="taskNote" rows="2" maxlength="500" placeholder="أي تفاصيل تحبها"></textarea></label>
+    <button class="send" id="taskSave" type="button">احفظ</button>
+    <button class="danger" id="taskDelete" type="button" hidden>امسح المهمة</button>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script src="tasks.js"></script>
 </body>
 </html>

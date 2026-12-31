@@ -221,7 +221,7 @@ h1 {
 
 .bar {
   display: flex;
-  gap: 9px;
+  gap: 7px;
   padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
   flex: 0 0 auto;
 }
@@ -233,7 +233,8 @@ h1 {
   background: var(--btn);
   color: var(--text);
   border-radius: 15px;
-  padding: 11px 6px;
+  padding: 11px 4px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -243,8 +244,8 @@ h1 {
   transition: transform 0.12s ease;
 }
 .btn:active { transform: scale(0.97); }
-.btn b { font-size: 13px; font-weight: 700; }
-.btn small { font-size: 10.5px; color: var(--dim); }
+.btn b { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.btn small { font-size: 10px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
 /* ── الشيتات ── */
 
@@ -500,4 +501,214 @@ textarea:focus { outline: none; border-color: rgba(10, 132, 255, 0.6); }
 
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(7, 1fr); }
+}
+
+/* ── سطر المهام في الشاشة الرئيسية ── */
+
+.nextline {
+  display: block;
+  margin: 9px auto 0;
+  max-width: 100%;
+  appearance: none;
+  border: 1px solid var(--hair);
+  background: var(--btn);
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.nextline:active { transform: scale(0.98); }
+
+/* ── المهام: التبويبات ── */
+
+.headright { display: flex; align-items: center; gap: 14px; }
+
+.addbtn {
+  appearance: none;
+  border: 1px solid rgba(10, 132, 255, 0.45);
+  background: rgba(10, 132, 255, 0.16);
+  color: #0a84ff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.seg { display: flex; gap: 6px; padding: 11px 14px 0; }
+
+.segbtn {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--hair);
+  background: var(--btn);
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 4px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+.segbtn.on {
+  background: rgba(10, 132, 255, 0.16);
+  border-color: rgba(10, 132, 255, 0.45);
+  color: #0a84ff;
+}
+
+/* ── المهام: الليستة ── */
+
+.tasklist { display: flex; flex-direction: column; gap: 7px; }
+
+.dayhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 13px 4px 1px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.tasklist > .dayhead:first-child { margin-top: 1px; }
+.dayhead small { font-size: 11px; font-weight: 600; color: var(--dim); }
+.dayhead.late { color: #ff9f0a; }
+.dayhead.late small { color: #ff9f0a; }
+
+.task {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 9px 10px;
+}
+.task.done { opacity: 0.55; }
+
+.chk {
+  appearance: none;
+  flex: 0 0 auto;
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--hair);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.task.done .chk { background: #0a84ff; border-color: #0a84ff; }
+
+.tbody {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  padding: 2px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.tt { font-size: 14.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.task.done .tt { text-decoration: line-through; }
+.tmeta {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskempty { text-align: center; color: var(--dim); font-size: 13px; line-height: 1.8; padding: 40px 14px; }
+.taskempty b { display: block; color: var(--soft); font-size: 15px; margin-bottom: 7px; }
+
+.taskfoot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px calc(11px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hair);
+}
+.tasksync { font-size: 11px; font-weight: 700; color: var(--dim); }
+.tasksync.on { color: #0a84ff; }
+.tasksync.warn { color: #ff9f0a; }
+.tfootnote { font-size: 11px; color: var(--dim); }
+
+/* ── محرر المهمة ── */
+
+.fld { display: block; margin-bottom: 13px; }
+.fld > span { display: block; font-size: 12px; font-weight: 600; color: var(--dim); margin: 0 4px 6px; }
+.fld input,
+.fld textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--hair);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 12px;
+  resize: none;
+}
+.fld input:focus,
+.fld textarea:focus { outline: none; border-color: rgba(10, 132, 255, 0.6); }
+.fld input[type="date"],
+.fld input[type="time"] { min-height: 46px; text-align: right; -webkit-appearance: none; appearance: none; }
+.fld input { min-width: 0; }
+
+.row2 { display: flex; gap: 10px; align-items: flex-start; }
+.row2 .fld { flex: 1 1 0; min-width: 0; width: 0; }
+.row2 .fld input { width: 100%; }
+
+.danger {
+  width: 100%;
+  margin-top: 10px;
+  appearance: none;
+  border: 1px solid rgba(255, 59, 48, 0.35);
+  background: rgba(255, 59, 48, 0.1);
+  color: #ff3b30;
+  border-radius: 14px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.danger[hidden] { display: none; }
+
+@media (min-width: 720px) {
+  .nextline { font-size: 12.5px; }
+  .seg { max-width: 640px; margin: 0 auto; width: 100%; }
+  .tasklist { max-width: 640px; margin: 0 auto; width: 100%; }
+  .taskfoot { max-width: 640px; margin: 0 auto; width: 100%; border-top: 0; }
 }
