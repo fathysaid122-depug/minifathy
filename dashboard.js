@@ -283,7 +283,8 @@
     if (late.length) return { k: "مضغوط", line: "فاضل " + one(late.length) + " متأخرة", tone: "bad" };
     if (!open.length) return { k: "مرتاح", line: doneToday.length ? "خلصت " + one(doneToday.length) + " النهاردة" : "مفيش حاجة عليك", tone: "ok" };
     if (todayTasks.length) return { k: "شغال", line: "فاضل " + one(todayTasks.length) + " النهاردة", tone: "work" };
-    return { k: "فاضي", line: "مفيش حاجة النهاردة", tone: "" };
+    if (open.length) return { k: "شغال", line: "فاضل " + one(open.length) + " من غير ميعاد", tone: "work" };
+    return { k: "فاضي", line: "مفيش حاجة عليك", tone: "" };
   }
 
   function renderMood(now) {
@@ -424,13 +425,71 @@
       return '<div class="wday"><h3><span class="t">' + esc(root.MF_TZ ? root.MF_TZ.formatDay(k) : k) + "</span> · " + list.length + "</h3>" + body + "</div>";
     }).join("");
     if (!total) {
-      box.innerHTML = '<div class="bigstate"><p class="l1">الأسبوع فاضي</p><p class="l2">مفيش مهام بميعاد في الأسبوع ده.</p>' +
-        '<div class="act"><button class="btn pri" id="wkAdd" type="button">+ مهمة</button></div></div>';
+      var anyDated = S.tasks.some(function (t) { return t.due; });
+      box.innerHTML = '<div class="bigstate"><p class="l1">الأسبوع فاضي</p><p class="l2">' +
+        (anyDated ? "مفيش مهام بميعاد في الأسبوع ده — جرّب الأسبوع اللي بعده." : "مفيش مهام ليها ميعاد — حدد ميعاد لأي مهمة وهتظهر هنا.") + "</p>" +
+        '<div class="act">' + (anyDated ? "" : '<button class="btn pri" id="wkGoTasks" type="button">المهام</button>') +
+        '<button class="btn' + (anyDated ? " pri" : "") + '" id="wkAdd" type="button">+ مهمة</button></div></div>';
       var a = $("wkAdd");
       if (a) a.addEventListener("click", function () { openTask(null); });
+      var g = $("wkGoTasks");
+      if (g) g.addEventListener("click", function () { S.view = { kind: "tasks", section: "all" }; S.filter = "all"; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       return;
     }
     box.innerHTML = html;
+  }
+
+  function lsGet(k, def) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v === null ? def : v; } catch (e) { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* تذكير = مهمة ميعادها في الـ٢٤ ساعة الجاية أو فات. مرة واحدة لكل مهمة، وبيتشال لو خلصت أو اتأجلت. */
+  function reminderList(now) {
+    var soon = now + 24 * 3600 * 1000;
+    var muted = lsGet("mf.muted", {});
+    return S.tasks.filter(function (t) {
+      if (t.status === "done" || !t.due) return false;
+      var due = new Date(t.due).getTime();
+      if (!isFinite(due) || due > soon) return false;
+      return muted[t.id] !== t.due;
+    }).sort(function (a, b) { return new Date(a.due) - new Date(b.due); });
+  }
+
+  function renderReminders(now) {
+    var box = $("remSec");
+    if (!box) return;
+    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
+    var list = reminderList(now);
+    var ask = ("Notification" in root) && Notification.permission === "default";
+    if (!list.length && !ask) { box.innerHTML = ""; return; }
+    var rows = list.map(function (t) {
+      var late = isLate(t, now);
+      return '<div class="rem"><span class="rt">' + esc(t.title) + '</span>' +
+        '<span class="rw">' + (late ? lateText(t.due, now) : clock(t.due)) + "</span>" +
+        '<button type="button" data-rem="done" data-id="' + esc(t.id) + '">خلص</button>' +
+        '<button type="button" data-rem="mute" data-id="' + esc(t.id) + '">بعدين</button></div>';
+    }).join("");
+    box.innerHTML = '<section class="sec"><h2>تذكيرات <span class="c">' + list.length + "</span></h2>" + rows +
+      (ask ? '<button class="btn" id="askNotify" type="button">فعّل إشعارات المتصفح</button>' : "") + "</section>";
+    var an = $("askNotify");
+    if (an) an.addEventListener("click", function () {
+      try {
+        Notification.requestPermission().then(function () { renderAll(); }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+
+  function notifyDue(now) {
+    if (!("Notification" in root) || Notification.permission !== "granted") return;
+    var seen = lsGet("mf.notified", {});
+    var changed = false;
+    reminderList(now).forEach(function (t) {
+      if (seen[t.id] === t.due) return;
+      try {
+        new Notification("تذكير: " + t.title, { body: clock(t.due) + " · " + sectName(sectionOf(t)), tag: t.id });
+      } catch (e) {}
+      seen[t.id] = t.due; changed = true;
+    });
+    if (changed) lsSet("mf.notified", seen);
   }
 
   function renderWeekEntry(now) {
@@ -597,6 +656,8 @@
       renderCards(now);
       renderWeekEntry(now);
       renderWeek(now);
+      renderReminders(now);
+      notifyDue(now);
       renderAgents();
       renderRules();
       renderList(now);
@@ -647,14 +708,45 @@
     toast("اتمسحت");
   }
 
+  var lockY = 0;
+  function lockScroll() {
+    if (document.body.classList.contains("locked")) return;
+    lockY = window.scrollY || 0;
+    document.body.style.top = -lockY + "px";
+    document.body.classList.add("locked");
+  }
+  function unlockScroll() {
+    if (!document.body.classList.contains("locked")) return;
+    document.body.classList.remove("locked");
+    document.body.style.top = "";
+    window.scrollTo(0, lockY);
+  }
   function openSheet(id) {
     var s = $(id);
     if (!s) return;
+    lockScroll();
     s.setAttribute("aria-hidden", "false");
   }
   function closeSheet(id) {
     var s = $(id);
     if (s) s.setAttribute("aria-hidden", "true");
+    var any = [].slice.call(document.querySelectorAll('.sheet[aria-hidden="false"]')).length;
+    if (!any) unlockScroll();
+  }
+  function watchViewport() {
+    var vv = root.visualViewport;
+    if (!vv) return;
+    var set = function () { document.documentElement.style.setProperty("--vvh", vv.height + "px"); };
+    set();
+    vv.addEventListener("resize", set);
+    vv.addEventListener("scroll", set);
+  }
+  function installInfo() {
+    var ua = navigator.userAgent || "";
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return ios
+      ? "على الآيفون: افتح الصفحة في سفاري، دوس زرار المشاركة تحت، وبعدين «إضافة إلى الشاشة الرئيسية»."
+      : "من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
   }
 
   function openTask(t) {
@@ -731,6 +823,16 @@
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    var ib = $("installBtn"), ic = $("installClose");
+    if (ib) ib.addEventListener("click", function () {
+      var st = $("installSteps");
+      if (st) st.textContent = installInfo();
+      if (navSheet) navSheet.setAttribute("aria-hidden", "true");
+      openSheet("installSheet");
+    });
+    if (ic) ic.addEventListener("click", function () { closeSheet("installSheet"); });
+    var ish = $("installSheet");
+    if (ish) ish.addEventListener("click", function (e) { if (e.target === ish) closeSheet("installSheet"); });
     var navBtn = $("navBtn"), navSheet = $("navSheet"), navClose = $("navClose");
     if (navBtn) navBtn.addEventListener("click", function () { if (navSheet) navSheet.setAttribute("aria-hidden", "false"); });
     if (navClose) navClose.addEventListener("click", function () { navSheet.setAttribute("aria-hidden", "true"); });
@@ -741,7 +843,7 @@
           var v = b.getAttribute("data-nav");
           S.view = { kind: v === "agents" ? "agents" : v === "week" ? "week" : "home", section: "all" };
           if (v === "week") S.weekOff = 0;
-          navSheet.setAttribute("aria-hidden", "true");
+          closeSheet("navSheet");
           renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -750,9 +852,8 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      ["taskSheet", "syncSheet", "setSheet", "navSheet"].forEach(function (id) {
-        var el = $(id);
-        if (el) el.setAttribute("aria-hidden", "true");
+      ["taskSheet", "syncSheet", "setSheet", "navSheet", "installSheet"].forEach(function (id) {
+        if ($(id)) closeSheet(id);
       });
     });
 
@@ -780,6 +881,19 @@
     var wp = $("wkPrev"), wn = $("wkNext");
     if (wp) wp.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) - 1; renderAll(); });
     if (wn) wn.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) + 1; renderAll(); });
+    var rs = $("remSec");
+    if (rs) rs.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-rem]") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-id");
+      var t = S.tasks.filter(function (x) { return x.id === id; })[0];
+      if (!t) return;
+      if (b.getAttribute("data-rem") === "done") { setStatus(id, "done"); return; }
+      var muted = lsGet("mf.muted", {});
+      muted[id] = t.due;
+      lsSet("mf.muted", muted);
+      renderAll();
+    });
     var wl = $("weekList");
     if (wl) wl.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-wid]") : null;
@@ -890,6 +1004,7 @@
   function boot() {
     bind();
     watchUpdate();
+    watchViewport();
     if (root.MFTheme && root.MFTheme.pull) root.MFTheme.pull();
     refresh();
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });

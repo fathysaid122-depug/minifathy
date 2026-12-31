@@ -36,10 +36,12 @@
   html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink); }
   body{
     font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
-    line-height:1.6; padding-bottom:26px;
+    line-height:1.6; min-height:100dvh;
+    padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));
   }
+  body.locked{ position:fixed; inset:0; width:100%; overflow:hidden; }
   .wrap{ max-width:640px; margin:0 auto; padding:0 14px; }
-  header{ position:sticky; top:0; z-index:5; background:var(--bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  header{ position:sticky; top:0; z-index:5; padding-top:env(safe-area-inset-top,0px); background:var(--bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
   header .wrap{ display:flex; align-items:center; gap:9px; height:52px; }
   .avatar{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
   h1{ font-size:calc(15px * var(--fscale)); margin:0; font-weight:700; letter-spacing:-.2px; }
@@ -138,7 +140,7 @@
   .state{ margin:14px 0 0; padding:12px 14px; border-radius:var(--r); background:var(--panel); border:1px dashed var(--line); font-size:calc(14px * var(--fscale)); color:var(--soft); }
 
   /* شيت المزامنة والمهمة */
-  .sheet{ position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; z-index:20; align-items:flex-end; }
+  .sheet{ position:fixed; inset:0; height:var(--vvh,100dvh); background:rgba(0,0,0,.55); display:none; z-index:20; align-items:flex-end; }
   .sheet[aria-hidden="false"]{ display:flex; }
   .sheetbox{
     width:100%; max-width:640px; margin:0 auto; background:var(--panel); border-radius:18px 18px 0 0;
@@ -149,6 +151,7 @@
   .x{ background:none; border:0; color:var(--soft); font:inherit; font-size:calc(14px * var(--fscale)); cursor:pointer; }
   .fld{ display:block; margin-bottom:9px; }
   .fld span{ display:block; font-size:calc(14px * var(--fscale)); color:var(--dim); margin-bottom:3px; }
+  .fld input[type="date"], .fld input[type="time"]{ min-height:44px; }
   .fld input, .fld textarea, .fld select{
     width:100%; font:inherit; font-size:calc(14px * var(--fscale)); padding:8px 11px; border-radius:9px;
     border:1px solid var(--line); background:var(--panel2); color:var(--ink);
@@ -203,6 +206,12 @@
   .weekbar .k{ font-weight:700; font-size:calc(14px * var(--fscale)); }
   .weekbar .n{ flex:1 1 auto; color:var(--dim); font-size:var(--fs-s); }
   .weekbar .a{ color:var(--accent); font-size:var(--fs-s); font-weight:700; }
+  .rem{ display:flex; align-items:center; gap:var(--sp2); background:var(--panel); border:1px solid var(--line);
+    border-inline-start:3px solid var(--warn); border-radius:var(--r-sm); padding:9px 11px; margin-bottom:6px; }
+  .rem .rt{ flex:1 1 auto; min-width:0; font-size:calc(14px * var(--fscale)); font-weight:600; }
+  .rem .rw{ flex:0 0 auto; font-size:12.5px; color:var(--warn); font-weight:700; }
+  .rem button{ flex:0 0 auto; font:inherit; font-size:12.5px; min-height:36px; padding:0 10px; border-radius:8px;
+    border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
   .weeknav{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp2); margin:0 0 12px; }
   .weeknav .r{ font-size:13.5px; font-weight:700; text-align:center; flex:1 1 auto; }
   .wday{ margin-bottom:var(--sp5); }
@@ -287,7 +296,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=122"></script>
+<script src="theme.js?v=123"></script>
 </head>
 <body>
 
@@ -313,6 +322,7 @@
     </div>
     <div id="cardsGrid" class="cards"></div>
     <div id="weekEntry"></div>
+    <div id="remSec"></div>
   </section>
 
   <section id="weekView" hidden>
@@ -406,11 +416,19 @@
 </div>
 
 
+<div class="sheet" id="installSheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead"><span>ثبّت على الشاشة</span><button class="x" id="installClose" type="button">تم</button></div>
+    <p class="note" id="installSteps"></p>
+  </div>
+</div>
+
 <div class="sheet" id="navSheet" aria-hidden="true">
   <div class="sheetbox">
     <div class="sheethead"><span>أقسام الموقع</span><button class="x" id="navClose" type="button">تم</button></div>
     <button class="navrow" type="button" data-nav="home">المهام</button>
     <button class="navrow" type="button" data-nav="week">الأسبوع</button>
+    <button class="navrow" type="button" id="installBtn">ثبّت على الشاشة</button>
     <button class="navrow" type="button" data-nav="agents">الوكلاء</button>
     <a class="navrow" href="maktaba/index.html">المكتبة</a>
     <a class="navrow" href="designs/index.html">التصاميم</a>
@@ -420,8 +438,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=122"></script>
-<script src="minifathy-cloud.js?v=122"></script>
-<script src="dashboard.js?v=122"></script>
+<script src="tz.js?v=123"></script>
+<script src="minifathy-cloud.js?v=123"></script>
+<script src="dashboard.js?v=123"></script>
 </body>
 </html>
