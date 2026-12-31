@@ -164,6 +164,7 @@
   @media (min-width:900px){ .board{ grid-template-columns:1fr; } }
   @media (max-width:899px){ .board{ grid-template-columns:1fr; } }
   .cards{ margin-top:12px; }
+  .hcol{ display:contents; }
   .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
   .gauge{ width:100%; max-width:210px; display:block; margin:0 auto; }
   .gnum{ margin-top:-52px; display:flex; align-items:baseline; justify-content:center; gap:5px; }
@@ -334,11 +335,10 @@
   @media (min-width:1080px){
     main.wrap{ max-width:1180px; }
     header .wrap{ max-width:1180px; }
-    #homeView:not([hidden]){ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:16px; align-items:start; }
-    #homeView > #widgetCard, #homeView > #timerCard, #homeView > .board,
-    #homeView > #weekEntry, #homeView > #quickAddHome{ grid-column:1; }
-    #homeView > .board{ margin-top:0; }
-    #homeView > #cardsGrid{ grid-column:2; grid-row:1 / span 5; margin-top:0; grid-template-columns:1fr; align-content:start; }
+    #homeView:not([hidden]){ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:18px; align-items:start; }
+    #homeView .hcol{ display:block; min-width:0; }
+    #homeView .hmain > .board{ margin-top:0; }
+    #homeView .hside #cardsGrid{ margin-top:0; grid-template-columns:1fr; }
   }
   @media (min-width:900px){
     main.wrap{ max-width:960px; }
@@ -364,7 +364,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=133"></script>
+<script src="theme.js?v=134"></script>
 </head>
 <body>
 
@@ -383,14 +383,18 @@
   <div id="stateBox"></div>
 
   <section id="homeView" hidden>
-    <div id="widgetCard"></div>
-    <div id="timerCard"></div>
-    <div class="board">
-      <div id="boss"></div>
+    <div class="hcol hmain">
+      <div id="widgetCard"></div>
+      <div id="timerCard"></div>
+      <div class="board">
+        <div id="boss"></div>
+      </div>
+      <div id="weekEntry"></div>
+      <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
     </div>
-    <div id="weekEntry"></div>
-    <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
-    <div id="cardsGrid" class="cards"></div>
+    <div class="hcol hside">
+      <div id="cardsGrid" class="cards"></div>
+    </div>
   </section>
 
   <section id="notesView" hidden>
@@ -557,8 +561,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=133"></script>
-<script src="minifathy-cloud.js?v=133"></script>
-<script src="dashboard.js?v=133"></script>
+<script src="tz.js?v=134"></script>
+<script src="minifathy-cloud.js?v=134"></script>
+<script src="dashboard.js?v=134"></script>
 </body>
 </html>
