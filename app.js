@@ -1,12 +1,9 @@
-// app.js — ميني فتحي PWA
+// app.js — على مزاجك PWA
 // منطق خالص في الأول (بيتختبر في نود)، وبعده ربط الواجهة (بيشتغل في المتصفح بس).
 // مفيش أي مكتبة خارجية. كل حاجة محلية، والطلب الوحيد الممكن للشبكة هو الراوتر.
 
 (function (root) {
   "use strict";
-
-  // التوقيت: كل عرض وكتابة للوقت بتوقيت القاهرة عن طريق tz.js.
-  var TZ = root.MF_TZ || null;
 
   // ───────────────────────── ثوابت ─────────────────────────
 
@@ -62,7 +59,6 @@
 
   function formatClock(date) {
     if (!(date instanceof Date) || !isFinite(date.getTime())) return "—";
-    if (TZ) return TZ.clock(date.getTime());
     return two(date.getHours()) + ":" + two(date.getMinutes());
   }
 
@@ -86,7 +82,6 @@
 
   function isoLocal(date) {
     var d = date instanceof Date ? date : new Date();
-    if (TZ) return TZ.isoLocal(d.getTime());
     var off = -d.getTimezoneOffset();
     var sign = off >= 0 ? "+" : "-";
     var a = Math.abs(off);
@@ -538,113 +533,7 @@
     pushToRouter();
   }
 
-  // ── المخزن المشترك على GitHub (بديل الراوتر) ──
-
-  function cloudReady() {
-    try {
-      return !!(root.MFCloud && root.MFCloud.ready && root.MFCloud.ready());
-    } catch (e) {
-      return false;
-    }
-  }
-
-  async function pullFromCloud() {
-    var r;
-    try {
-      r = await root.MFCloud.get();
-    } catch (e) {
-      r = { ok: false, error: (e && e.message) || String(e) };
-    }
-    if (!r.ok) {
-      S.sync = { synced: false, blocked: "", at: Date.now(), detail: r.error || "المخزن مش رادّ" };
-      render();
-      renderRouterPanel();
-      return r;
-    }
-    var decision = { take: "local", reason: "مفيش ملف لسه" };
-    if (r.doc) {
-      decision = mergeRouter(S.state, r.doc);
-      if (decision.take === "remote") {
-        S.state = r.doc;
-        saveState(r.doc);
-        render();
-      }
-    }
-    S.sync = { synced: true, blocked: "", at: Date.now(), detail: formatClock(new Date()) };
-    render();
-    renderRouterPanel();
-    return { ok: true, decision: decision };
-  }
-
-  async function pushToCloud() {
-    if (!S.state || S.state.__broken) return { ok: false, error: "مفيش حالة" };
-    var w;
-    try {
-      w = await root.MFCloud.put(S.state);
-      if (!w.ok && w.conflict) {
-        var again = await root.MFCloud.get();
-        if (again.ok) w = await root.MFCloud.put(S.state);
-      }
-    } catch (e) {
-      w = { ok: false, error: (e && e.message) || String(e) };
-    }
-    S.sync = { synced: !!w.ok, blocked: "", at: Date.now(), detail: w.ok ? formatClock(new Date()) : (w.error || "") };
-    render();
-    renderRouterPanel();
-    return w;
-  }
-
-  function cloudPanelText() {
-    if (!root.MFCloud) return "ملف المخزن مش محمّل";
-    var c = root.MFCloud.cfg();
-    if (!c.token) return "لسه مفيش توكن";
-    if (!c.repo) return "لسه مفيش ريبو";
-    return "متظبط على " + c.repo;
-  }
-
-  function bindCloud() {
-    var tok = $("cloudToken");
-    var rep = $("cloudRepo");
-    var save = $("cloudSave");
-    var state = $("cloudState");
-    if (state) state.textContent = cloudPanelText();
-    if (root.MFCloud) {
-      if (tok) tok.value = root.MFCloud.cfg().token;
-      if (rep) rep.value = root.MFCloud.cfg().repo;
-    }
-    if (!save) return;
-    save.addEventListener("click", async function () {
-      if (!root.MFCloud) {
-        toast("ملف المخزن مش محمّل");
-        return;
-      }
-      root.MFCloud.save({ token: tok ? tok.value : "", repo: rep ? rep.value : "" });
-      if (!root.MFCloud.ready()) {
-        if (state) state.textContent = "ناقص التوكن أو الريبو";
-        toast("ناقص التوكن أو الريبو");
-        return;
-      }
-      if (state) state.textContent = "بنجرّب...";
-      save.disabled = true;
-      var t = await root.MFCloud.selftest();
-      save.disabled = false;
-      if (t.ok) {
-        if (state) state.textContent = "الاختبار نجح — كتبنا وقرينا ومسحنا";
-        toast("المخزن شغال");
-        pullFromCloud();
-      } else {
-        if (state) state.textContent = "الاختبار فشل · " + (t.error || "مش عارف السبب");
-        toast("الاختبار فشل");
-      }
-    });
-  }
-
   function routerPanelText() {
-    if (cloudReady()) {
-      if (S.sync.synced) return "متزامن مع GitHub · " + (S.sync.detail || "آخر تزامن دلوقتي");
-      if (S.sync.detail) return "المخزن مش رادّ · " + S.sync.detail;
-      return "المخزن متظبط — لسه مجرّبناش";
-    }
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) return blocked;
     if (S.sync.synced) return "متزامن مع الراوتر · " + (S.sync.detail || "آخر تزامن دلوقتي");
@@ -658,7 +547,6 @@
   }
 
   async function pullFromRouter() {
-    if (cloudReady()) return pullFromCloud();
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) {
       S.sync = { synced: false, blocked: blocked, at: Date.now(), detail: "" };
@@ -694,7 +582,6 @@
   }
 
   async function pushToRouter() {
-    if (cloudReady()) return pushToCloud();
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked || !S.state || S.state.__broken) return { ok: false, error: blocked || "مفيش حالة" };
     try {
@@ -775,7 +662,6 @@
   }
 
   function bind() {
-    bindCloud();
     document.addEventListener("click", function (ev) {
       var t = ev.target;
       var cell = t && t.closest ? t.closest(".cell") : null;
@@ -892,8 +778,6 @@
   MF.pickPose = pickPose;
   MF.saveLine = saveLine;
   MF.pullFromRouter = pullFromRouter;
-  MF.pullFromCloud = pullFromCloud;
-  MF.pushToCloud = pushToCloud;
   MF.pushToRouter = pushToRouter;
   MF.isStandalone = isStandalone;
   MF.isIOS = isIOS;

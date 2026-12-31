@@ -1,16 +1,13 @@
-// sw.js — service worker لميني فتحي
+// sw.js — service worker لعلى مزاجك
 // offline-first: الملفات الأساسية تتخزن في الأول، وصور الوضعيات تتخزن من poses.json.
 // أي طلب مش من نفس الأصل (زي الراوتر على الشبكة المحلية) مش بيتلمس خالص.
 
-var VERSION = "mf-v6";
+var VERSION = "mf-v3";
 var SHELL = [
   "./",
   "index.html",
   "app.css",
-  "tz.js",
-  "minifathy-cloud.js",
   "app.js",
-  "tasks.js",
   "manifest.json",
   "config.json",
   "poses/poses.json",
