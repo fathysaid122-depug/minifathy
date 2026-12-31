@@ -1,6 +1,7 @@
 {
+  "_help": "حط IP اللابتوب في host (بيظهر أول ما تشغّل backend/server.py) والبورت 8787. سيب host فاضي لو مش عايز تزامن.",
   "host": "",
-  "port": 0,
+  "port": 8787,
   "path": "/state",
   "timeout_ms": 4000
 }
