@@ -177,6 +177,8 @@
     header .wrap{ max-width:1200px; }
     .cols{ display:grid; grid-template-columns:minmax(0,1fr) 392px; gap:26px; align-items:start; }
     .col{ display:flex; flex-direction:column; min-width:0; gap:0; }
+    .cols.solo{ grid-template-columns:minmax(0,720px); justify-content:center; }
+    .cols.solo .boss{ max-width:none; }
     .col.main{ order:1; }
     .col.side{ order:2; }
     .boss{ max-width:none; }
@@ -194,7 +196,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=60"></script>
+<script src="theme.js?v=62"></script>
 </head>
 <body>
 
@@ -293,7 +295,7 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=60"></script>
-<script src="dashboard.js?v=60"></script>
+<script src="minifathy-cloud.js?v=62"></script>
+<script src="dashboard.js?v=62"></script>
 </body>
 </html>

@@ -347,6 +347,8 @@
     } else {
       box.innerHTML = "";
     }
+    var cols = document.querySelector(".cols");
+    if (cols) cols.classList.toggle("solo", k !== "ok");
     var b1 = $("fixToken");
     if (b1) b1.addEventListener("click", function () { openSheet("syncSheet"); });
     var b2 = $("retryNet");
