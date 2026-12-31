@@ -158,7 +158,11 @@
     var box = $("boss");
     if (!box) return;
     var b = bossBlock(now);
-    if (!b) { box.innerHTML = ""; return; }
+    if (!b) {
+      box.innerHTML = '<div class="boss"><span class="k">دلوقتي</span><p class="t">مفيش حاجة مطلوبة منك</p>' +
+        '<p class="why">ضيف مهمة وأنا أقولك الأهم فيها.</p></div>';
+      return;
+    }
     box.innerHTML = '<div class="boss"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + "</p>" +
       '<p class="why">' + esc(b.why) + "</p>" +
       (b.task && b.task.status !== "done" ? '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button></div>' : "") +
