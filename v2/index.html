@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ميني فتحي — حيوي</title>
+<style>
+  :root{--status:#34C759;--ink:#08110B;--paper:#F3FFF6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:-apple-system,"SF Arabic",system-ui,sans-serif;color:#fff;
+    background:var(--status);
+    background-image:
+      radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgba(0,0,0,.35), transparent 65%);
+    background-attachment:fixed;
+    transition:background-color .5s ease;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  body.locked{overflow:hidden}
+  .app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:560px;margin:0 auto;padding:0 20px;position:relative;overflow:hidden}
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+  .b1{width:60vw;height:60vw;left:-10vw;top:-10vh;background:rgba(255,255,255,.45);animation:float1 18s ease-in-out infinite}
+  .b2{width:50vw;height:50vw;right:-15vw;bottom:-10vh;background:rgba(0,0,0,.25);animation:float2 22s ease-in-out infinite}
+  @keyframes float1{50%{transform:translate(6vw,4vh) scale(1.1)}}
+  @keyframes float2{50%{transform:translate(-5vw,-4vh) scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 0;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.02em}
+  .brand span.dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.12)}}
+  .chip{font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+
+  .hero{display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1;padding:6px 0 0;min-height:0}
+  .hero img{width:min(96%,340px);height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(0,0,0,.38));animation:hover 6s ease-in-out infinite}
+  @keyframes hover{50%{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion:reduce){.hero img{animation:none}}
+  .hero img.is-missing{opacity:.35}
+
+  .meta{text-align:center;position:relative;z-index:2;padding:0 0 6px}
+  .word{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.2);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+  h1{font-size:38px;line-height:1.1;margin:14px 0 6px;font-weight:900;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.25)}
+  .line{font-size:14.5px;margin:0 auto;max-width:26ch;line-height:1.6;color:rgba(255,255,255,.92);font-weight:500}
+  .note{font-size:11.5px;margin:8px 0 0;color:#FFE9B8}
+  .time{font-size:11px;margin:12px 0 0;color:rgba(255,255,255,.7);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0 18px;position:relative;z-index:2}
+  .bar button{appearance:none;border:0;font-family:inherit;font-weight:800;font-size:14px;padding:16px;border-radius:18px;cursor:pointer;transition:transform .12s ease,background .2s}
+  .bar button:active{transform:scale(.97)}
+  .bar .primary{background:#fff;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+  .bar .ghost{background:rgba(0,0,0,.24);color:#fff;backdrop-filter:blur(10px)}
+
+  /* لوحة الوضعيات: ملء الشاشة بمربعات كبيرة */
+  .panel{position:fixed;inset:0;z-index:20;background:rgba(6,14,9,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .22s}
+  .panel.open{opacity:1;visibility:visible}
+  .sheet{position:absolute;inset:0;background:var(--ink);color:#fff;transform:translateY(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column}
+  .panel.open .sheet{transform:translateY(0)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 20px 12px;position:sticky;top:0;background:var(--ink);z-index:2}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800}
+  .sheet-head button{appearance:none;border:0;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .sheet-body{overflow:auto;padding:6px 16px calc(28px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pick-tile{appearance:none;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);border-radius:20px;padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;font-family:inherit;color:#fff;transition:transform .12s}
+  .pick-tile:active{transform:scale(.97)}
+  .pick-tile-img{display:block;height:132px;background:rgba(255,255,255,.04)}
+  .pick-tile-img img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+  .pick-tile-name{display:block;padding:10px 8px 12px;font-size:12.5px;font-weight:700}
+  .pick-tile-name small{display:block;font-size:10px;font-weight:500;opacity:.6;margin-top:2px}
+  .pick-empty{grid-column:1/-1;text-align:center;opacity:.6;padding:40px 0;font-size:13px}
+
+  .linebox{padding:8px 4px 0;grid-column:1/-1}
+  .linebox textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;color:#fff;font-family:inherit;font-size:15px;padding:14px;resize:none;line-height:1.6}
+  .linebox textarea:focus{outline:none;border-color:rgba(255,255,255,.4)}
+  .linebox button{margin-top:12px;width:100%;border:0;border-radius:16px;background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:15px;padding:16px;cursor:pointer}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#fff;color:var(--ink);font-weight:800;font-size:12.5px;padding:11px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:40;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* لابتوب: عمودين، الصورة جنب والتحكم جنب */
+  @media (min-width:900px){
+    .app{max-width:1240px;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "meta hero" "bar hero";column-gap:40px;padding:0 44px}
+    .top{grid-area:top;padding-top:24px}
+    .hero{grid-area:hero;align-items:flex-end;padding:0 0 10px}
+    .hero img{width:min(96%,500px)}
+    .meta{grid-area:meta;align-self:center;text-align:right;padding:0 0 8px}
+    .meta .word{margin-inline-start:0}
+    h1{font-size:60px}
+    .line{margin:0;max-width:30ch}
+    .bar{grid-area:bar;align-self:start;grid-template-columns:1fr 1fr;padding:6px 0 34px}
+    .sheet{inset:auto 0 0 0;height:86vh;border-radius:26px 26px 0 0}
+    .sheet-body{grid-template-columns:repeat(4,1fr)}
+    .pick-tile-img{height:150px}
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="dot"></span>ميني فتحي</div>
+    <span class="chip">محلي</span>
+  </header>
+
+  <section class="hero">
+    <img data-bind="pose" src="../poses/fallback.png" alt="ميني فتحي">
+  </section>
+
+  <section class="meta">
+    <span class="word"><span data-bind="statusWord">فاضي</span></span>
+    <h1 data-bind="label">مفيش حالة</h1>
+    <p class="line" data-bind="line">لسه مفيش حالة متكتوبة</p>
+    <p class="note" data-bind="note" hidden></p>
+    <p class="time" data-bind="time">—</p>
+  </section>
+
+  <nav class="bar">
+    <button type="button" class="primary" data-open="poses">غيّر الوضعية</button>
+    <button type="button" class="ghost" data-open="line">اكتب سطرك</button>
+  </nav>
+</div>
+
+<div class="panel" data-panel="poses">
+  <div class="sheet">
+    <div class="sheet-head"><h2>اختار وضعيتك</h2><button type="button" data-close>تم</button></div>
+    <div class="sheet-body" data-picker-list data-mode="tiles"></div>
+  </div>
+</div>
+
+<div class="panel" data-panel="line">
+  <div class="sheet">
+    <div class="sheet-head"><h2>سطرك</h2><button type="button" data-close>إلغاء</button></div>
+    <div class="sheet-body">
+      <div class="linebox">
+        <textarea data-line-input rows="3" maxlength="60" placeholder="سطر واحد قصير…"></textarea>
+        <button type="button" data-save-line>احفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" data-toast></div>
+<script src="../designs.js"></script>
+</body>
+</html>
