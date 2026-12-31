@@ -187,7 +187,10 @@
     $("agentsCount").textContent = list.length + " وكيل";
     box.innerHTML = list.map(function (a) {
       var st = ST_LABEL[a.status] ? a.status : "unknown";
-      var what = a.doing || a.role || "";
+      var what = "";
+      if (st === "working") what = String(a.doing || "").replace(/^شغال على:\s*/, "");
+      else if (st === "unknown") what = "";
+      else what = String(a.role || a.doing || "");
       return '<div class="agent"><span class="dotst ' + st + '"></span>' +
         '<span class="n">' + esc(a.name || a.id) + "</span>" +
         '<span class="w">' + esc(what) + "</span></div>";
