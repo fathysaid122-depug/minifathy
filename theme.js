@@ -5,7 +5,7 @@
   var PAL = {
     clay: {
       name: "كريمي طيني",
-      light: { bg: "#f6f1e7", panel: "#fffdf8", panel2: "#efe7d8", line: "#ded3c0", ink: "#1c1a17", dim: "#6b6255", soft: "#423d34", accent: "#b4552d", warn: "#8a5a12", danger: "#a3342c" },
+      light: { bg: "#f6f1e7", panel: "#fffdf8", panel2: "#efe7d8", line: "#ded3c0", ink: "#1c1a17", dim: "#6b6255", soft: "#423d34", accent: "#a94e28", warn: "#8a5a12", danger: "#a3342c" },
       dark:  { bg: "#17140f", panel: "#1f1b15", panel2: "#14110c", line: "#3a3226", ink: "#f2ece0", dim: "#a89e8c", soft: "#d8cfbe", accent: "#e08a55", warn: "#e0a94a", danger: "#ef7b6b" }
     },
     slate: {
