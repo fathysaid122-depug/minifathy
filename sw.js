@@ -2,21 +2,15 @@
 // offline-first: الملفات الأساسية تتخزن في الأول، وصور الوضعيات تتخزن من poses.json.
 // أي طلب مش من نفس الأصل (زي اللابتوب على الشبكة المحلية) مش بيتلمس خالص.
 
-var VERSION = "mf-v14";
+var VERSION = "mf-v15";
 var SHELL = [
   "./",
   "index.html",
-  "app.css",
-  "tz.js",
-  "minifathy-cloud.js",
-  "app.js",
-  "tasks.js",
   "dashboard.js",
+  "minifathy-cloud.js",
   "manifest.json",
-  "config.json",
   "maktaba/index.html",
   "designs/index.html",
-  "poses/poses.json",
   "icons/icon-96.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -42,20 +36,6 @@ self.addEventListener("install", function (event) {
           return cache.add(new Request(url, { cache: "reload" })).catch(function () {});
         })
       );
-      // صور الوضعيات: من poses.json
-      try {
-        var res = await fetch("poses/poses.json", { cache: "reload" });
-        var data = await res.json();
-        var list = (data && data.poses) || [];
-        await Promise.all(
-          list.map(function (p) {
-            return cache.add(new Request("poses/" + p.file, { cache: "reload" })).catch(function () {});
-          })
-        );
-        await cache.add(new Request("poses/fallback.png", { cache: "reload" })).catch(function () {});
-      } catch (e) {
-        // مفيش نت وقت التثبيت؟ اللي اتخزن كفاية، والباقي هيتخزن أول ما يفتح.
-      }
       self.skipWaiting();
     })()
   );

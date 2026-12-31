@@ -1,21 +1,22 @@
-/* على مزاجك — لوحة الوكلاء
-   بتقرا agents.json من المخزن المشترك على GitHub. مفيش بيانات وهمية:
-   أي حاجة مش في الملف بتتكتب «مفيش بيانات»، وأي وكيل مش عارفين حالته بيتكتب «مش معروف». */
+/* على مزاجك — لوحة واحدة: الوكلاء · المهام · الأسبوع · القواعد
+   كل البيانات من مخزن GitHub: agents.json و tasks.json. مفيش بيانات وهمية. */
 
 (function (root) {
   "use strict";
 
-  var FILE = "agents.json";
-  var GATE = [
-    ["rules", "القواعد"], ["skills", "المهارات"], ["design", "الديزاين"],
-    ["persona", "الشخصية"], ["library", "المكتبة"], ["plan", "الخطة"]
-  ];
-  var LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
-  var SCLASS = { working: "s-working", idle: "s-idle", blocked: "s-needs", done: "s-done" };
-  var ICLASS = { working: "working", idle: "idle", blocked: "needs", done: "done" };
-  var ORDER = { blocked: 0, idle: 1, working: 2, done: 3, unknown: 4 };
+  var AGENTS = "agents.json";
+  var TASKS = "tasks.json";
+  var GATE = [["rules", "القواعد"], ["skills", "المهارات"], ["design", "الديزاين"], ["persona", "الشخصية"], ["library", "المكتبة"], ["plan", "الخطة"]];
+  var ST_LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
+  var T_LABEL = { todo: "لسه", doing: "شغال", done: "خلص" };
 
-  function el(id) { return document.getElementById(id); }
+  var S = {
+    agents: null, rules: [], reminders: [], files: [],
+    tasks: [], taskSha: null, agentsSha: null,
+    filter: "all", q: "", editing: null, loading: true, error: ""
+  };
+
+  function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s === null || s === undefined ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -24,229 +25,494 @@
   function cfg() { try { return root.MFCloud ? root.MFCloud.cfg() : null; } catch (e) { return null; } }
   function ready() { try { return !!(root.MFCloud && root.MFCloud.ready()); } catch (e) { return false; } }
 
+  function nowMs() { return Date.now(); }
   function clock(ts) {
     if (!ts) return "";
     var d = new Date(ts);
     if (isNaN(d.getTime())) return "";
-    try { if (root.MF_TZ && root.MF_TZ.clock) return root.MF_TZ.clock(d.getTime()); } catch (e) {}
     try { return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
   }
-  function rel(ts, now) {
-    if (!ts) return "";
-    var d = new Date(ts);
-    if (isNaN(d.getTime())) return "";
-    var m = Math.round(Math.abs(d.getTime() - now) / 60000);
-    var t = m < 1 ? "دلوقتي" : m < 60 ? m + " دقيقة" : m < 1440 ? Math.round(m / 60) + " ساعة" : Math.round(m / 1440) + " يوم";
-    return d.getTime() <= now ? "فات " + t : "بعد " + t;
+  function dayName(d) {
+    try { return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "short" }); } catch (e) { return d.toDateString(); }
+  }
+  function lateText(due, now) {
+    var m = Math.round((now - new Date(due).getTime()) / 60000);
+    if (m < 60) return "فات " + m + " دقيقة";
+    if (m < 1440) return "فات " + Math.round(m / 60) + " ساعة";
+    return "فات " + Math.round(m / 1440) + " يوم";
   }
 
-  function readAgents() {
+  function apiUrl(file) {
     var c = cfg();
-    if (!c) return Promise.resolve({ ok: false, state: "no-module" });
-    if (!ready()) return Promise.resolve({ ok: false, state: "no-config" });
-    var url = "https://api.github.com/repos/" + c.repo + "/contents/" + FILE +
-              "?ref=" + encodeURIComponent(c.branch) + "&t=" + Date.now();
-    return fetch(url, {
-      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + c.token },
-      cache: "no-store"
-    }).then(function (res) {
-      if (res.status === 404) return { ok: false, state: "empty" };
-      if (res.status === 401 || res.status === 403) return { ok: false, state: "auth", error: "التوكن مرفوض (" + res.status + ")" };
-      if (!res.ok) return { ok: false, state: "http", error: "رد " + res.status };
+    return "https://api.github.com/repos/" + c.repo + "/contents/" + file;
+  }
+  function headers() {
+    var c = cfg();
+    return { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + c.token };
+  }
+  function readJson(file) {
+    var c = cfg();
+    var url = apiUrl(file) + "?ref=" + encodeURIComponent(c.branch) + "&t=" + Date.now();
+    return fetch(url, { headers: headers(), cache: "no-store" }).then(function (res) {
+      if (res.status === 404) return { ok: true, doc: null, sha: null };
+      if (res.status === 401 || res.status === 403) return { ok: false, error: "auth" };
+      if (!res.ok) return { ok: false, error: "http " + res.status };
       return res.json().then(function (j) {
-        try { return { ok: true, doc: JSON.parse(root.MFCloud.b64dec(j.content)) }; }
-        catch (e) { return { ok: false, state: "bad", error: "الملف مش JSON سليم" }; }
+        try { return { ok: true, doc: JSON.parse(root.MFCloud.b64dec(j.content)), sha: j.sha }; }
+        catch (e) { return { ok: false, error: "bad" }; }
       });
-    }).catch(function (e) {
-      return { ok: false, state: "net", error: (e && e.message) || String(e) };
+    }).catch(function () { return { ok: false, error: "net" }; });
+  }
+  function writeJson(file, doc, sha, message) {
+    var c = cfg();
+    var body = { message: message, content: root.MFCloud.b64enc(JSON.stringify(doc)), branch: c.branch };
+    if (sha) body.sha = sha;
+    return fetch(apiUrl(file), {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, headers()),
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) return { ok: false, status: res.status };
+      return res.json().then(function (j) { return { ok: true, sha: (j.content || {}).sha || null }; });
+    }).catch(function () { return { ok: false, status: 0 }; });
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+
+  /* ── المهام ── */
+  function normTask(t) {
+    return {
+      id: t.id || ("t" + Math.random().toString(36).slice(2, 9)),
+      title: String(t.title || "").trim(),
+      owner: String(t.owner || "").trim(),
+      due: t.due || "",
+      status: T_LABEL[t.status] ? t.status : "todo",
+      note: String(t.note || ""),
+      updated_at: t.updated_at || new Date().toISOString()
+    };
+  }
+  function isLate(t, now) { return t.due && t.status !== "done" && new Date(t.due).getTime() < now; }
+  function sortTasks(list, now) {
+    var rank = function (t) { return isLate(t, now) ? 0 : t.status === "doing" ? 1 : t.status === "todo" ? 2 : 3; };
+    return list.slice().sort(function (a, b) {
+      var r = rank(a) - rank(b);
+      if (r) return r;
+      var da = a.due ? new Date(a.due).getTime() : 9e15;
+      var db = b.due ? new Date(b.due).getTime() : 9e15;
+      return da - db;
     });
   }
 
-  function summary(html) {
-    var box = el("dashState");
-    if (box) box.innerHTML = html || "";
-  }
-  function showBody(on) {
-    ["chips", "queue", "secTasks", "secReminders", "secRules"].forEach(function (id) {
-      var n = el(id);
-      if (n) n.style.display = on ? "" : "none";
-    });
-  }
-
-  function gateLine(agent, files) {
-    var permits = {};
-    (agent.permits || []).forEach(function (p) { if (p && p.path) permits[p.path] = p.hash || ""; });
-    if (!Object.keys(permits).length) return null;
-    var byPath = {};
-    (files || []).forEach(function (f) { if (f && f.path) byPath[f.path] = f.hash || ""; });
-    var ok = 0, missing = [];
-    GATE.forEach(function (g) {
-      var need = permits[g[0]];
-      if (need === undefined) { missing.push(g[1]); return; }
-      if (byPath[g[0]] !== undefined && byPath[g[0]] === need) ok++;
-      else missing.push(g[1]);
-    });
-    return { ok: ok, total: GATE.length, missing: missing };
+  var saveTimer = null;
+  function saveTasks(message) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      if (!ready()) return;
+      var doc = { tasks: S.tasks, updated_at: new Date().toISOString() };
+      writeJson(TASKS, doc, S.taskSha, message || "مهام: تحديث").then(function (r) {
+        if (r.ok) { S.taskSha = r.sha; }
+        else if (r.status === 409) { toast("حد كتب قبلك — بنعيد"); refresh(); }
+        else { toast("المزامنة فشلت"); }
+      });
+    }, 700);
   }
 
-  function rowHTML(a, files) {
-    var st = a.status && LABEL[a.status] ? a.status : "unknown";
-    var g = gateLine(a, files);
-    var gate = g
-      ? '<p class="gate' + (g.ok < g.total ? " bad" : "") + '">البوابة ' + g.ok + " من " + g.total +
-        (g.missing.length ? " · ناقصه " + esc(g.missing.join("، ")) : "") + "</p>"
-      : "";
-    var rep = a.last_report
-      ? "آخر تقرير" + (a.last_report_at ? " · " + esc(clock(a.last_report_at)) : "") + ": " + esc(a.last_report)
-      : "آخر تقرير: لسه";
-    return '<li class="item ' + (ICLASS[st] || "unknown") + '" data-state="' + st + '">' +
-      '<div class="row2">' +
-        '<span class="who"><b>' + esc(a.name || a.id || "وكيل") + "</b>" +
-          (a.role ? "<span>" + esc(a.role) + "</span>" : "") + "</span>" +
-        '<span class="state ' + (SCLASS[st] || "s-unknown") + '">' + (LABEL[st] || "مش معروف") + "</span>" +
-      "</div>" +
-      '<div class="body">' +
-        (a.doing ? '<p class="doing">' + esc(a.doing) + "</p>" : "") +
-        '<p class="rep2">' + rep + "</p>" +
-        gate +
-      "</div></li>";
+  /* ── المشرف: قرار واحد ── */
+  function bossBlock(now) {
+    var late = S.tasks.filter(function (t) { return isLate(t, now); });
+    if (late.length) {
+      var t = sortTasks(late, now)[0];
+      return {
+        k: "أهم حاجة دلوقتي",
+        t: t.title,
+        why: (t.owner ? t.owner + " · " : "") + lateText(t.due, now) + (late.length > 1 ? " · وفيه " + (late.length - 1) + " كمان متأخر" : ""),
+        task: t
+      };
+    }
+    var soon = sortTasks(S.tasks.filter(function (t) { return t.status !== "done" && t.due; }), now)[0];
+    if (soon) {
+      var d = new Date(soon.due);
+      var same = d.toDateString() === new Date(now).toDateString();
+      return {
+        k: "اللي جاي",
+        t: soon.title,
+        why: (soon.owner ? soon.owner + " · " : "") + (same ? "النهاردة " + clock(soon.due) : dayName(d) + " · " + clock(soon.due)),
+        task: soon
+      };
+    }
+    var todo = S.tasks.filter(function (t) { return t.status === "todo"; })[0];
+    if (todo) return { k: "مفيش ميعاد محدد", t: todo.title, why: todo.owner || "مهمة مفتوحة من غير ميعاد", task: todo };
+    var blocked = (S.agents || []).filter(function (a) { return a && a.status === "blocked"; })[0];
+    if (blocked) return { k: "وكيل واقف", t: blocked.name || blocked.id, why: blocked.doing || "محتاج قرار", task: null };
+    return null;
   }
 
-  var current = null;
-  var filter = "all";
-
-  function renderChips(agents) {
-    var box = el("chips");
+  function renderBoss(now) {
+    var box = $("boss");
     if (!box) return;
-    var present = {};
-    agents.forEach(function (a) { present[a.__st] = true; });
-    var order = ["blocked", "idle", "working", "done", "unknown"];
-    if (Object.keys(present).length < 2) { box.innerHTML = ""; return; }
-    var html = '<button class="chip" data-f="all" aria-pressed="' + (filter === "all") + '">الكل</button>';
-    order.forEach(function (k) {
-      if (!present[k]) return;
-      html += '<button class="chip" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + (LABEL[k] || "مش معروف") + "</button>";
+    var b = bossBlock(now);
+    if (!b) { box.innerHTML = ""; return; }
+    box.innerHTML = '<div class="boss"><span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + "</p>" +
+      '<p class="why">' + esc(b.why) + "</p>" +
+      (b.task && b.task.status !== "done" ? '<div class="act"><button class="btn pri" id="bossDone" type="button">علّم خلص</button></div>' : "") +
+      "</div>";
+    var d = $("bossDone");
+    if (d) d.addEventListener("click", function () { setStatus(b.task.id, "done"); });
+  }
+
+  /* ── الوكلاء ── */
+  function renderAgents() {
+    var sec = $("agentsSec"), box = $("agentsList");
+    if (!sec || !box) return;
+    var list = (S.agents || []).filter(function (a) { return a && typeof a === "object"; });
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var order = { blocked: 0, idle: 1, working: 2, done: 3 };
+    list.sort(function (x, y) {
+      var ox = order[x.status] === undefined ? 4 : order[x.status];
+      var oy = order[y.status] === undefined ? 4 : order[y.status];
+      return ox - oy;
     });
-    box.innerHTML = html;
-  }
-
-  function renderQueue() {
-    var q = el("queue");
-    if (!q || !current) return;
-    var agents = (current.agents || []).filter(function (a) { return a && typeof a === "object"; });
-    agents.forEach(function (a) { a.__st = a.status && LABEL[a.status] ? a.status : "unknown"; });
-    function ord(v) { var o = ORDER[v]; return o === undefined ? 4 : o; }
-    agents.sort(function (x, y) { return ord(x.__st) - ord(y.__st); });
-    renderChips(agents);
-    var list = filter === "all" ? agents : agents.filter(function (a) { return a.__st === filter; });
-    q.innerHTML = list.map(function (a) { return rowHTML(a, current.files); }).join("");
-  }
-
-  function renderSummary(agents) {
-    var c = { working: 0, idle: 0, blocked: 0, done: 0, unknown: 0 };
-    agents.forEach(function (a) { c[a.__st]++; });
-    var parts = [];
-    if (c.working) parts.push("<b>" + c.working + "</b> شغال");
-    if (c.blocked) parts.push("<b>" + c.blocked + "</b> متوقف");
-    if (c.idle) parts.push("<b>" + c.idle + "</b> واقف");
-    if (c.done) parts.push("<b>" + c.done + "</b> خلص");
-    if (c.unknown) parts.push("<b>" + c.unknown + "</b> مش معروف");
-    summary(parts.length ? parts.join(" · ") : "");
-  }
-
-  function renderReminders(doc, now) {
-    var box = el("remindersList");
-    if (!box) return;
-    var list = (doc.reminders || []).filter(function (r) { return r && r.text; });
-    if (!list.length) { box.innerHTML = '<div class="r"><span class="x">مفيش تذكيرات.</span></div>'; return; }
-    list.sort(function (a, b) {
-      var ta = a.at ? new Date(a.at).getTime() : 0, tb = b.at ? new Date(b.at).getTime() : 0;
-      return (isNaN(ta) ? 0 : ta) - (isNaN(tb) ? 0 : tb);
-    });
-    box.innerHTML = list.map(function (r) {
-      var late = r.at && new Date(r.at).getTime() < now && !r.done;
-      return '<div class="r' + (late ? " late" : "") + '">' +
-        (r.at ? '<span class="t">' + esc(clock(r.at)) + "</span>" : "") +
-        '<span class="x">' + esc(r.text) + "</span>" +
-        (r.at ? '<span class="t">' + esc(rel(r.at, now)) + "</span>" : "") + "</div>";
+    $("agentsCount").textContent = list.length + " وكيل";
+    box.innerHTML = list.map(function (a) {
+      var st = ST_LABEL[a.status] ? a.status : "unknown";
+      var what = a.doing || a.role || "";
+      return '<div class="agent"><span class="dotst ' + st + '"></span>' +
+        '<span class="n">' + esc(a.name || a.id) + "</span>" +
+        '<span class="w">' + esc(what) + "</span></div>";
     }).join("");
   }
 
-  function renderRules(doc) {
-    var box = el("rulesList");
-    if (!box) return;
-    var list = (doc.rules || []).map(function (r) { return typeof r === "string" ? r : (r && r.text) || ""; }).filter(Boolean);
-    box.innerHTML = list.length
-      ? list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("")
-      : '<li style="color:var(--dim)">مفيش قواعد مكتوبة.</li>';
+  /* ── المهام ── */
+  function renderTasks(now) {
+    var sec = $("tasksSec"), box = $("taskList");
+    if (!sec || !box) return;
+    sec.hidden = false;
+    var open = S.tasks.filter(function (t) { return t.status !== "done"; }).length;
+    $("tasksCount").textContent = open ? open + " مفتوحة" : "مفيش مفتوح";
+
+    var counts = { all: S.tasks.length, todo: 0, doing: 0, done: 0, late: 0 };
+    S.tasks.forEach(function (t) {
+      counts[t.status] = (counts[t.status] || 0) + 1;
+      if (isLate(t, now)) counts.late++;
+    });
+    var chips = [["all", "الكل"], ["late", "متأخر"], ["todo", "لسه"], ["doing", "شغال"], ["done", "خلص"]]
+      .filter(function (c) { return counts[c[0]] > 0 || c[0] === "all"; });
+    if (chips.length > 2) {
+      $("filters").innerHTML = chips.map(function (c) {
+        return '<button class="fchip" data-f="' + c[0] + '" aria-pressed="' + (S.filter === c[0]) + '">' + c[1] + " " + counts[c[0]] + "</button>";
+      }).join("");
+    } else {
+      $("filters").innerHTML = "";
+    }
+
+    var list = sortTasks(S.tasks, now);
+    if (S.filter === "late") list = list.filter(function (t) { return isLate(t, now); });
+    else if (S.filter !== "all") list = list.filter(function (t) { return t.status === S.filter; });
+    if (S.q) {
+      var q = S.q.toLowerCase();
+      list = list.filter(function (t) {
+        return (t.title + " " + t.owner + " " + t.note).toLowerCase().indexOf(q) >= 0;
+      });
+    }
+
+    if (!S.tasks.length) {
+      box.innerHTML = '<p class="empty">مفيش مهام لسه. دوس «+ مهمة».</p>';
+      return;
+    }
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">' + (S.q ? "مفيش مهمة بالبحث ده." : "مفيش مهام في الفلتر ده.") + "</p>";
+      return;
+    }
+    box.innerHTML = list.map(function (t) {
+      var late = isLate(t, now);
+      var meta = [];
+      if (t.owner) meta.push(esc(t.owner));
+      if (t.due) {
+        var d = new Date(t.due);
+        var same = d.toDateString() === new Date(now).toDateString();
+        meta.push((same ? "النهاردة " : dayName(d) + " ") + clock(t.due));
+      }
+      if (late) meta.push('<span class="lt">' + lateText(t.due, now) + "</span>");
+      if (t.status === "doing") meta.push("شغال");
+      return '<div class="task ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" data-id="' + esc(t.id) + '">' +
+        '<button class="chk" type="button" aria-label="خلص" data-act="toggle">' + (t.status === "done" ? "✓" : "") + "</button>" +
+        '<div class="mid" data-act="edit"><p class="ti">' + esc(t.title) + "</p>" +
+        (meta.length ? '<p class="meta">' + meta.join(" · ") + "</p>" : "") + "</div>" +
+        '<button class="x" type="button" aria-label="امسح" data-act="del">✕</button></div>';
+    }).join("");
   }
 
-  function refresh() {
-    var c = cfg();
-    if (!c || !ready()) {
-      showBody(false);
-      summary('محتاج توكن المخزن عشان يقرا الحالة. <button class="go" id="dashOpenSync" type="button">المزامنة</button>');
-      var b = el("dashOpenSync");
-      if (b) b.addEventListener("click", function () { var t = el("btnRouter"); if (t) t.click(); });
-      return Promise.resolve();
+  /* ── الأسبوع ── */
+  function renderCalendar(now) {
+    var sec = $("calSec"), box = $("calList");
+    if (!sec || !box) return;
+    var start = new Date(now);
+    start.setHours(0, 0, 0, 0);
+    var end = start.getTime() + 7 * 864e5;
+    var days = {};
+    S.tasks.forEach(function (t) {
+      if (!t.due || t.status === "done") return;
+      var d = new Date(t.due).getTime();
+      if (isNaN(d) || d < start.getTime() || d >= end) return;
+      var key = new Date(t.due).toDateString();
+      (days[key] = days[key] || []).push(t);
+    });
+    var keys = Object.keys(days);
+    if (!keys.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    $("calCount").textContent = keys.length + " يوم فيه حاجة";
+    keys.sort(function (a, b) { return new Date(a) - new Date(b); });
+    box.innerHTML = keys.map(function (k) {
+      var items = days[k].sort(function (a, b) { return new Date(a.due) - new Date(b.due); });
+      return '<div class="day"><div class="d">' + esc(dayName(new Date(k))) + "</div>" +
+        items.map(function (t) {
+          return '<div class="ev"><span class="h">' + esc(clock(t.due)) + "</span><span>" + esc(t.title) + "</span></div>";
+        }).join("") + "</div>";
+    }).join("");
+  }
+
+  function renderRules() {
+    var sec = $("rulesSec"), box = $("rulesList");
+    if (!sec || !box) return;
+    if (!S.rules.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    box.innerHTML = S.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+  }
+
+  function renderState() {
+    var box = $("stateBox");
+    if (!box) return;
+    if (!ready()) {
+      box.innerHTML = '<div class="state">محتاج توكن المخزن عشان يقرا بياناتك. <button class="btn" id="openSync" type="button">افتح المزامنة</button></div>';
+      var b = $("openSync");
+      if (b) b.addEventListener("click", function () { openSheet("syncSheet"); });
+      return;
     }
-    summary("بقرا…");
-    return readAgents().then(function (r) {
-      if (!r.ok) {
-        showBody(false);
-        if (r.state === "empty") summary("لسه مفيش بيانات. أول ما الوكلاء يكتبوا حالتهم هتظهر هنا.");
-        else if (r.state === "auth") summary("التوكن مرفوض — حدّثه من المزامنة.");
-        else if (r.state === "net") summary("مش قادر أوصل للمخزن. اتأكد من النت.");
-        else summary("مش قادر أقرا الملف.");
-        return;
+    if (S.loading) { box.innerHTML = '<div class="state">بقرا…</div>'; return; }
+    if (S.error === "auth") { box.innerHTML = '<div class="state">التوكن مرفوض. حدّثه من المزامنة.</div>'; return; }
+    if (S.error === "net") { box.innerHTML = '<div class="state">مش قادر أوصل للمخزن. اتأكد من النت.</div>'; return; }
+    if (S.error) { box.innerHTML = '<div class="state">مش قادر أقرا البيانات.</div>'; return; }
+    if (!S.agents && !S.tasks.length) {
+      box.innerHTML = '<div class="state">لسه مفيش بيانات في المخزن.</div>';
+      return;
+    }
+    box.innerHTML = "";
+  }
+
+  function renderAll() {
+    var now = nowMs();
+    renderState();
+    renderBoss(now);
+    renderAgents();
+    renderTasks(now);
+    renderCalendar(now);
+    renderRules();
+  }
+
+  /* ── تحميل ── */
+  function refresh() {
+    if (!ready()) { S.loading = false; renderAll(); return Promise.resolve(); }
+    S.loading = true; renderAll();
+    return Promise.all([readJson(AGENTS), readJson(TASKS)]).then(function (res) {
+      var a = res[0], t = res[1];
+      S.loading = false;
+      S.error = a.ok && t.ok ? "" : (!a.ok ? a.error : t.error);
+      if (a.ok) {
+        var d = a.doc || {};
+        S.agents = Array.isArray(d.agents) ? d.agents : [];
+        S.rules = (d.rules || []).map(function (r) { return typeof r === "string" ? r : (r && r.text) || ""; }).filter(Boolean);
+        S.files = d.files || [];
+        S.agentsSha = a.sha;
       }
-      var doc = r.doc || {};
-      current = doc;
-      var now = Date.now();
-      var agents = (doc.agents || []).filter(function (a) { return a && typeof a === "object"; });
-      if (!agents.length) {
-        showBody(false);
-        summary("لسه مفيش بيانات. الملف موجود بس فيه صفر وكلاء.");
-        renderReminders(doc, now);
-        renderRules(doc);
-        return;
+      if (t.ok) {
+        var td = t.doc || {};
+        S.tasks = (Array.isArray(td.tasks) ? td.tasks : []).map(normTask);
+        S.taskSha = t.sha;
       }
-      showBody(true);
-      renderQueue();
-      var list = (doc.agents || []).filter(function (a) { return a && typeof a === "object"; });
-      list.forEach(function (a) { a.__st = a.status && LABEL[a.status] ? a.status : "unknown"; });
-      renderSummary(list);
-      renderReminders(doc, now);
-      renderRules(doc);
+      renderAll();
     });
   }
 
-  function syncTasks() {
-    var src = el("taskCount"), dst = el("taskCountView");
-    if (src && dst) dst.textContent = src.textContent || "0";
+  /* ── تعديل ── */
+  function setStatus(id, status) {
+    var t = S.tasks.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    t.status = status;
+    t.updated_at = new Date().toISOString();
+    saveTasks("مهام: " + (status === "done" ? "خلص " : "تحديث ") + t.title.slice(0, 40));
+    renderAll();
+  }
+  function removeTask(id) {
+    var t = S.tasks.filter(function (x) { return x.id === id; })[0];
+    S.tasks = S.tasks.filter(function (x) { return x.id !== id; });
+    saveTasks("مهام: مسح " + ((t && t.title) || "").slice(0, 40));
+    renderAll();
+    toast("اتمسحت");
   }
 
-  root.MFDash = { refresh: refresh, readAgents: readAgents };
+  function openSheet(id) {
+    var s = $(id);
+    if (!s) return;
+    s.setAttribute("aria-hidden", "false");
+  }
+  function closeSheet(id) {
+    var s = $(id);
+    if (s) s.setAttribute("aria-hidden", "true");
+  }
+
+  function openTask(t) {
+    S.editing = t || null;
+    $("taskTitleLabel").textContent = t ? "تعديل مهمة" : "مهمة جديدة";
+    $("tTitle").value = t ? t.title : "";
+    $("tOwner").value = t ? t.owner : "";
+    $("tDue").value = t && t.due ? t.due.slice(0, 16) : "";
+    $("tStatus").value = t ? t.status : "todo";
+    $("tNote").value = t ? t.note : "";
+    $("taskDel").hidden = !t;
+    $("taskNote2").textContent = "";
+    openSheet("taskSheet");
+    setTimeout(function () { $("tTitle").focus(); }, 100);
+  }
+
+  function saveTaskForm() {
+    var title = $("tTitle").value.trim();
+    if (!title) { $("taskNote2").textContent = "العنوان مطلوب."; $("taskNote2").className = "note bad"; return; }
+    var due = $("tDue").value ? new Date($("tDue").value).toISOString() : "";
+    var base = {
+      title: title,
+      owner: $("tOwner").value.trim(),
+      due: due,
+      status: $("tStatus").value,
+      note: $("tNote").value.trim(),
+      updated_at: new Date().toISOString()
+    };
+    if (S.editing) {
+      var t = S.tasks.filter(function (x) { return x.id === S.editing.id; })[0];
+      if (t) Object.assign(t, base);
+    } else {
+      base.id = "t" + Date.now().toString(36);
+      S.tasks.push(base);
+    }
+    saveTasks("مهام: " + (S.editing ? "تعديل " : "إضافة ") + title.slice(0, 40));
+    closeSheet("taskSheet");
+    renderAll();
+    toast(S.editing ? "اتعدلت" : "اتضافت");
+    S.editing = null;
+  }
+
+  function exportTasks() {
+    var payload = { exported_at: new Date().toISOString(), tasks: S.tasks };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tasks-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast("اتصدّرت");
+  }
+
+  function applyTheme() {
+    var t = localStorage.getItem("mf.theme") || "";
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  }
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute("data-theme");
+    var next = cur === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("mf.theme", next);
+  }
+
+  function bind() {
+    var st = $("taskSheet"), ss = $("syncSheet");
+    if (st) st.addEventListener("click", function (e) { if (e.target === st) closeSheet("taskSheet"); });
+    if (ss) ss.addEventListener("click", function (e) { if (e.target === ss) closeSheet("syncSheet"); });
+    $("taskClose").addEventListener("click", function () { closeSheet("taskSheet"); });
+    $("syncClose").addEventListener("click", function () { closeSheet("syncSheet"); });
+    $("syncBtn").addEventListener("click", function () {
+      if (root.MFCloud) {
+        var c = root.MFCloud.cfg();
+        $("cloudToken").value = c.token || "";
+        $("cloudRepo").value = c.repo || "";
+        $("cloudState").textContent = c.token && c.repo ? "متظبط على " + c.repo : "لسه مفيش توكن";
+        $("cloudState").className = "note";
+      }
+      openSheet("syncSheet");
+    });
+    $("themeBtn").addEventListener("click", toggleTheme);
+    $("addBtn").addEventListener("click", function () { openTask(null); });
+    $("taskSave").addEventListener("click", saveTaskForm);
+    $("taskDel").addEventListener("click", function () {
+      if (!S.editing) return;
+      var id = S.editing.id;
+      closeSheet("taskSheet");
+      S.editing = null;
+      removeTask(id);
+    });
+    $("exportBtn").addEventListener("click", exportTasks);
+    $("q").addEventListener("input", function (e) { S.q = e.target.value.trim(); renderAll(); });
+    $("filters").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".fchip") : null;
+      if (!b) return;
+      S.filter = b.getAttribute("data-f");
+      renderAll();
+    });
+    $("taskList").addEventListener("click", function (e) {
+      var act = e.target.closest ? e.target.closest("[data-act]") : null;
+      if (!act) return;
+      var row = act.closest(".task");
+      var id = row && row.getAttribute("data-id");
+      if (!id) return;
+      var t = S.tasks.filter(function (x) { return x.id === id; })[0];
+      if (!t) return;
+      var a = act.getAttribute("data-act");
+      if (a === "toggle") setStatus(id, t.status === "done" ? "todo" : "done");
+      else if (a === "del") removeTask(id);
+      else if (a === "edit") openTask(t);
+    });
+    var save = $("cloudSave");
+    if (save) save.addEventListener("click", function () {
+      if (!root.MFCloud) return;
+      root.MFCloud.save({ token: $("cloudToken").value, repo: $("cloudRepo").value });
+      if (!root.MFCloud.ready()) {
+        $("cloudState").textContent = "ناقص التوكن أو الريبو";
+        $("cloudState").className = "note bad";
+        return;
+      }
+      $("cloudState").textContent = "بنجرّب…";
+      $("cloudState").className = "note";
+      save.disabled = true;
+      root.MFCloud.selftest().then(function (r) {
+        save.disabled = false;
+        if (r.ok) {
+          $("cloudState").textContent = "شغال — كتبنا وقرينا ومسحنا";
+          $("cloudState").className = "note";
+          closeSheet("syncSheet");
+          refresh();
+        } else {
+          $("cloudState").textContent = "فشل · " + (r.error || "مش عارف السبب");
+          $("cloudState").className = "note bad";
+        }
+      });
+    });
+  }
 
   function boot() {
-    var chips = el("chips");
-    if (chips) chips.addEventListener("click", function (ev) {
-      var b = ev.target.closest ? ev.target.closest(".chip") : null;
-      if (!b) return;
-      filter = b.getAttribute("data-f") || "all";
-      renderQueue();
-    });
-    var go = el("goTasks");
-    if (go) go.addEventListener("click", function () { var t = el("btnTasks"); if (t) t.click(); });
+    applyTheme();
+    bind();
     refresh();
-    syncTasks();
-    setInterval(syncTasks, 1500);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) { refresh(); syncTasks(); } });
-    setInterval(function () { if (!document.hidden) refresh(); }, 120000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   }
 
-  if (typeof document !== "undefined") {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-    else boot();
-  }
+  root.MFDash = { refresh: refresh };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })(typeof window !== "undefined" ? window : globalThis);
