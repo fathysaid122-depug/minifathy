@@ -1,9 +1,12 @@
 // app.js — على مزاجك PWA
 // منطق خالص في الأول (بيتختبر في نود)، وبعده ربط الواجهة (بيشتغل في المتصفح بس).
-// مفيش أي مكتبة خارجية. كل حاجة محلية، والطلب الوحيد الممكن للشبكة هو اللابتوب.
+// مفيش أي مكتبة خارجية. كل حاجة محلية، والطلب الوحيد الممكن للشبكة هو الراوتر.
 
 (function (root) {
   "use strict";
+
+  // التوقيت: كل عرض وكتابة للوقت بتوقيت القاهرة عن طريق tz.js.
+  var TZ = root.MF_TZ || null;
 
   // ───────────────────────── ثوابت ─────────────────────────
 
@@ -59,32 +62,18 @@
 
   function formatClock(date) {
     if (!(date instanceof Date) || !isFinite(date.getTime())) return "—";
+    if (TZ) return TZ.clock(date.getTime());
     return two(date.getHours()) + ":" + two(date.getMinutes());
   }
 
-  // نفس دالة التطبيق والودجت بالظبط: أرقام عربية + مفرد/مثنى/جمع.
-  function ar(n) {
-    var digits = "٠١٢٣٤٥٦٧٨٩";
-    return String(n).replace(/[0-9]/g, function (d) {
-      return digits.charAt(Number(d));
-    });
-  }
-
-  function arabicCount(n, one, two, few, many) {
-    if (n === 1) return one;
-    if (n === 2) return two;
-    if (n >= 3 && n <= 10) return ar(n) + " " + few;
-    return ar(n) + " " + many;
-  }
-
   function formatAge(ms) {
-    if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "وقت التحديث مش مظبوط";
+    if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "وقت غريب";
     var m = Math.floor(ms / 60000);
     if (m < 1) return "دلوقتي";
-    if (m < 60) return "من " + arabicCount(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
+    if (m < 60) return "من " + m + " دقيقة";
     var h = Math.floor(m / 60);
-    if (h < 24) return "من " + arabicCount(h, "ساعة", "ساعتين", "ساعات", "ساعة");
-    return "من " + arabicCount(Math.floor(h / 24), "يوم", "يومين", "أيام", "يوم");
+    if (h < 24) return "من " + h + " ساعة";
+    return "من " + Math.floor(h / 24) + " يوم";
   }
 
   function parseIso(value) {
@@ -97,6 +86,7 @@
 
   function isoLocal(date) {
     var d = date instanceof Date ? date : new Date();
+    if (TZ) return TZ.isoLocal(d.getTime());
     var off = -d.getTimezoneOffset();
     var sign = off >= 0 ? "+" : "-";
     var a = Math.abs(off);
@@ -159,7 +149,7 @@
     };
 
     if (!list.length) {
-      return assign({}, base, { kind: "no-poses", label: "مفيش حالات", line: "ملف poses.json فاضي أو مش موجود", note: "الحل: حط صور الحالات في مجلد poses" });
+      return assign({}, base, { kind: "no-poses", label: "مفيش وضعيات", line: "ملف poses.json فاضي أو مش موجود", note: "مفيش ولا وضعية" });
     }
     if (raw === null || raw === undefined || String(raw).trim() === "") {
       return assign({}, base, {
@@ -203,13 +193,13 @@
       kind: stale ? "stale" : "fresh",
       stateKey: key,
       label: stale ? "قديم · " + label : label,
-      line: data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الأيجنت",
+      line: data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الوكيل",
       status: status,
       color: stale ? STATUS_COLORS.idle : statusColor(status),
       timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت مش معروف",
       poseFile: hit ? hit.file : fb,
       poseMissing: !hit,
-      note: !hit ? "مفيش صورة للحالة دي — دي البديلة" : future ? "وقت التحديث مش مظبوط" : "",
+      note: !hit ? "مفيش صورة للوضعية دي — دي البديلة" : future ? "الوقت في المستقبل" : "",
       stale: stale,
       updatedAt: data.updated_at || "",
       posesCount: list.length,
@@ -225,13 +215,13 @@
     return target;
   }
 
-  // فتحي داس على حالة.
+  // فتحي داس على وضعية.
   function buildStateForPose(poseKey, poses, prev, nowMs) {
     var now = typeof nowMs === "number" ? nowMs : Date.now();
     var list = Array.isArray(poses) ? poses : [];
     var hit = null;
     for (var i = 0; i < list.length; i++) if (list[i].key === poseKey) { hit = list[i]; break; }
-    if (!hit) return { ok: false, error: "الحالة مش موجودة: " + truncate(poseKey, 40) };
+    if (!hit) return { ok: false, error: "الوضعية مش موجودة: " + truncate(poseKey, 40) };
     var p = prev && typeof prev === "object" ? prev : {};
     var exp = Number(p.expires_in_minutes);
     return {
@@ -250,7 +240,7 @@
     };
   }
 
-  // فتحي كتب سطر الأيجنت بنفسه.
+  // فتحي كتب سطر الوكيل بنفسه.
   function buildStateForLine(text, poses, prev, nowMs) {
     var clean = truncate(text, MAX_ASK);
     if (!clean) return { ok: false, error: "السطر فاضي" };
@@ -278,7 +268,7 @@
     return { ok: true, state: out, full: clean };
   }
 
-  // ── اللابتوب ──
+  // ── الراوتر ──
 
   function routerConfig(raw) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
@@ -298,24 +288,24 @@
     };
   }
 
-  // ليه اللابتوب مش هيتكلم؟ السبب الحقيقي، مش «مش متاح» وخلاص.
+  // ليه الراوتر مش هيتكلم؟ السبب الحقيقي، مش «مش متاح» وخلاص.
   function routerBlockedReason(config, protocol, online) {
     if (online === false) return "مفيش نت على الجهاز — الحالة المحلية شغالة عادي";
-    if (!config) return "مفيش إعدادات لابتوب (config.json)";
+    if (!config) return "مفيش إعدادات راوتر (config.json)";
     if (protocol === "https:" && config.base.indexOf("http://") === 0) {
-      return "الصفحة HTTPS واللابتوب http — المتصفح بيمنع الاتصال ده (mixed content)";
+      return "الصفحة HTTPS والراوتر http — المتصفح بيمنع الاتصال ده (mixed content)";
     }
     return "";
   }
 
-  // مين الأحدث: الحالة المحلية ولا اللي جاية من اللابتوب؟
+  // مين الأحدث: الحالة المحلية ولا اللي جاية من الراوتر؟
   function mergeRouter(local, remote) {
     var l = parseIso(local && local.updated_at);
     var r = parseIso(remote && remote.updated_at);
-    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "اللابتوب مبعتلوش حالة" };
+    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "الراوتر مبعتلوش حالة" };
     if (!l) return { take: "remote", reason: "مفيش وقت محلي" };
-    if (!r) return { take: "local", reason: "وقت اللابتوب مش مفهوم" };
-    if (r.getTime() > l.getTime()) return { take: "remote", reason: "اللابتوب أحدث" };
+    if (!r) return { take: "local", reason: "وقت الراوتر مش مفهوم" };
+    if (r.getTime() > l.getTime()) return { take: "remote", reason: "الراوتر أحدث" };
     return { take: "local", reason: "المحلي أحدث أو نفس الوقت" };
   }
 
@@ -467,14 +457,14 @@
       sync.title = S.sync.blocked || S.sync.detail || txt;
     }
     var posesBtn = $("posesCount");
-    if (posesBtn) posesBtn.textContent = ar(S.poses.length);
+    if (posesBtn) posesBtn.textContent = String(S.poses.length);
   }
 
   function renderGrid() {
     var grid = $("grid");
     if (!grid) return;
     if (!S.poses.length) {
-      grid.innerHTML = '<p class="empty">مفيش حالات — ملف poses/poses.json مش موجود أو فاضي.</p>';
+      grid.innerHTML = '<p class="empty">مفيش وضعيات — ملف poses/poses.json مش موجود أو فاضي.</p>';
       return;
     }
     var html = "";
@@ -548,11 +538,117 @@
     pushToRouter();
   }
 
+  // ── المخزن المشترك على GitHub (بديل الراوتر) ──
+
+  function cloudReady() {
+    try {
+      return !!(root.MFCloud && root.MFCloud.ready && root.MFCloud.ready());
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function pullFromCloud() {
+    var r;
+    try {
+      r = await root.MFCloud.get();
+    } catch (e) {
+      r = { ok: false, error: (e && e.message) || String(e) };
+    }
+    if (!r.ok) {
+      S.sync = { synced: false, blocked: "", at: Date.now(), detail: r.error || "المخزن مش رادّ" };
+      render();
+      renderRouterPanel();
+      return r;
+    }
+    var decision = { take: "local", reason: "مفيش ملف لسه" };
+    if (r.doc) {
+      decision = mergeRouter(S.state, r.doc);
+      if (decision.take === "remote") {
+        S.state = r.doc;
+        saveState(r.doc);
+        render();
+      }
+    }
+    S.sync = { synced: true, blocked: "", at: Date.now(), detail: formatClock(new Date()) };
+    render();
+    renderRouterPanel();
+    return { ok: true, decision: decision };
+  }
+
+  async function pushToCloud() {
+    if (!S.state || S.state.__broken) return { ok: false, error: "مفيش حالة" };
+    var w;
+    try {
+      w = await root.MFCloud.put(S.state);
+      if (!w.ok && w.conflict) {
+        var again = await root.MFCloud.get();
+        if (again.ok) w = await root.MFCloud.put(S.state);
+      }
+    } catch (e) {
+      w = { ok: false, error: (e && e.message) || String(e) };
+    }
+    S.sync = { synced: !!w.ok, blocked: "", at: Date.now(), detail: w.ok ? formatClock(new Date()) : (w.error || "") };
+    render();
+    renderRouterPanel();
+    return w;
+  }
+
+  function cloudPanelText() {
+    if (!root.MFCloud) return "ملف المخزن مش محمّل";
+    var c = root.MFCloud.cfg();
+    if (!c.token) return "لسه مفيش توكن";
+    if (!c.repo) return "لسه مفيش ريبو";
+    return "متظبط على " + c.repo;
+  }
+
+  function bindCloud() {
+    var tok = $("cloudToken");
+    var rep = $("cloudRepo");
+    var save = $("cloudSave");
+    var state = $("cloudState");
+    if (state) state.textContent = cloudPanelText();
+    if (root.MFCloud) {
+      if (tok) tok.value = root.MFCloud.cfg().token;
+      if (rep) rep.value = root.MFCloud.cfg().repo;
+    }
+    if (!save) return;
+    save.addEventListener("click", async function () {
+      if (!root.MFCloud) {
+        toast("ملف المخزن مش محمّل");
+        return;
+      }
+      root.MFCloud.save({ token: tok ? tok.value : "", repo: rep ? rep.value : "" });
+      if (!root.MFCloud.ready()) {
+        if (state) state.textContent = "ناقص التوكن أو الريبو";
+        toast("ناقص التوكن أو الريبو");
+        return;
+      }
+      if (state) state.textContent = "بنجرّب...";
+      save.disabled = true;
+      var t = await root.MFCloud.selftest();
+      save.disabled = false;
+      if (t.ok) {
+        if (state) state.textContent = "الاختبار نجح — كتبنا وقرينا ومسحنا";
+        toast("المخزن شغال");
+        pullFromCloud();
+      } else {
+        if (state) state.textContent = "الاختبار فشل · " + (t.error || "مش عارف السبب");
+        toast("الاختبار فشل");
+      }
+    });
+  }
+
   function routerPanelText() {
+    if (cloudReady()) {
+      if (S.sync.synced) return "متزامن مع GitHub · " + (S.sync.detail || "آخر تزامن دلوقتي");
+      if (S.sync.detail) return "المخزن مش رادّ · " + S.sync.detail;
+      return "المخزن متظبط — لسه مجرّبناش";
+    }
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) return blocked;
-    if (S.sync.synced) return "متزامن مع اللابتوب · " + (S.sync.detail || "آخر تزامن دلوقتي");
-    if (S.sync.detail) return "اللابتوب مش متاح · " + S.sync.detail;
+    if (S.sync.synced) return "متزامن مع الراوتر · " + (S.sync.detail || "آخر تزامن دلوقتي");
+    if (S.sync.detail) return "الراوتر مش متاح · " + S.sync.detail;
     return "لسه مجرّبناش";
   }
 
@@ -562,6 +658,7 @@
   }
 
   async function pullFromRouter() {
+    if (cloudReady()) return pullFromCloud();
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) {
       S.sync = { synced: false, blocked: blocked, at: Date.now(), detail: "" };
@@ -597,6 +694,7 @@
   }
 
   async function pushToRouter() {
+    if (cloudReady()) return pushToCloud();
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked || !S.state || S.state.__broken) return { ok: false, error: blocked || "مفيش حالة" };
     try {
@@ -677,6 +775,7 @@
   }
 
   function bind() {
+    bindCloud();
     document.addEventListener("click", function (ev) {
       var t = ev.target;
       var cell = t && t.closest ? t.closest(".cell") : null;
@@ -739,7 +838,7 @@
         writeStore(STORE_POSES, JSON.stringify(data));
       }
     } catch (e) {
-      // مفيش نت؟ اللي في الكاش كفاية. مفيش كاش؟ الشبكة هتقول مفيش حالات.
+      // مفيش نت؟ اللي في الكاش كفاية. مفيش كاش؟ الشبكة هتقول مفيش وضعيات.
     }
   }
 
@@ -793,6 +892,8 @@
   MF.pickPose = pickPose;
   MF.saveLine = saveLine;
   MF.pullFromRouter = pullFromRouter;
+  MF.pullFromCloud = pullFromCloud;
+  MF.pushToCloud = pushToCloud;
   MF.pushToRouter = pushToRouter;
   MF.isStandalone = isStandalone;
   MF.isIOS = isIOS;

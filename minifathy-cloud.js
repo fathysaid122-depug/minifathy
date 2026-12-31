@@ -1,4 +1,4 @@
-/* ميني فتحي — المخزن المشترك على GitHub
+/* على مزاجك — المخزن المشترك على GitHub
    بديل الراوتر: بيقرا ويكتب state.json في ريبو خاص على GitHub، من أي شبكة،
    من غير أي جهاز شغال. التوكن بيتخزن على الجهاز نفسه (localStorage) ومش بيتبعت لحد.
 
@@ -109,7 +109,7 @@
     var cur = await get();
     if (!cur.ok) return cur;
     var body = {
-      message: message || "ميني فتحي: تحديث " + new Date().toISOString(),
+      message: message || "على مزاجك: تحديث " + new Date().toISOString(),
       content: b64enc(JSON.stringify(doc)),
       branch: c.branch
     };
