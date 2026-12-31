@@ -14,6 +14,8 @@ server.py — راوتر ميني فتحي (سيرفر محلي)
     GET  /state   يرجّع الحالة من state.json
     POST /state   يكتب حالة (بعد التحقق من الـschema، بكتابة ذرّية)
     POST /ask     ياخد نص، يحطه في inbox.json، ويحدّث سطر الوكيل
+    GET  /tasks   يرجّع المهام من tasks.json
+    POST /tasks   يكتب المهام (بعد التحقق، بكتابة ذرّية)
     GET  /health  ok + المسار + وقت آخر تعديل
     GET  /*       أي ملف تاني: بيخدم مجلد الموقع (index.html وأصحابه) لو موجود
 
@@ -22,6 +24,7 @@ server.py — راوتر ميني فتحي (سيرفر محلي)
 
 import argparse
 import json
+import re
 import os
 import socket
 import sys
@@ -36,18 +39,27 @@ from urllib.parse import unquote, urlparse
 
 STATE_FILE = "state.json"
 INBOX_FILE = "inbox.json"
+TASKS_FILE = "tasks.json"
 LOG_FILE = "router.log"
 
 MAX_LINE = 60
 MAX_ASK = 300
 MAX_INBOX = 50
-MAX_BODY = 64 * 1024
+MAX_BODY = 1024 * 1024
+MAX_TASKS = 500
+MAX_TITLE = 80
+MAX_NOTE = 500
 DEFAULT_PORT = 8787
 
 STATUSES = ("busy", "needs_you", "done", "idle")
 ANGLES = ("front", "quarter", "side", "back")
 REQUIRED = ("state", "line", "updated_at", "expires_in_minutes", "priority")
 ALLOWED = set(REQUIRED) | {"angle", "label", "status", "agent", "source"}
+
+# المهام: نفس فكرة الحالة — كل حقل معروف، والباقي بيترفض.
+TASK_ALLOWED = {"id", "title", "date", "time", "note", "done", "done_at", "created_at", "updated_at", "deleted"}
+TASK_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+TASK_TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 # قفل الكتابة: كل كتابة على الملفات بتمسك القفل، فمفيش ملف نص/نص.
 WRITE_LOCK = threading.Lock()
@@ -255,6 +267,74 @@ def validate_state(data):
     return clean, []
 
 
+def validate_tasks(data):
+    """بيرجع (كائن المهام المطبّع, قائمة الأخطاء)."""
+    if not isinstance(data, dict):
+        return None, ["المطلوب كائن JSON فيه tasks"]
+    items = data.get("tasks")
+    if not isinstance(items, list):
+        return None, ["tasks لازم تكون ليستة"]
+
+    errors = []
+    if len(items) > MAX_TASKS:
+        return None, ["عدد المهام أكبر من %d" % MAX_TASKS]
+
+    clean = []
+    for i, item in enumerate(items):
+        where = "مهمة %d" % (i + 1)
+        if not isinstance(item, dict):
+            errors.append("%s: مش كائن JSON" % where)
+            continue
+        unknown = [k for k in item if k not in TASK_ALLOWED]
+        if unknown:
+            errors.append("%s: حقل غير معروف: %s" % (where, ", ".join(sorted(unknown))))
+            continue
+        tid = item.get("id")
+        if not isinstance(tid, str) or not tid.strip() or len(tid) > 64:
+            errors.append("%s: id مطلوب (نص لحد ٦٤ حرف)" % where)
+            continue
+        title = truncate(item.get("title"), MAX_TITLE)
+        if not title:
+            errors.append("%s: العنوان فاضي" % where)
+            continue
+        date = item.get("date") or ""
+        if date:
+            if not TASK_DATE_RE.match(str(date)):
+                errors.append("%s: التاريخ لازم YYYY-MM-DD" % where)
+                continue
+            try:
+                datetime.strptime(str(date), "%Y-%m-%d")
+            except ValueError:
+                errors.append("%s: تاريخ مش موجود في التقويم: %s" % (where, date))
+                continue
+        clock = item.get("time") or ""
+        if clock and not TASK_TIME_RE.match(str(clock)):
+            errors.append("%s: الوقت لازم HH:MM" % where)
+            continue
+        updated = item.get("updated_at")
+        if updated in (None, ""):
+            updated = now_iso()
+        elif parse_iso(updated) is None:
+            errors.append("%s: updated_at مش تاريخ ISO صحيح" % where)
+            continue
+        clean.append({
+            "id": tid.strip(),
+            "title": title,
+            "date": str(date),
+            "time": str(clock),
+            "note": truncate(item.get("note") or "", MAX_NOTE),
+            "done": item.get("done") is True,
+            "done_at": item.get("done_at") if isinstance(item.get("done_at"), str) else "",
+            "created_at": item.get("created_at") if isinstance(item.get("created_at"), str) else updated,
+            "updated_at": updated,
+            "deleted": item.get("deleted") is True,
+        })
+
+    if errors:
+        return None, errors
+    return {"tasks": clean, "updated_at": now_iso()}, []
+
+
 # ───────────────────────── السيرفر ─────────────────────────
 
 class MiniFathyServer(ThreadingHTTPServer):
@@ -268,6 +348,9 @@ class MiniFathyServer(ThreadingHTTPServer):
 
     def state_path(self):
         return os.path.join(self.folder, STATE_FILE)
+
+    def tasks_path(self):
+        return os.path.join(self.folder, TASKS_FILE)
 
     def inbox_path(self):
         return os.path.join(self.folder, INBOX_FILE)
@@ -345,6 +428,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._get_state()
             if path == "/inbox":
                 return self._get_inbox()
+            if path == "/tasks":
+                return self._get_tasks()
             return self._static(path)
         except Exception:
             log("خطأ غير متوقع:\n" + traceback.format_exc())
@@ -357,6 +442,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._post_state()
             if path == "/ask":
                 return self._post_ask()
+            if path == "/tasks":
+                return self._post_tasks()
             return self._send(404, {"ok": False, "error": "مسار مش موجود: %s" % path})
         except Exception:
             log("خطأ غير متوقع:\n" + traceback.format_exc())
@@ -380,6 +467,8 @@ class Handler(BaseHTTPRequestHandler):
             "state_file": st,
             "state_exists": exists,
             "state_modified": mtime,
+            "tasks_file": self.server.tasks_path(),
+            "tasks_exists": os.path.exists(self.server.tasks_path()),
             "site": self.server.site_dir,
             "time": now_iso(),
             "version": self.server_version,
@@ -415,7 +504,37 @@ class Handler(BaseHTTPRequestHandler):
         self._note("200 inbox")
         return self._send(200, data)
 
+    def _get_tasks(self):
+        data, err = read_json(self.server.tasks_path())
+        if err == "missing":
+            self._note("200 مفيش tasks.json")
+            return self._send(200, {"ok": True, "tasks": [], "updated_at": None, "note": "مفيش tasks.json على الراوتر لسه"})
+        if err:
+            self._note("500 tasks بايظ")
+            return self._send(500, {"ok": False, "error": err})
+        if isinstance(data, list):
+            data = {"tasks": data, "updated_at": None}
+        if not isinstance(data, dict) or not isinstance(data.get("tasks"), list):
+            self._note("500 tasks شكله غلط")
+            return self._send(500, {"ok": False, "error": "tasks.json شكله مش متوقع"})
+        self._note("200 tasks (%d)" % len(data.get("tasks") or []))
+        return self._send(200, data)
+
     # ── POST ──
+
+    def _post_tasks(self):
+        body, err = self._body_json()
+        if err:
+            self._note("400 %s" % err)
+            return self._send(400, {"ok": False, "error": err})
+        clean, errors = validate_tasks(body)
+        if errors:
+            self._note("400 تحقق المهام فشل")
+            return self._send(400, {"ok": False, "error": "المهام مش مطابقة", "details": errors[:20]})
+        with WRITE_LOCK:
+            path = write_json_atomic(self.server.tasks_path(), clean)
+        self._note("200 اتكتبت %s (%d مهمة)" % (os.path.basename(path), len(clean["tasks"])))
+        return self._send(200, {"ok": True, "count": len(clean["tasks"]), "updated_at": clean["updated_at"], "path": path})
 
     def _post_state(self):
         body, err = self._body_json()
@@ -581,6 +700,8 @@ def main(argv=None):
     print("    GET  http://%s:%d/state" % (ip, port))
     say("    POST http://%s:%d/state" % (ip, port))
     print("    POST http://%s:%d/ask" % (ip, port))
+    say("    GET  http://%s:%d/tasks" % (ip, port))
+    print("    POST http://%s:%d/tasks" % (ip, port))
     say("    GET  http://%s:%d/health" % (ip, port))
     if site:
         say("    GET  http://%s:%d/  ← الموقع نفسه (نفس الأصل، فالتزامن بيشتغل)" % (ip, port))
