@@ -12,7 +12,7 @@
 
   var S = {
     agents: null, rules: [], reminders: [], files: [],
-    tasks: [], taskSha: null, agentsSha: null,
+    tasks: [], taskSha: null, agentsSha: null, oldTasks: false,
     filter: "all", q: "", editing: null, loading: true, error: ""
   };
 
@@ -115,6 +115,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       if (!ready()) return;
+      if (S.oldTasks) { toast("ملف المهام القديم بشكل تاني — مش هكتب فوقه"); return; }
       var doc = { tasks: S.tasks, updated_at: new Date().toISOString() };
       writeJson(TASKS, doc, S.taskSha, message || "مهام: تحديث").then(function (r) {
         if (r.ok) { S.taskSha = r.sha; }
@@ -307,6 +308,10 @@
     if (S.error === "auth") { box.innerHTML = '<div class="state">التوكن مرفوض. حدّثه من المزامنة.</div>'; return; }
     if (S.error === "net") { box.innerHTML = '<div class="state">مش قادر أوصل للمخزن. اتأكد من النت.</div>'; return; }
     if (S.error) { box.innerHTML = '<div class="state">مش قادر أقرا البيانات.</div>'; return; }
+    if (S.oldTasks) {
+      box.innerHTML = '<div class="state">ملف المهام في المخزن بشكل قديم — مش هكتب فوقه. قوللي وأنا أظبطه.</div>';
+      return;
+    }
     if (!S.agents && !S.tasks.length) {
       box.innerHTML = '<div class="state">لسه مفيش بيانات في المخزن.</div>';
       return;
@@ -341,8 +346,9 @@
       }
       if (t.ok) {
         var td = t.doc || {};
+        S.oldTasks = !!(t.doc && !Array.isArray(td.tasks));
         S.tasks = (Array.isArray(td.tasks) ? td.tasks : []).map(normTask);
-        S.taskSha = t.sha;
+        S.taskSha = S.oldTasks ? null : t.sha;
       }
       renderAll();
     });
