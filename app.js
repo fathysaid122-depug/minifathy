@@ -1,6 +1,6 @@
 // app.js — على مزاجك PWA
 // منطق خالص في الأول (بيتختبر في نود)، وبعده ربط الواجهة (بيشتغل في المتصفح بس).
-// مفيش أي مكتبة خارجية. كل حاجة محلية، والطلب الوحيد الممكن للشبكة هو الراوتر.
+// مفيش أي مكتبة خارجية. كل حاجة محلية، والطلب الوحيد الممكن للشبكة هو اللابتوب.
 
 (function (root) {
   "use strict";
@@ -62,14 +62,29 @@
     return two(date.getHours()) + ":" + two(date.getMinutes());
   }
 
+  // نفس دالة التطبيق والودجت بالظبط: أرقام عربية + مفرد/مثنى/جمع.
+  function ar(n) {
+    var digits = "٠١٢٣٤٥٦٧٨٩";
+    return String(n).replace(/[0-9]/g, function (d) {
+      return digits.charAt(Number(d));
+    });
+  }
+
+  function arabicCount(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return ar(n) + " " + few;
+    return ar(n) + " " + many;
+  }
+
   function formatAge(ms) {
-    if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "وقت غريب";
+    if (typeof ms !== "number" || !isFinite(ms) || ms < 0) return "وقت التحديث مش مظبوط";
     var m = Math.floor(ms / 60000);
     if (m < 1) return "دلوقتي";
-    if (m < 60) return "من " + m + " دقيقة";
+    if (m < 60) return "من " + arabicCount(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
     var h = Math.floor(m / 60);
-    if (h < 24) return "من " + h + " ساعة";
-    return "من " + Math.floor(h / 24) + " يوم";
+    if (h < 24) return "من " + arabicCount(h, "ساعة", "ساعتين", "ساعات", "ساعة");
+    return "من " + arabicCount(Math.floor(h / 24), "يوم", "يومين", "أيام", "يوم");
   }
 
   function parseIso(value) {
@@ -144,7 +159,7 @@
     };
 
     if (!list.length) {
-      return assign({}, base, { kind: "no-poses", label: "مفيش وضعيات", line: "ملف poses.json فاضي أو مش موجود", note: "مفيش ولا وضعية" });
+      return assign({}, base, { kind: "no-poses", label: "مفيش حالات", line: "ملف poses.json فاضي أو مش موجود", note: "الحل: حط صور الحالات في مجلد poses" });
     }
     if (raw === null || raw === undefined || String(raw).trim() === "") {
       return assign({}, base, {
@@ -188,13 +203,13 @@
       kind: stale ? "stale" : "fresh",
       stateKey: key,
       label: stale ? "قديم · " + label : label,
-      line: data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الوكيل",
+      line: data.line ? truncate(data.line, MAX_LINE) : "مفيش سطر من الأيجنت",
       status: status,
       color: stale ? STATUS_COLORS.idle : statusColor(status),
       timeText: updated ? formatClock(updated) + " · " + formatAge(ageMs) : "وقت مش معروف",
       poseFile: hit ? hit.file : fb,
       poseMissing: !hit,
-      note: !hit ? "مفيش صورة للوضعية دي — دي البديلة" : future ? "الوقت في المستقبل" : "",
+      note: !hit ? "مفيش صورة للحالة دي — دي البديلة" : future ? "وقت التحديث مش مظبوط" : "",
       stale: stale,
       updatedAt: data.updated_at || "",
       posesCount: list.length,
@@ -210,13 +225,13 @@
     return target;
   }
 
-  // فتحي داس على وضعية.
+  // فتحي داس على حالة.
   function buildStateForPose(poseKey, poses, prev, nowMs) {
     var now = typeof nowMs === "number" ? nowMs : Date.now();
     var list = Array.isArray(poses) ? poses : [];
     var hit = null;
     for (var i = 0; i < list.length; i++) if (list[i].key === poseKey) { hit = list[i]; break; }
-    if (!hit) return { ok: false, error: "الوضعية مش موجودة: " + truncate(poseKey, 40) };
+    if (!hit) return { ok: false, error: "الحالة مش موجودة: " + truncate(poseKey, 40) };
     var p = prev && typeof prev === "object" ? prev : {};
     var exp = Number(p.expires_in_minutes);
     return {
@@ -235,7 +250,7 @@
     };
   }
 
-  // فتحي كتب سطر الوكيل بنفسه.
+  // فتحي كتب سطر الأيجنت بنفسه.
   function buildStateForLine(text, poses, prev, nowMs) {
     var clean = truncate(text, MAX_ASK);
     if (!clean) return { ok: false, error: "السطر فاضي" };
@@ -263,7 +278,7 @@
     return { ok: true, state: out, full: clean };
   }
 
-  // ── الراوتر ──
+  // ── اللابتوب ──
 
   function routerConfig(raw) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
@@ -283,24 +298,24 @@
     };
   }
 
-  // ليه الراوتر مش هيتكلم؟ السبب الحقيقي، مش «مش متاح» وخلاص.
+  // ليه اللابتوب مش هيتكلم؟ السبب الحقيقي، مش «مش متاح» وخلاص.
   function routerBlockedReason(config, protocol, online) {
     if (online === false) return "مفيش نت على الجهاز — الحالة المحلية شغالة عادي";
-    if (!config) return "مفيش إعدادات راوتر (config.json)";
+    if (!config) return "مفيش إعدادات لابتوب (config.json)";
     if (protocol === "https:" && config.base.indexOf("http://") === 0) {
-      return "الصفحة HTTPS والراوتر http — المتصفح بيمنع الاتصال ده (mixed content)";
+      return "الصفحة HTTPS واللابتوب http — المتصفح بيمنع الاتصال ده (mixed content)";
     }
     return "";
   }
 
-  // مين الأحدث: الحالة المحلية ولا اللي جاية من الراوتر؟
+  // مين الأحدث: الحالة المحلية ولا اللي جاية من اللابتوب؟
   function mergeRouter(local, remote) {
     var l = parseIso(local && local.updated_at);
     var r = parseIso(remote && remote.updated_at);
-    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "الراوتر مبعتلوش حالة" };
+    if (!remote || typeof remote !== "object" || !String(remote.state || "").trim()) return { take: "local", reason: "اللابتوب مبعتلوش حالة" };
     if (!l) return { take: "remote", reason: "مفيش وقت محلي" };
-    if (!r) return { take: "local", reason: "وقت الراوتر مش مفهوم" };
-    if (r.getTime() > l.getTime()) return { take: "remote", reason: "الراوتر أحدث" };
+    if (!r) return { take: "local", reason: "وقت اللابتوب مش مفهوم" };
+    if (r.getTime() > l.getTime()) return { take: "remote", reason: "اللابتوب أحدث" };
     return { take: "local", reason: "المحلي أحدث أو نفس الوقت" };
   }
 
@@ -452,14 +467,14 @@
       sync.title = S.sync.blocked || S.sync.detail || txt;
     }
     var posesBtn = $("posesCount");
-    if (posesBtn) posesBtn.textContent = String(S.poses.length);
+    if (posesBtn) posesBtn.textContent = ar(S.poses.length);
   }
 
   function renderGrid() {
     var grid = $("grid");
     if (!grid) return;
     if (!S.poses.length) {
-      grid.innerHTML = '<p class="empty">مفيش وضعيات — ملف poses/poses.json مش موجود أو فاضي.</p>';
+      grid.innerHTML = '<p class="empty">مفيش حالات — ملف poses/poses.json مش موجود أو فاضي.</p>';
       return;
     }
     var html = "";
@@ -536,8 +551,8 @@
   function routerPanelText() {
     var blocked = routerBlockedReason(S.config, location.protocol, navigator.onLine);
     if (blocked) return blocked;
-    if (S.sync.synced) return "متزامن مع الراوتر · " + (S.sync.detail || "آخر تزامن دلوقتي");
-    if (S.sync.detail) return "الراوتر مش متاح · " + S.sync.detail;
+    if (S.sync.synced) return "متزامن مع اللابتوب · " + (S.sync.detail || "آخر تزامن دلوقتي");
+    if (S.sync.detail) return "اللابتوب مش متاح · " + S.sync.detail;
     return "لسه مجرّبناش";
   }
 
@@ -724,7 +739,7 @@
         writeStore(STORE_POSES, JSON.stringify(data));
       }
     } catch (e) {
-      // مفيش نت؟ اللي في الكاش كفاية. مفيش كاش؟ الشبكة هتقول مفيش وضعيات.
+      // مفيش نت؟ اللي في الكاش كفاية. مفيش كاش؟ الشبكة هتقول مفيش حالات.
     }
   }
 

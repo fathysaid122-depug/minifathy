@@ -56,21 +56,21 @@
   </main>
 
   <nav class="bar">
-    <button class="btn" id="btnPoses" type="button"><b>غيّر حالتي</b><small><span id="posesCount">0</span> وضعية</small></button>
-    <button class="btn" id="btnLine" type="button"><b>اكتب سطري</b><small>سطر الوكيل</small></button>
-    <button class="btn" id="btnRouter" type="button"><b>الراوتر</b><small>الشبكة المحلية</small></button>
+    <button class="btn" id="btnPoses" type="button"><b>غيّر حالتي</b><small><span id="posesCount">0</span> حالة</small></button>
+    <button class="btn" id="btnLine" type="button"><b>اكتب سطري</b><small>سطر الأيجنت</small></button>
+    <button class="btn" id="btnRouter" type="button"><b>اللابتوب</b><small>الشبكة المحلية</small></button>
   </nav>
 </div>
 
-<!-- شبكة الوضعيات -->
-<div class="sheet" id="sheet-poses" aria-hidden="true" role="dialog" aria-label="اختار وضعيتك">
-  <div class="sheethead"><span>اختار وضعيتك</span><button class="x" type="button" data-close="poses">تم</button></div>
+<!-- شبكة الحالات -->
+<div class="sheet" id="sheet-poses" aria-hidden="true" role="dialog" aria-label="اختار حالتك">
+  <div class="sheethead"><span>اختار حالتك</span><button class="x" type="button" data-close="poses">تم</button></div>
   <div class="sheetbody"><div class="grid" id="grid"></div></div>
 </div>
 
-<!-- سطر الوكيل -->
-<div class="sheet" id="sheet-line" aria-hidden="true" role="dialog" aria-label="اكتب سطر الوكيل">
-  <div class="sheethead"><span>سطر الوكيل</span><button class="x" type="button" data-close="line">إلغاء</button></div>
+<!-- سطر الأيجنت -->
+<div class="sheet" id="sheet-line" aria-hidden="true" role="dialog" aria-label="اكتب سطر الأيجنت">
+  <div class="sheethead"><span>سطر الأيجنت</span><button class="x" type="button" data-close="line">إلغاء</button></div>
   <div class="sheetbody">
     <p class="hint">اكتب السطر اللي يبان تحت صورتك. ٦٠ حرف بيظهروا، والباقي بيتقص.</p>
     <textarea id="lineText" maxlength="300" rows="3" placeholder="مثال: شغال على الكود، خلصت النص"></textarea>
@@ -79,11 +79,11 @@
   </div>
 </div>
 
-<!-- الراوتر -->
-<div class="sheet" id="sheet-router" aria-hidden="true" role="dialog" aria-label="الراوتر">
-  <div class="sheethead"><span>الراوتر</span><button class="x" type="button" data-close="router">تم</button></div>
+<!-- اللابتوب -->
+<div class="sheet" id="sheet-router" aria-hidden="true" role="dialog" aria-label="اللابتوب">
+  <div class="sheethead"><span>اللابتوب</span><button class="x" type="button" data-close="router">تم</button></div>
   <div class="sheetbody">
-    <p class="hint">التطبيق بيحاول يقرا الحالة من الراوتر على اللابتوب ويكتبها فيه. مش لاقيه؟ بيكمل بالحالة المحلية وبيقول إنه مش متزامن.</p>
+    <p class="hint">التطبيق بيحاول يقرا الحالة من اللابتوب على اللابتوب ويكتبها فيه. مش لاقيه؟ بيكمل بالحالة المحلية وبيقول إنه مش متزامن.</p>
     <p class="rstate" id="routerState">لسه مجرّبناش</p>
     <button class="send" id="retryRouter" type="button">جرّب تاني</button>
     <p class="hint small">الإعدادات في <code>config.json</code> — host و port و path.</p>

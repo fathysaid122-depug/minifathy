@@ -2,7 +2,7 @@
   "id": "./",
   "name": "على مزاجك",
   "short_name": "على مزاجك",
-  "description": "على مزاجك — حالته في إيده: صورة من ٢٨ وضعية، سطر، ووقت آخر تحديث.",
+  "description": "على مزاجك — حالته في إيده: صورة من ٢٨ حالة، سطر، ووقت آخر تحديث.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./?source=pwa",
@@ -35,7 +35,7 @@
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "اختيار الوضعية"
+      "label": "اختيار الحالة"
     },
     {
       "src": "screenshots/desktop.png",
