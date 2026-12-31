@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ديموهات فيديوهات تيك توك — ميني فتحي</title>
+<style>
+  :root{--bg:#07070b;--panel:#101018;--line:#23232f;--ink:#f4f4f8;--dim:#9394a8;--lime:#c8f542}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1a5566,transparent),var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:1000px;margin:0 auto;padding:64px 22px 80px}
+  h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 10px}
+  .lead{color:var(--dim);max-width:640px;margin:0 0 34px}
+  .list{display:grid;gap:16px}
+  a.card{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;text-decoration:none;color:inherit;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.18s}
+  a.card:hover{border-color:var(--lime);transform:translateY(-2px)}
+  .n{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;
+    background:linear-gradient(135deg,#1b1633,#0e0e16);border:1px solid var(--line);color:var(--lime)}
+  .t b{display:block;font-size:16px}
+  .t span{display:block;color:var(--dim);font-size:13px}
+  .go{color:var(--lime);font-size:13px;font-weight:700;white-space:nowrap}
+  footer{margin-top:40px;color:var(--dim);font-size:12.5px;text-align:center}
+  @media(max-width:600px){a.card{grid-template-columns:44px 1fr}.go{display:none}.n{width:44px;height:44px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>٤ فيديوهات تيك توك — تحليل وتنفيذ</h1>
+  <p class="lead">كل فيديو اتحلل لوحده، واتنفذ اللي جواه كديمو شغال في مجلد مستقل، وجنب كل ديمو ملف <code>README.md</code> فيه الملخص والمصدر والخطوات واللي اتنفذ واللي لسه.</p>
+  <div class="list">
+    <a class="card" href="01-motion-without-code/">
+      <div class="n">١</div>
+      <div class="t"><b>موقعك يتحرك من غير كود كتير</b><span>Spline · Unicorn Studio · Rive · LottieFiles — ٤ أنماط حركة</span></div>
+      <div class="go">افتح الديمو ←</div>
+    </a>
+    <a class="card" href="02-ai-site-designer-look/">
+      <div class="n">٢</div>
+      <div class="t"><b>شغل يبان معمول بإيد مصمم</b><span>Motionin · Oversight Supply · Motion Video · Tactile UI</span></div>
+      <div class="go">افتح الديمو ←</div>
+    </a>
+    <a class="card" href="03-figma-agent-prompt-kit/">
+      <div class="n">٣</div>
+      <div class="t"><b>Figma Agent — ٣ نصايح + باني برومبت</b><span>Design System بالاسم · ٣ Variations · إحساس الصورة</span></div>
+      <div class="go">افتح الديمو ←</div>
+    </a>
+    <a class="card" href="04-magic-ui-effects/">
+      <div class="n">٤</div>
+      <div class="t"><b>Magic UI — ١٠ مكوّنات جاهزة</b><span>Shimmer · Aurora · Meteors · Bento · Border Beam وغيرها</span></div>
+      <div class="go">افتح الديمو ←</div>
+    </a>
+  </div>
+  <footer>كل الديموهات HTML/CSS/JS خالص — من غير أي مكتبة خارجية.</footer>
+</div>
+</body>
+</html>
