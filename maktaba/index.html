@@ -50,7 +50,10 @@
   footer{margin-top:44px;color:var(--dim);font-size:12.5px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
   code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
   .hide{display:none}
-  .thumb{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:0 0 14px;aspect-ratio:1080/959;max-height:300px;object-fit:cover;background:var(--panel2)}
+  .thumbs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+  .thumbs .thumb{margin:0;flex:1 1 240px}
+  .thumb.tall{aspect-ratio:1080/1250}
+  .thumb{width:100%;max-width:420px;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:0 0 14px;aspect-ratio:1080/959;object-fit:cover;background:var(--panel2)}
   @media(max-width:620px){
     .wrap{padding:40px 16px 64px}
     .f{grid-template-columns:1fr;gap:2px;padding:10px 0}
@@ -63,10 +66,11 @@
   <h1>مكتبة فتحي</h1>
   <p class="lead">اقرأ المكتبة دي قبل أي مهمة فيها تصميم أو أداة أو دور على مرجع، عشان تختار من مكان واحد بدل ما تدوّر تاني.
     وأي إضافة جديدة بتتكتب في قسم <b>«إضافات جديدة»</b> في آخر الصفحة بتاريخها.</p>
-  <p class="meta">٤ فيديوهات · ٧ مؤثرات فيديو (وسكيل فيه ٥٦) · ١٠ أدوات حركة وديزاين · ١٠ أدوات من شغلنا — آخر تحديث 31 ديسمبر 2026</p>
+  <p class="meta">٤ فيديوهات · ٧ مؤثرات فيديو (وسكيل فيه ٥٦) · ١٣٤ نظام تصميم · ١٠ أدوات حركة وديزاين · ١٠ أدوات من شغلنا — آخر تحديث 31 ديسمبر 2026</p>
 
   <nav class="top">
     <a href="#videos">الفيديوهات</a>
+    <a href="#design-md">أنظمة تصميم</a>
     <a href="#fx">مؤثرات فيديو</a>
     <a href="#motion">أدوات الحركة والديزاين</a>
     <a href="#work">أدوات بنينا بيها</a>
@@ -136,6 +140,53 @@
       </div>
     </article>
     </div>
+  </section>
+
+  <section id="design-md">
+    <div class="sec-head"><h2>DESIGN.md — أنظمة تصميم جاهزة</h2><p>١٣٤ ملف نظام تصميم لبراندات حقيقية — تحط الملف في روت المشروع، والـAI يقراه قبل ما يكتب واجهة، فبيبني على نظام محدد بدل ما يخترع.</p></div>
+    <article class="card tool" id="dmd-repo">
+      <div class="thumbs">
+      <img class="thumb tall" src="design-md/repo-134.webp" alt="Awesome DESIGN.md — ١٣٤ ملف لبراندات زي Stripe وClaude وVercel وTesla" width="1080" height="1250" loading="lazy" decoding="async">
+      <img class="thumb tall" src="design-md/drop-in.webp" alt="شكل المشروع: DESIGN.md في روت my-project جنب src" width="1080" height="1250" loading="lazy" decoding="async">
+      </div>
+      <div class="hd"><span class="n">١</span><div><h3>Awesome DESIGN.md — ١٣٤ نظام تصميم جاهز للـAI</h3><p class="what">١٣٤ ملف DESIGN.md، كل واحد نظام تصميم كامل لبراند حقيقي: ألوان بأسماء وأدوار وhex، سلّم خطوط كامل، مسافات وزوايا، مكونات وحالاتها، ظلال، وDo&#39;s and Don&#39;ts. بتحطه في روت المشروع والـAI بيقراه قبل ما يكتب واجهة.</p></div></div>
+      <dl>
+      <div class="f"><dt>تنزيل كله</dt><dd><code>git clone --depth 1 https://github.com/VoltAgent/awesome-design-md.git</code></dd></div>
+      <div class="f"><dt>ملف واحد</dt><dd><code>curl -fsSL -o DESIGN.md https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/apple/DESIGN.md</code></dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>لاندينج أو واجهة بالـAI وعايز شكل متماسك من أول مرة · أو تعرف إزاي براند زي Apple أو Stripe أو Linear نظّم ألوانه · أو تاخده قالب وتكتب DESIGN.md بتاعك.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>عندك هوية بصرية أصلًا — اكتب بتاعك بدل ما تلبس هوية براند تاني · المشروع مش واجهات · محتاج كود أو صور أو خطوط (الملفات نص بس، وخطوط زي SF Pro مش مجانية) · خلط ملفين براند في نفس المشروع.</dd></div>
+      </dl>
+      <p class="note"><b>قبل ما تعتمد عليه:</b> الملفات دي تحليل من ناس تالتة، مش رسمي من البراندات. و٥٠ ملف منهم عليهم رخصة getdesign.md مش MIT — بتمنع إعادة النشر في كوليكشن عام أو التدريب. استخدمها إلهام أو ستارتنج بوينت.</p>
+      <div class="links">
+      <a class="out" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">الريبو ↗</a>
+      </div>
+    </article>
+    <article class="card tool" id="dmd-apple">
+      <img class="thumb tall" src="design-md/file-colors-fonts-buttons.webp" alt="جوه الملف: الألوان بالـhex، الخطوط ٦٤/٤٨/١٦px، والأزرار Primary وGhost" width="1080" height="1250" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٢</span><div><h3>Apple — DESIGN.md</h3><p class="what">٢٠ لون بالأدوار (Action Blue #0066cc · ink #1d1d1f · parchment #f5f5f7)، وSF Pro Display وText من ٥٦px لـ١٠px، ومسافات وزوايا وظلال، وDo&#39;s وDon&#39;ts.</p></div></div>
+      <dl>
+      <div class="f"><dt>الملف</dt><dd><code>design-md/apple/DESIGN.md</code> — ٣٧ كيلو</dd></div>
+      <div class="f"><dt>امتى تستخدمه</dt><dd>صفحة عايزة إحساس Apple: وايت سبيس كتير، الصورة هي البطل، وزر أزرق واحد · أو مرجع لكتابة نظامك.</dd></div>
+      <div class="f"><dt>امتى ما تستخدمهوش</dt><dd>المنتج مش جهاز أو صورة-أولًا · محتاج تعتمد على SF Pro تجاريًا — الخط مش مجاني.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/apple/DESIGN.md" target="_blank" rel="noopener">الملف ↗</a>
+      </div>
+    </article>
+    <article class="card tool" id="dmd-video">
+      <img class="thumb tall" src="design-md/all-same.webp" alt="تلات كروت واجهة شبه بعض: نفس الـgradient ونفس الكروت" width="1080" height="1250" loading="lazy" decoding="async">
+      <div class="hd"><span class="n">٣</span><div><h3>ليه الـAI بيعمل واجهات شبه بعض، وإزاي DESIGN.md بيحل ده</h3><p class="what">بيورّي إن الـAI بيرجع لنفس الـgradient ونفس الكروت لما مفيش نظام، وإن ملف DESIGN.md واحد في الروت بيخلي الشكل يبقى محدد.</p></div></div>
+      <dl>
+      <div class="f"><dt>الحساب والمدة</dt><dd>@ahmedgamal.vibestudio · 0:45</dd></div>
+      <div class="f"><dt>الأرقام</dt><dd>الريبو ١٤٩٬٨٥٣ نجمة · ١٣٤ فولدر · رخصة MIT</dd></div>
+      <div class="f"><dt>امتى ترجع له</dt><dd>لما تشوف شغلك طالع شبه أي حاجة تانية، أو قبل ما تبدأ واجهة وعايز تحدد النظام الأول.</dd></div>
+      <div class="f"><dt>امتى ما ترجعش له</dt><dd>لو المشروع مش واجهات، أو عندك نظام مكتوب بالفعل.</dd></div>
+      </dl>
+      <div class="links">
+      <a class="out" href="https://vt.tiktok.com/YSJut68mD3/" target="_blank" rel="noopener">فيديو تيك توك ↗</a>
+      <a class="out" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">الريبو ↗</a>
+      </div>
+    </article>
   </section>
 
   <section id="fx">
