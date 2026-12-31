@@ -7,6 +7,15 @@
   var AGENTS = "agents.json";
   var TASKS = "tasks.json";
   var STATE = "state.json";
+  var NOTES = "notes.json";
+  var RULES = "rules.json";
+  var SEED_RULES = [
+    "مفيش تسليم على مراحل — نتيجة واحدة لما تخلص.",
+    "التحليل والخطة قبل التنفيذ.",
+    "مفيش عنصر ملهوش وظيفة.",
+    "مفيش كلام عن النسخ.",
+    "مش تنفّذ المثال — تنفّذ الأعلى."
+  ];
   var GATE = [["rules", "القواعد"], ["skills", "المهارات"], ["design", "الديزاين"], ["persona", "الشخصية"], ["library", "المكتبة"], ["plan", "الخطة"]];
   var ST_LABEL = { working: "شغال", idle: "واقف", blocked: "متوقف", done: "خلص" };
   var T_LABEL = { todo: "لسه", doing: "شغال", done: "خلص" };
@@ -22,7 +31,8 @@
   var ACT_HOURS = 3;
 
   var S = {
-    agents: null, state: null, stateSha: null, lastFetchAt: 0, rules: [], reminders: [], files: [],
+    agents: null, state: null, stateSha: null, lastFetchAt: 0,
+    notes: [], notesSha: null, rulesList: [], rulesSha: null, noteEdit: null, nq: "", rules: [], reminders: [], files: [],
     tasks: [], taskSha: null, agentsSha: null, oldTasks: false, rawDoc: null,
     filter: "all", q: "", editing: null, loading: true, error: "", weekOff: 0, view: { kind: "home", section: "all" }
   };
@@ -550,7 +560,7 @@
           '<span class="ti">' + esc(t.title) + "</span></button>";
       };
       var body = timed.map(row).join("") + last.map(row).join("");
-      if (none.length) body += '<div class="wday"><h3>من غير وقت</h3>' + none.map(row).join("") + "</div>";
+      if (none.length) body += '<h4 class="wsub">من غير وقت</h4>' + none.map(row).join("");
       return '<div class="wday"><h3><span class="t">' + esc(root.MF_TZ ? root.MF_TZ.formatDay(k) : k) + "</span> · " + list.length + "</h3>" + body + "</div>";
     }).join("");
     if (!total) {
@@ -642,6 +652,102 @@
       '<span class="n">' + (n ? n + " مهمة الأسبوع ده" : "الأسبوع فاضي") + '</span><span class="a">افتح ›</span></button>';
     var b = $("weekOpen");
     if (b) b.addEventListener("click", function () { S.view = { kind: "week", section: "all" }; S.weekOff = 0; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
+  function saveNotes(msg) {
+    var doc = { updated_at: new Date().toISOString(), notes: S.notes };
+    writeJson(NOTES, doc, S.notesSha, msg).then(function (r) {
+      if (r.ok) { if (r.sha) S.notesSha = r.sha; toast("اتحفظ"); }
+      else toast("ما اتحفظش — جرّب تاني");
+    });
+  }
+  function saveRules(msg) {
+    var doc = { updated_at: new Date().toISOString(), rules: S.rulesList };
+    writeJson(RULES, doc, S.rulesSha, msg).then(function (r) {
+      if (r.ok) { if (r.sha) S.rulesSha = r.sha; toast("اتحفظ"); }
+      else toast("ما اتحفظش — جرّب تاني");
+    });
+  }
+
+  function renderNotes(now) {
+    var box = $("notesList");
+    if (!box) return;
+    var list = S.notes.slice().sort(function (a, b) {
+      return new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0);
+    });
+    if (S.nq) {
+      var q = S.nq.toLowerCase();
+      list = list.filter(function (n) { return ((n.title || "") + " " + (n.text || "") + " " + (n.subject || "")).toLowerCase().indexOf(q) >= 0; });
+    }
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">' + (S.nq ? "مفيش نوت بالبحث ده." : "لسه مفيش نوتس — اكتب نوت في السطر فوق.") + "</p>";
+      return;
+    }
+    box.innerHTML = list.map(function (n) {
+      var meta = [];
+      if (n.subject) meta.push(esc(n.subject));
+      var when = n.updated_at || n.created_at;
+      if (when) meta.push(esc(dayName(new Date(when))));
+      return '<div class="note2" data-note="' + esc(n.id) + '"><p class="nt">' + esc(n.title || "(بدون عنوان)") + "</p>" +
+        (n.text ? '<p class="nx">' + esc(n.text) + "</p>" : "") +
+        (meta.length ? '<p class="nm">' + meta.join(" · ") + "</p>" : "") + "</div>";
+    }).join("");
+  }
+
+  function openNote(n) {
+    S.noteEdit = n || null;
+    $("noteTitleLabel").textContent = n ? "تعديل نوت" : "نوت جديدة";
+    $("nTitle").value = n ? (n.title || "") : "";
+    $("nText").value = n ? (n.text || "") : "";
+    $("nSubject").value = n ? (n.subject || "") : "";
+    $("noteDel").hidden = !n;
+    $("noteMsg").textContent = "";
+    openSheet("noteSheet");
+    setTimeout(function () { $("nTitle").focus(); }, 100);
+  }
+
+  function saveNoteForm() {
+    var title = $("nTitle").value.trim();
+    var text = $("nText").value.trim();
+    var subj = $("nSubject").value.trim();
+    if (!title && !text) { $("noteMsg").textContent = "اكتب عنوان أو نص."; $("noteMsg").className = "note bad"; return; }
+    var nowIso = new Date().toISOString();
+    if (S.noteEdit) {
+      var n = S.notes.filter(function (x) { return x.id === S.noteEdit.id; })[0];
+      if (n) { n.title = title || (text.slice(0, 40)); n.text = text; n.subject = subj; n.updated_at = nowIso; }
+    } else {
+      S.notes.push({ id: "n" + Date.now().toString(36), title: title || text.slice(0, 40), text: text, subject: subj, created_at: nowIso, updated_at: nowIso });
+    }
+    saveNotes("نوتس: " + (S.noteEdit ? "تعديل " : "إضافة ") + (title || text).slice(0, 40));
+    closeSheet("noteSheet");
+    S.noteEdit = null;
+    renderAll();
+  }
+
+  function renderRules2() {
+    var box = $("rulesList2");
+    if (!box) return;
+    if (!S.rulesList.length) {
+      box.innerHTML = '<p class="empty">لسه مفيش قواعد محفوظة. الخمس قواعد اللي اتعلمتها من تصحيحك:</p>' +
+        SEED_RULES.map(function (r) { return '<div class="rule2"><p class="rtx">' + esc(r) + '</p><p class="rmeta">مقترحة — لسه مش محفوظة</p></div>'; }).join("") +
+        '<button class="btn pri" id="seedRules" type="button">احفظهم في المخزن</button>';
+      var s = $("seedRules");
+      if (s) s.addEventListener("click", function () {
+        var today = dkey(new Date().toISOString());
+        S.rulesList = SEED_RULES.map(function (r, i) {
+          return { id: "r" + (Date.now() + i).toString(36), text: r, source: "تصحيح من فتحي", from: "مراجعات الموقع", date: today };
+        });
+        saveRules("قواعد: الخمس قواعد الأولى");
+        renderAll();
+      });
+      return;
+    }
+    box.innerHTML = S.rulesList.map(function (r, i) {
+      var meta = [r.source || "", r.date || "", r.from ? "اتعلمتها من " + r.from : ""].filter(Boolean).map(esc).join(" · ");
+      return '<div class="rule2" data-rule="' + i + '"><p class="rtx">' + esc(r.text) + "</p>" +
+        (meta ? '<p class="rmeta">' + meta + "</p>" : "") +
+        '<div class="ract"><button type="button" data-redit="' + i + '">تعديل</button><button type="button" data-rdel="' + i + '">مسح</button></div></div>';
+    }).join("");
   }
 
   function renderAgents() {
@@ -783,6 +889,10 @@
     if (agents) agents.hidden = !(ok && v.kind === "agents");
     var wk = $("weekView");
     if (wk) wk.hidden = !(ok && v.kind === "week");
+    var nv = $("notesView");
+    if (nv) nv.hidden = !(ok && v.kind === "notes");
+    var rv = $("rulesView");
+    if (rv) rv.hidden = !(ok && v.kind === "rules");
     if (v.kind === "tasks") {
       $("listTitle").textContent = v.section === "all" ? "كل المهام" : v.section === "done" ? "خلص مؤخرًا" : sectName(v.section);
       $("addBtn").hidden = false;
@@ -797,6 +907,8 @@
       renderCards(now);
       renderWeekEntry(now);
       renderWeek(now);
+      renderNotes(now);
+      renderRules2();
       fillActSheet(now);
       notifyDue(now);
       renderAgents();
@@ -810,8 +922,10 @@
   function refresh() {
     if (!ready()) { S.loading = false; renderAll(); return Promise.resolve(); }
     S.loading = true; renderAll();
-    return Promise.all([readJson(AGENTS), readJson(TASKS), readJson(STATE)]).then(function (res) {
-      var a = res[0], t = res[1], st = res[2];
+    return Promise.all([readJson(AGENTS), readJson(TASKS), readJson(STATE), readJson(NOTES), readJson(RULES)]).then(function (res) {
+      var a = res[0], t = res[1], st = res[2], nt = res[3], rl = res[4];
+      if (nt.ok) { S.notes = (nt.doc && Array.isArray(nt.doc.notes)) ? nt.doc.notes : []; S.notesSha = nt.sha; }
+      if (rl.ok) { S.rulesList = (rl.doc && Array.isArray(rl.doc.rules)) ? rl.doc.rules : []; S.rulesSha = rl.sha; }
       S.loading = false;
       S.error = a.ok && t.ok ? "" : (!a.ok ? a.error : t.error);
       if (st.ok) { S.state = st.doc && typeof st.doc === "object" ? st.doc : null; S.stateSha = st.sha; }
@@ -951,7 +1065,7 @@
     $("taskClose").addEventListener("click", function () { closeSheet("taskSheet"); });
     $("syncClose").addEventListener("click", function () { closeSheet("syncSheet"); });
     function goHome() { S.view = { kind: "home", section: "all" }; S.q = ""; S.filter = "all"; var qi = $("q"); if (qi) qi.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    ["backBtn", "backBtn2", "backBtn3"].forEach(function (id) {
+    ["backBtn", "backBtn2", "backBtn3", "backBtn4", "backBtn5"].forEach(function (id) {
       var bb = $(id);
       if (bb) bb.addEventListener("click", goHome);
     });
@@ -966,6 +1080,91 @@
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    // النوتس
+    var nq = $("nq");
+    if (nq) nq.addEventListener("input", function (e) { S.nq = e.target.value.trim(); renderNotes(nowMs()); });
+    var na = $("noteAdd");
+    if (na) na.addEventListener("click", function () { openNote(null); });
+    var qn = $("quickNote");
+    if (qn) qn.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var v = qn.value.trim();
+      if (!v) return;
+      var nowIso = new Date().toISOString();
+      S.notes.push({ id: "n" + Date.now().toString(36), title: v.slice(0, 60), text: "", subject: "", created_at: nowIso, updated_at: nowIso });
+      qn.value = "";
+      saveNotes("نوتس: إضافة " + v.slice(0, 40));
+      renderAll();
+    });
+    var nl = $("notesList");
+    if (nl) nl.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-note]") : null;
+      if (!b) return;
+      var n = S.notes.filter(function (x) { return x.id === b.getAttribute("data-note"); })[0];
+      if (n) openNote(n);
+    });
+    var ncl = $("noteClose");
+    if (ncl) ncl.addEventListener("click", function () { closeSheet("noteSheet"); });
+    var nsh = $("noteSheet");
+    if (nsh) nsh.addEventListener("click", function (e) { if (e.target === nsh) closeSheet("noteSheet"); });
+    var nsv = $("noteSave");
+    if (nsv) nsv.addEventListener("click", saveNoteForm);
+    var ndl = $("noteDel");
+    if (ndl) ndl.addEventListener("click", function () {
+      if (!S.noteEdit) return;
+      var id = S.noteEdit.id;
+      S.notes = S.notes.filter(function (x) { return x.id !== id; });
+      saveNotes("نوتس: مسح");
+      closeSheet("noteSheet");
+      S.noteEdit = null;
+      renderAll();
+    });
+
+    // القواعد
+    var qr = $("quickRule");
+    if (qr) qr.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var v = qr.value.trim();
+      if (!v) return;
+      S.rulesList.push({ id: "r" + Date.now().toString(36), text: v, source: "من فتحي", from: "", date: dkey(new Date().toISOString()) });
+      qr.value = "";
+      saveRules("قواعد: إضافة");
+      renderAll();
+    });
+    var rl2 = $("rulesList2");
+    if (rl2) rl2.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var ed = t.closest("[data-redit]"), dl = t.closest("[data-rdel]"), sv = t.closest("[data-rsave]");
+      var card = t.closest("[data-rule]");
+      var i = card ? Number(card.getAttribute("data-rule")) : -1;
+      if (ed) {
+        var r = S.rulesList[i];
+        if (!r) return;
+        card.innerHTML = '<textarea rows="3" id="rEditBox">' + esc(r.text) + "</textarea>" +
+          '<div class="ract"><button type="button" data-rsave="' + i + '">حفظ</button><button type="button" data-rdel="' + i + '">مسح</button></div>';
+        var tb = $("rEditBox");
+        if (tb) tb.focus();
+        return;
+      }
+      if (sv) {
+        var box2 = $("rEditBox");
+        var txt = box2 ? box2.value.trim() : "";
+        if (txt && S.rulesList[i]) {
+          S.rulesList[i].text = txt;
+          S.rulesList[i].date = dkey(new Date().toISOString());
+          saveRules("قواعد: تعديل");
+        }
+        renderAll();
+        return;
+      }
+      if (dl) {
+        S.rulesList = S.rulesList.filter(function (x, j) { return j !== i; });
+        saveRules("قواعد: مسح");
+        renderAll();
+      }
+    });
+
     var ac = $("actClose");
     if (ac) ac.addEventListener("click", function () { closeSheet("actSheet"); });
     var ash = $("actSheet");
@@ -988,7 +1187,7 @@
       [].slice.call(navSheet.querySelectorAll("[data-nav]")).forEach(function (b) {
         b.addEventListener("click", function () {
           var v = b.getAttribute("data-nav");
-          S.view = { kind: v === "agents" ? "agents" : v === "week" ? "week" : "home", section: "all" };
+          S.view = { kind: (v === "agents" || v === "week" || v === "notes" || v === "rules") ? v : "home", section: "all" };
           if (v === "week") S.weekOff = 0;
           closeSheet("navSheet");
           renderAll();

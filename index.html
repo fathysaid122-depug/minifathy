@@ -209,6 +209,17 @@
   .pp{ color:var(--dim); }
   .rlab{ font-size:var(--fs-s); color:var(--dim); align-self:center; }
   .rbtn{ font-size:13px; padding:0 12px; }
+  .wsub{ font-size:12px; color:var(--dim); font-weight:700; margin:8px 0 6px; }
+  .note2{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:11px var(--sp4); margin-bottom:7px; cursor:pointer; }
+  .note2 .nt{ font-size:calc(14px * var(--fscale)); font-weight:700; margin:0; }
+  .note2 .nx{ font-size:13px; color:var(--soft); margin:3px 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .note2 .nm{ font-size:12px; color:var(--dim); margin:5px 0 0; }
+  .rule2{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:11px var(--sp4); margin-bottom:7px; }
+  .rule2 .rtx{ font-size:calc(14px * var(--fscale)); font-weight:600; margin:0; }
+  .rule2 .rmeta{ font-size:12px; color:var(--dim); margin:5px 0 0; }
+  .rule2 .ract{ display:flex; gap:6px; margin-top:8px; }
+  .rule2 .ract button{ font:inherit; font-size:12.5px; min-height:36px; padding:0 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; }
+  .rule2 textarea{ width:100%; font:inherit; font-size:14px; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); }
   .moodbar .dot{ width:8px; height:8px; border-radius:50%; background:var(--dim); flex:0 0 auto; }
   .moodbar.bad .dot{ background:var(--danger); } .moodbar.bad b{ color:var(--danger); }
   .moodbar.ok .dot{ background:var(--ok); } .moodbar.ok b{ color:var(--ok); }
@@ -311,7 +322,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=127"></script>
+<script src="theme.js?v=128"></script>
 </head>
 <body>
 
@@ -337,6 +348,28 @@
     <div id="weekEntry"></div>
     <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
     <div id="cardsGrid" class="cards"></div>
+  </section>
+
+  <section id="notesView" hidden>
+    <div class="listhead">
+      <button class="backbtn" id="backBtn4" type="button">رجوع</button>
+      <h2>النوتس</h2>
+    </div>
+    <div class="tools">
+      <input class="search" id="nq" type="search" placeholder="دوّر في النوتس" autocomplete="off">
+      <button class="icobtn" id="noteAdd" type="button">+ نوت</button>
+    </div>
+    <input class="quickadd" id="quickNote" type="text" placeholder="نوت جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
+    <div id="notesList"></div>
+  </section>
+
+  <section id="rulesView" hidden>
+    <div class="listhead">
+      <button class="backbtn" id="backBtn5" type="button">رجوع</button>
+      <h2>قواعد التعامل</h2>
+    </div>
+    <input class="quickadd" id="quickRule" type="text" placeholder="قاعدة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
+    <div id="rulesList2"></div>
   </section>
 
   <section id="weekView" hidden>
@@ -430,6 +463,17 @@
 </div>
 
 
+<div class="sheet" id="noteSheet" aria-hidden="true">
+  <div class="sheetbox">
+    <div class="sheethead"><span id="noteTitleLabel">نوت</span><button class="x" id="noteClose" type="button">تم</button></div>
+    <label class="fld"><span>العنوان</span><input id="nTitle" type="text" autocomplete="off"></label>
+    <label class="fld"><span>النص</span><textarea id="nText" rows="5"></textarea></label>
+    <label class="fld"><span>المادة (اختياري)</span><input id="nSubject" type="text" autocomplete="off"></label>
+    <div class="act"><button class="btn pri" id="noteSave" type="button">حفظ</button><button class="btn" id="noteDel" type="button">مسح</button></div>
+    <p class="note" id="noteMsg"></p>
+  </div>
+</div>
+
 <div class="sheet" id="actSheet" aria-hidden="true">
   <div class="sheetbox">
     <div class="sheethead"><span>أنا دلوقتي</span><button class="x" id="actClose" type="button">تم</button></div>
@@ -450,6 +494,8 @@
     <div class="sheethead"><span>أقسام الموقع</span><button class="x" id="navClose" type="button">تم</button></div>
     <button class="navrow" type="button" data-nav="home">المهام</button>
     <button class="navrow" type="button" data-nav="week">الأسبوع</button>
+    <button class="navrow" type="button" data-nav="notes">النوتس</button>
+    <button class="navrow" type="button" data-nav="rules">قواعد التعامل</button>
     <button class="navrow" type="button" id="installBtn">ثبّت على الشاشة</button>
     <button class="navrow" type="button" data-nav="agents">الوكلاء</button>
     <a class="navrow" href="maktaba/index.html">المكتبة</a>
@@ -460,8 +506,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=127"></script>
-<script src="minifathy-cloud.js?v=127"></script>
-<script src="dashboard.js?v=127"></script>
+<script src="tz.js?v=128"></script>
+<script src="minifathy-cloud.js?v=128"></script>
+<script src="dashboard.js?v=128"></script>
 </body>
 </html>
