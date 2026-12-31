@@ -30,10 +30,10 @@
     if (!ts) return "";
     var d = new Date(ts);
     if (isNaN(d.getTime())) return "";
-    try { return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
+    try { return d.toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
   }
   function dayName(d) {
-    try { return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "short" }); } catch (e) { return d.toDateString(); }
+    try { return d.toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "short" }); } catch (e) { return d.toDateString(); }
   }
   function lateText(due, now) {
     var m = Math.round((now - new Date(due).getTime()) / 60000);
