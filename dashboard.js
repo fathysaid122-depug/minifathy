@@ -13,7 +13,7 @@
   var S = {
     agents: null, rules: [], reminders: [], files: [],
     tasks: [], taskSha: null, agentsSha: null, oldTasks: false, rawDoc: null,
-    filter: "all", q: "", editing: null, loading: true, error: "", view: { kind: "home", section: "all" }
+    filter: "all", q: "", editing: null, loading: true, error: "", weekOff: 0, view: { kind: "home", section: "all" }
   };
 
   function $(id) { return document.getElementById(id); }
@@ -30,9 +30,11 @@
     if (!ts) return "";
     var d = new Date(ts);
     if (isNaN(d.getTime())) return "";
+    if (root.MF_TZ) return root.MF_TZ.clock(d);
     try { return d.toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
   }
   function dayName(d) {
+    if (root.MF_TZ) { try { return root.MF_TZ.formatDay(root.MF_TZ.dateKey(d)); } catch (e) {} }
     try { return d.toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "short" }); } catch (e) { return d.toDateString(); }
   }
   function toLocalInput(iso) {
@@ -205,6 +207,32 @@
     "todo-01MA9WV8GX40GM8F7HWT8CK3BS": "personal",
     "todo-01MAVNBE6BJY88EA27NSEPNS4G": "personal"
   };
+  function dkey(iso) {
+    if (!iso) return "";
+    if (root.MF_TZ) return root.MF_TZ.dateKey(iso);
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function todayKey() { return dkey(new Date().toISOString()); }
+  function slotOf(iso) {
+    var c = clock(iso);
+    if (!c || c === "00:00") return "";
+    if (c === "23:59") return "آخر اليوم";
+    return c;
+  }
+  function weekKeys(now) {
+    var base = dkey(new Date(now).toISOString());
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(root.MF_TZ ? root.MF_TZ.addDaysKey(base, (S.weekOff || 0) * 7 + i) : base);
+    return out;
+  }
+  function weekTasks(now) {
+    var keys = weekKeys(now);
+    return S.tasks.filter(function (t) { return t.due && keys.indexOf(dkey(t.due)) >= 0; });
+  }
+
   function sectionOf(t) { return SECT[t.id] || "other"; }
   function sectName(k) {
     for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === k) return SECTIONS[i].name;
@@ -243,6 +271,28 @@
         why: owner(r) + (r.due ? dayName(new Date(r.due)) + " · " + clock(r.due) : sectName(sectionOf(r))) };
     }
     return null;
+  }
+
+  function moodOf(now) {
+    var open = S.tasks.filter(function (t) { return t.status !== "done"; });
+    var late = open.filter(function (t) { return isLate(t, now); });
+    var tk = todayKey();
+    var todayTasks = open.filter(function (t) { return t.due && dkey(t.due) === tk; });
+    var doneToday = S.tasks.filter(function (t) { return t.status === "done" && t.updated_at && dkey(t.updated_at) === tk; });
+    var one = function (n) { return n === 1 ? "مهمة واحدة" : n + " مهام"; };
+    if (late.length) return { k: "مضغوط", line: "فاضل " + one(late.length) + " متأخرة", tone: "bad" };
+    if (!open.length) return { k: "مرتاح", line: doneToday.length ? "خلصت " + one(doneToday.length) + " النهاردة" : "مفيش حاجة عليك", tone: "ok" };
+    if (todayTasks.length) return { k: "شغال", line: "فاضل " + one(todayTasks.length) + " النهاردة", tone: "work" };
+    return { k: "فاضي", line: "مفيش حاجة النهاردة", tone: "" };
+  }
+
+  function renderMood(now) {
+    var box = $("moodBar");
+    if (!box) return;
+    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
+    var m = moodOf(now);
+    box.className = "moodbar " + m.tone;
+    box.innerHTML = '<span class="dot"></span><b>' + esc(m.k) + '</b><span>· ' + esc(m.line) + "</span>";
   }
 
   function gaugeHtml(now) {
@@ -344,6 +394,56 @@
   }
 
   /* ── الوكلاء ── */
+  function renderWeek(now) {
+    var box = $("weekList");
+    if (!box) return;
+    var keys = weekKeys(now);
+    var range = $("wkRange");
+    if (range) {
+      var f = function (k) { return root.MF_TZ ? root.MF_TZ.formatDay(k) : k; };
+      range.textContent = f(keys[0]) + " — " + f(keys[6]);
+    }
+    var all = S.tasks.filter(function (t) { return t.due && dkey(t.due); });
+    var total = 0;
+    var html = keys.map(function (k) {
+      var list = all.filter(function (t) { return dkey(t.due) === k; });
+      if (!list.length) return "";
+      total += list.length;
+      var timed = list.filter(function (t) { return slotOf(t.due) && slotOf(t.due) !== "آخر اليوم"; })
+        .sort(function (a, b) { return new Date(a.due) - new Date(b.due); });
+      var last = list.filter(function (t) { return slotOf(t.due) === "آخر اليوم"; });
+      var none = list.filter(function (t) { return !slotOf(t.due); });
+      var row = function (t) {
+        var late = isLate(t, now);
+        return '<button class="wev ' + (late ? "late " : "") + (t.status === "done" ? "done" : "") + '" type="button" data-wid="' + esc(t.id) + '">' +
+          '<span class="h">' + esc(slotOf(t.due) || "من غير وقت") + "</span>" +
+          '<span class="ti">' + esc(t.title) + "</span></button>";
+      };
+      var body = timed.map(row).join("") + last.map(row).join("");
+      if (none.length) body += '<div class="wday"><h3>من غير وقت</h3>' + none.map(row).join("") + "</div>";
+      return '<div class="wday"><h3><span class="t">' + esc(root.MF_TZ ? root.MF_TZ.formatDay(k) : k) + "</span> · " + list.length + "</h3>" + body + "</div>";
+    }).join("");
+    if (!total) {
+      box.innerHTML = '<div class="bigstate"><p class="l1">الأسبوع فاضي</p><p class="l2">مفيش مهام بميعاد في الأسبوع ده.</p>' +
+        '<div class="act"><button class="btn pri" id="wkAdd" type="button">+ مهمة</button></div></div>';
+      var a = $("wkAdd");
+      if (a) a.addEventListener("click", function () { openTask(null); });
+      return;
+    }
+    box.innerHTML = html;
+  }
+
+  function renderWeekEntry(now) {
+    var box = $("weekEntry");
+    if (!box) return;
+    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
+    var n = weekTasks(now).filter(function (t) { return t.status !== "done"; }).length;
+    box.innerHTML = '<button class="weekbar" id="weekOpen" type="button"><span class="k">الأسبوع</span>' +
+      '<span class="n">' + (n ? n + " مهمة الأسبوع ده" : "الأسبوع فاضي") + '</span><span class="a">افتح ›</span></button>';
+    var b = $("weekOpen");
+    if (b) b.addEventListener("click", function () { S.view = { kind: "week", section: "all" }; S.weekOff = 0; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
   function renderAgents() {
     var box = $("agentsList");
     if (!box) return;
@@ -480,6 +580,8 @@
     if (home) home.hidden = v.kind !== "home";
     if (list) list.hidden = !(ok && v.kind === "tasks");
     if (agents) agents.hidden = !(ok && v.kind === "agents");
+    var wk = $("weekView");
+    if (wk) wk.hidden = !(ok && v.kind === "week");
     if (v.kind === "tasks") {
       $("listTitle").textContent = v.section === "all" ? "كل المهام" : v.section === "done" ? "خلص مؤخرًا" : sectName(v.section);
       $("addBtn").hidden = false;
@@ -490,8 +592,11 @@
     var now = nowMs();
     renderState();
     renderBoss(now);
+    renderMood(now);
     if (stateKind() === "ok") {
       renderCards(now);
+      renderWeekEntry(now);
+      renderWeek(now);
       renderAgents();
       renderRules();
       renderList(now);
@@ -611,7 +716,7 @@
     $("taskClose").addEventListener("click", function () { closeSheet("taskSheet"); });
     $("syncClose").addEventListener("click", function () { closeSheet("syncSheet"); });
     function goHome() { S.view = { kind: "home", section: "all" }; S.q = ""; S.filter = "all"; var qi = $("q"); if (qi) qi.value = ""; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    ["backBtn", "backBtn2"].forEach(function (id) {
+    ["backBtn", "backBtn2", "backBtn3"].forEach(function (id) {
       var bb = $(id);
       if (bb) bb.addEventListener("click", goHome);
     });
@@ -634,7 +739,8 @@
       [].slice.call(navSheet.querySelectorAll("[data-nav]")).forEach(function (b) {
         b.addEventListener("click", function () {
           var v = b.getAttribute("data-nav");
-          S.view = { kind: v === "agents" ? "agents" : "home", section: "all" };
+          S.view = { kind: v === "agents" ? "agents" : v === "week" ? "week" : "home", section: "all" };
+          if (v === "week") S.weekOff = 0;
           navSheet.setAttribute("aria-hidden", "true");
           renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -671,6 +777,16 @@
       openSheet("syncSheet");
     });
     $("addBtn").addEventListener("click", function () { openTask(null); });
+    var wp = $("wkPrev"), wn = $("wkNext");
+    if (wp) wp.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) - 1; renderAll(); });
+    if (wn) wn.addEventListener("click", function () { S.weekOff = (S.weekOff || 0) + 1; renderAll(); });
+    var wl = $("weekList");
+    if (wl) wl.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-wid]") : null;
+      if (!b) return;
+      var t = S.tasks.filter(function (x) { return x.id === b.getAttribute("data-wid"); })[0];
+      if (t) openTask(t);
+    });
     var qa = $("quickAdd");
     if (qa) qa.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;

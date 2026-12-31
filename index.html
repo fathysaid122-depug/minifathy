@@ -41,7 +41,8 @@
   .wrap{ max-width:640px; margin:0 auto; padding:0 14px; }
   header{ position:sticky; top:0; z-index:5; background:var(--bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
   header .wrap{ display:flex; align-items:center; gap:9px; height:52px; }
-  .avatar{ width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
+  .avatar{ width:30px; height:30px; border-radius:50%; object-fit:cover; background:var(--panel);
+    box-shadow:0 0 0 2.5px #fff, 0 0 0 3.5px var(--line), 0 2px 6px rgba(0,0,0,.16); }
   h1{ font-size:calc(15px * var(--fscale)); margin:0; font-weight:700; letter-spacing:-.2px; }
   .spacer{ flex:1 1 auto; }
   .icobtn{
@@ -191,6 +192,31 @@
     border:1px solid var(--line); background:var(--panel2); color:var(--ink); margin-bottom:9px; }
   .quickadd::placeholder{ color:var(--dim); }
   .boss .rule{ font-size:var(--fs-s); color:var(--dim); margin:var(--sp3) 0 0; }
+  .moodbar{ display:flex; align-items:center; gap:var(--sp2); margin-top:12px; padding:0 2px; font-size:var(--fs-s); }
+  .moodbar .dot{ width:8px; height:8px; border-radius:50%; background:var(--dim); flex:0 0 auto; }
+  .moodbar.bad .dot{ background:var(--danger); } .moodbar.bad b{ color:var(--danger); }
+  .moodbar.ok .dot{ background:var(--ok); } .moodbar.ok b{ color:var(--ok); }
+  .moodbar.work .dot{ background:var(--accent); } .moodbar.work b{ color:var(--accent); }
+  .moodbar b{ font-weight:700; }
+  .moodbar span{ color:var(--dim); }
+  .weekbar{ display:flex; align-items:center; gap:var(--sp3); width:100%; margin-top:12px; cursor:pointer; font:inherit;
+    color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:12px var(--sp4); text-align:start; }
+  .weekbar .k{ font-weight:700; font-size:calc(14px * var(--fscale)); }
+  .weekbar .n{ flex:1 1 auto; color:var(--dim); font-size:var(--fs-s); }
+  .weekbar .a{ color:var(--accent); font-size:var(--fs-s); font-weight:700; }
+  .weeknav{ display:flex; align-items:center; justify-content:space-between; gap:var(--sp2); margin:0 0 12px; }
+  .weeknav .r{ font-size:13.5px; font-weight:700; text-align:center; flex:1 1 auto; }
+  .wday{ margin-bottom:var(--sp5); }
+  .wday h3{ font-size:var(--fs-s); color:var(--dim); font-weight:700; margin:0 0 var(--sp2); }
+  .wday h3 .t{ color:var(--ink); }
+  .wev{ display:flex; align-items:center; gap:var(--sp3); width:100%; cursor:pointer; font:inherit; color:var(--ink); text-align:start;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r-sm); padding:10px var(--sp3); margin-bottom:6px; }
+  .wev .h{ flex:0 0 auto; min-width:58px; color:var(--dim); font-size:13px; font-variant-numeric:tabular-nums; }
+  .wev .ti{ flex:1 1 auto; font-size:calc(14px * var(--fscale)); font-weight:600; }
+  .wev.late{ border-color:var(--danger); }
+  .wev.late .h{ color:var(--danger); }
+  .wev.done{ opacity:.6; }
+  .wev.done .ti{ text-decoration:line-through; }
   .taskgrp{ margin-bottom:var(--sp5); }
   .taskgrp h3{ display:flex; align-items:center; gap:var(--sp2); font-size:var(--fs-s); color:var(--dim);
     font-weight:700; margin:0 0 var(--sp2); }
@@ -262,7 +288,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=120"></script>
+<script src="theme.js?v=121"></script>
 </head>
 <body>
 
@@ -281,11 +307,26 @@
   <div id="stateBox"></div>
 
   <section id="homeView" hidden>
+    <div id="moodBar" class="moodbar"></div>
     <div class="board">
       <div id="boss"></div>
       <div id="gaugeBox"></div>
     </div>
     <div id="cardsGrid" class="cards"></div>
+    <div id="weekEntry"></div>
+  </section>
+
+  <section id="weekView" hidden>
+    <div class="listhead">
+      <button class="backbtn" id="backBtn3" type="button">رجوع</button>
+      <h2>الأسبوع</h2>
+    </div>
+    <div class="weeknav">
+      <button class="icobtn" id="wkPrev" type="button">السابق</button>
+      <span class="r" id="wkRange"></span>
+      <button class="icobtn" id="wkNext" type="button">التالي</button>
+    </div>
+    <div id="weekList"></div>
   </section>
 
   <section id="listView" hidden>
@@ -370,6 +411,7 @@
   <div class="sheetbox">
     <div class="sheethead"><span>أقسام الموقع</span><button class="x" id="navClose" type="button">تم</button></div>
     <button class="navrow" type="button" data-nav="home">المهام</button>
+    <button class="navrow" type="button" data-nav="week">الأسبوع</button>
     <button class="navrow" type="button" data-nav="agents">الوكلاء</button>
     <a class="navrow" href="maktaba/index.html">المكتبة</a>
     <a class="navrow" href="designs/index.html">التصاميم</a>
@@ -379,7 +421,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="minifathy-cloud.js?v=120"></script>
-<script src="dashboard.js?v=120"></script>
+<script src="tz.js?v=121"></script>
+<script src="minifathy-cloud.js?v=121"></script>
+<script src="dashboard.js?v=121"></script>
 </body>
 </html>

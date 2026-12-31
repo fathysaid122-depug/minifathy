@@ -14,8 +14,6 @@ var SHELL = [
   "manifest.json",
   "maktaba/index.html",
   "designs/index.html",
-  "plan/index.html",
-  "plan/",
   "icons/icon-96.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -80,11 +78,11 @@ self.addEventListener("fetch", function (event) {
         try {
           var fresh = await fetch(req);
           var cache = await caches.open(VERSION);
-          cache.put(req, fresh.clone()).catch(function () {});
+          cache.put("index.html", fresh.clone()).catch(function () {});
           return fresh;
         } catch (e) {
           var cache2 = await caches.open(VERSION);
-          return (await cache2.match(req)) || (await cache2.match("index.html")) || (await cache2.match("./")) || Response.error();
+          return (await cache2.match("index.html")) || (await cache2.match("./")) || Response.error();
         }
       })()
     );
@@ -134,4 +132,3 @@ self.addEventListener("fetch", function (event) {
 self.addEventListener("message", function (event) {
   if (event.data === "skip-waiting") self.skipWaiting();
 });
-
