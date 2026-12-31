@@ -20,8 +20,8 @@
     },
     olive: {
       name: "أخضر زيتي",
-      light: { bg: "#f1f3ea", panel: "#fbfdf6", panel2: "#e6ead9", line: "#d2d8c2", ink: "#171a12", dim: "#59614b", soft: "#333a28", accent: "#4f6b31", warn: "#6f5410", danger: "#9c3129" , ok: "#456a24" },
-      dark:  { bg: "#12150f", panel: "#191d16", panel2: "#0e110c", line: "#2f3728", ink: "#eef1e6", dim: "#9aa48c", soft: "#cfd6c2", accent: "#a6c470", warn: "#d5ab55", danger: "#ef7d6d" , ok: "#a6c470" }
+      light: { bg: "#f1f3ea", panel: "#fbfdf6", panel2: "#e6ead9", line: "#d2d8c2", ink: "#171a12", dim: "#59614b", soft: "#333a28", accent: "#4f6b31", warn: "#6f5410", danger: "#9c3129" , ok: "#2f7a3a" },
+      dark:  { bg: "#12150f", panel: "#191d16", panel2: "#0e110c", line: "#2f3728", ink: "#eef1e6", dim: "#9aa48c", soft: "#cfd6c2", accent: "#a6c470", warn: "#d5ab55", danger: "#ef7d6d" , ok: "#79d18d" }
     }
   };
 
@@ -91,7 +91,7 @@
         "--ink": p.ink, "--dim": p.dim, "--soft": p.soft,
         "--accent": accent, "--on-accent": onAccent(accent),
         "--warn": p.warn, "--danger": p.danger, "--ok": p.ok,
-        "--lime": accent, "--cyan": accent, "--amber": p.warn, "--red": p.danger, "--violet": accent
+        "--amber": p.warn, "--red": p.danger, "--ok": p.ok
       }
     };
   }
@@ -239,8 +239,7 @@
       var cDim = contrast(p3.dim, p3.bg).toFixed(1);
       var cAcc = contrast(acc, p3.bg).toFixed(1);
       var cBtn = contrast(onAccent(acc), acc).toFixed(1);
-      note.textContent = "التباين: نص " + cInk + ":1 · نص باهت " + cDim + ":1 · لون التمييز " + cAcc + ":1 · نص فوق زرار التمييز " + cBtn + ":1";
-      note.className = "note" + (Math.min(+cInk, +cDim, +cAcc, +cBtn) >= 4.5 ? "" : " bad");
+      if (note) { note.textContent = ""; note.className = "note"; }
     }
   }
 

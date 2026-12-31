@@ -482,15 +482,6 @@
     return { k: "فاضي", line: "مفيش حاجة عليك", tone: "" };
   }
 
-  function renderMood(now) {
-    var box = $("moodBar");
-    if (!box) return;
-    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
-    var m = moodOf(now);
-    box.className = "moodbar " + m.tone;
-    box.innerHTML = '<span class="dot"></span><b>' + esc(m.k) + '</b><span>· ' + esc(m.line) + "</span>";
-  }
-
   function gaugeHtml(now) {
     var mine = S.tasks.filter(function (t) { return t.owner === "فتحي"; });
     var mineDone = mine.filter(function (t) { return t.status === "done"; }).length;
@@ -616,7 +607,7 @@
     var s = statusNow(now);
     var upd = S.lastFetchAt ? "آخر تحديث " + clock(S.lastFetchAt) : "";
     box.innerHTML = '<div class="wcard ' + s.tone + '">' +
-      '<img class="wimg" src="icons/icon-192.png" alt="">' +
+      '<img class="wimg" src="icons/mood-' + s.tone + '.png" alt="" data-mood="' + s.tone + '" onerror="this.onerror=null;this.src=\'icons/icon-192.png\'">' +
       '<div class="wbody"><p class="wstate">' + esc(s.k) + "</p>" +
       '<p class="wline">' + esc(s.line) + "</p>" +
       '<div class="wfoot">' + actChip(now) + (upd ? '<span class="wupd">' + esc(upd) + "</span>" : "") + "</div></div></div>";
@@ -671,15 +662,21 @@
     box.innerHTML = '<div class="boss"><div class="dtext">' +
       '<span class="k">' + esc(b.k) + '</span><p class="t">' + esc(b.t) + '</p>' +
       '<p class="why">' + esc(b.why) + (soon || late ? ' · <span class="remtag">تذكير</span>' : "") +
-      (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") + "</p>" +
+      (b.task && b.task.postpone ? ' · <span class="pp">اتأجلت ' + b.task.postpone + "×</span>" : "") +
+      ' <button class="whybtn" id="whyLink" type="button">ليه دي؟</button></p>' +
       '<div class="act" id="bossAct">' +
         (started
           ? '<button class="btn pri" id="bossDone" type="button">خلص</button>'
           : '<button class="btn pri" id="bossStart" type="button">ابدأ</button><button class="btn" id="bossDone2" type="button">خلص</button>') +
         '<button class="btn" id="bossSkip" type="button">مش دلوقتي</button>' +
       "</div>" +
-      '<p class="rule">القرار: متأخر ← ميعاد خلال ٢٤ ساعة ← ميعاد النهاردة ← وكيل موقّف ← الأقدم</p>' +
+      '<p class="rule" id="ruleLine" hidden>القرار: متأخر ← ميعاد خلال ٢٤ ساعة ← ميعاد النهاردة ← وكيل موقّف ← الأقدم</p>' +
       "</div>" + gaugeHtml(now) + "</div>";
+    var wl = $("whyLink");
+    if (wl) wl.addEventListener("click", function () {
+      var rl = $("ruleLine");
+      if (rl) rl.hidden = !rl.hidden;
+    });
     var st1 = $("bossStart");
     if (st1) st1.addEventListener("click", function () { setStatus(b.task.id, "doing"); });
     var dn = $("bossDone") || $("bossDone2");
@@ -831,30 +828,6 @@
       if (!isFinite(due) || due > soon) return false;
       return muted[t.id] !== t.due;
     }).sort(function (a, b) { return new Date(a.due) - new Date(b.due); });
-  }
-
-  function renderReminders(now) {
-    var box = $("remSec");
-    if (!box) return;
-    if (stateKind() !== "ok") { box.innerHTML = ""; return; }
-    var list = reminderList(now);
-    var ask = ("Notification" in root) && Notification.permission === "default";
-    if (!list.length && !ask) { box.innerHTML = ""; return; }
-    var rows = list.map(function (t) {
-      var late = isLate(t, now);
-      return '<div class="rem"><span class="rt">' + esc(t.title) + '</span>' +
-        '<span class="rw">' + (late ? lateText(t.due, now) : clock(t.due)) + "</span>" +
-        '<button type="button" data-rem="done" data-id="' + esc(t.id) + '">خلص</button>' +
-        '<button type="button" data-rem="mute" data-id="' + esc(t.id) + '">بعدين</button></div>';
-    }).join("");
-    box.innerHTML = '<section class="sec"><h2>تذكيرات <span class="c">' + list.length + "</span></h2>" + rows +
-      (ask ? '<button class="btn" id="askNotify" type="button">فعّل إشعارات المتصفح</button>' : "") + "</section>";
-    var an = $("askNotify");
-    if (an) an.addEventListener("click", function () {
-      try {
-        Notification.requestPermission().then(function () { renderAll(); }).catch(function () {});
-      } catch (e) {}
-    });
   }
 
   function notifyDue(now) {
@@ -1246,7 +1219,10 @@
     $("tStatus").value = t ? t.status : "todo";
     $("tNote").value = t ? t.note : "";
     $("taskDel").hidden = !t;
-    $("taskNote2").textContent = "";
+    $("taskNote2").textContent = t && t.postpone
+      ? "اتأجلت " + t.postpone + " مرة" + (t.last_reason ? " — آخر سبب: " + t.last_reason : "")
+      : "";
+    $("taskNote2").className = "note";
     openSheet("taskSheet");
     setTimeout(function () { $("tTitle").focus(); }, 100);
   }
