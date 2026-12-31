@@ -922,7 +922,7 @@ function buildWidget(view, poseImage, family) {
   head.layoutHorizontally();
   head.centerAlignContent();
   head.spacing = 5;
-  head.addSpacer(); // يزق محتوى الهيدر لليمين
+  head.addSpacer(null); // يزق محتوى الهيدر لليمين
   const name = head.addText("ميني فتحي");
   name.font = Font.mediumSystemFont(10);
   name.textColor = secondaryText();
