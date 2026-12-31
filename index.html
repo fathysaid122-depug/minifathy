@@ -165,6 +165,12 @@
   @media (max-width:899px){ .board{ grid-template-columns:1fr; } }
   .cards{ margin-top:12px; }
   .hcol{ display:contents; }
+  #homeView:not([hidden]){ display:flex; flex-direction:column; }
+  @media (max-width:1079px){
+    #homeView > .hmain, #homeView > .hside{ display:contents; }
+    #homeView #widgetCard{ order:1; } #homeView #timerCard{ order:2; } #homeView .board{ order:3; }
+    #homeView #weekEntry{ order:4; } #homeView #quickAddHome{ order:5; } #homeView #cardsGrid{ order:6; }
+  }
   .gaugecard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; text-align:center; }
   .gauge{ width:100%; max-width:210px; display:block; margin:0 auto; }
   .gnum{ margin-top:-52px; display:flex; align-items:baseline; justify-content:center; gap:5px; }
@@ -336,10 +342,16 @@
     main.wrap{ max-width:1180px; }
     header .wrap{ max-width:1180px; }
     #homeView .hside #cardsGrid .card{ min-height:96px; }
-    #homeView:not([hidden]){ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:18px; align-items:start; }
+    #homeView:not([hidden]){ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:18px; align-items:start; }
     #homeView .hcol{ display:block; min-width:0; }
     #homeView .hmain > .board{ margin-top:0; }
-    #homeView .hside #cardsGrid{ margin-top:0; grid-template-columns:1fr; }
+    #homeView .hside #quickAddHome{ margin-top:0; }
+    #homeView .hside #cardsGrid{ margin-top:12px; grid-template-columns:1fr; gap:10px; }
+    #homeView .hside #cardsGrid .card{ flex-direction:row; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 14px; min-height:0; }
+    #homeView .hside #cardsGrid .cn{ flex:1 1 auto; font-size:14px; }
+    #homeView .hside #cardsGrid .cc{ font-size:18px; line-height:1; }
+    #homeView .hside #cardsGrid .cs{ flex:1 1 100%; margin-top:0; font-size:12.5px; }
+    #homeView .hside #weekEntry{ margin-top:12px; }
   }
   @media (min-width:900px) and (max-width:1079px){
     main.wrap{ max-width:960px; }
@@ -365,7 +377,7 @@
   .grp summary::before{ content:"+ "; color:var(--soft); }
   .grp[open] summary::before{ content:"– "; }
 </style>
-<script src="theme.js?v=135"></script>
+<script src="theme.js?v=136"></script>
 </head>
 <body>
 
@@ -390,11 +402,11 @@
       <div class="board">
         <div id="boss"></div>
       </div>
-      <div id="weekEntry"></div>
-      <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
     </div>
     <div class="hcol hside">
+      <input class="quickadd" id="quickAddHome" type="text" placeholder="مهمة جديدة — اكتب واضغط Enter" autocomplete="off" enterkeyhint="done">
       <div id="cardsGrid" class="cards"></div>
+      <div id="weekEntry"></div>
     </div>
   </section>
 
@@ -562,8 +574,8 @@
 <div class="updbar" id="updBar" hidden>في تحديث — اضغط</div>
 <div class="toast" id="toast"></div>
 
-<script src="tz.js?v=135"></script>
-<script src="minifathy-cloud.js?v=135"></script>
-<script src="dashboard.js?v=135"></script>
+<script src="tz.js?v=136"></script>
+<script src="minifathy-cloud.js?v=136"></script>
+<script src="dashboard.js?v=136"></script>
 </body>
 </html>

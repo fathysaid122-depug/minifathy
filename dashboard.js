@@ -868,7 +868,7 @@
     if (stateKind() !== "ok") { box.innerHTML = ""; return; }
     var n = weekTasks(now).filter(function (t) { return t.status !== "done"; }).length;
     box.innerHTML = '<button class="weekbar" id="weekOpen" type="button"><span class="k">الأسبوع</span>' +
-      '<span class="n">' + (n ? n + " مهمة الأسبوع ده" : "الأسبوع فاضي") + '</span><span class="a">افتح ›</span></button>';
+      '<span class="n">' + (n ? n + " مهمة الأسبوع ده" : "الأسبوع فاضي") + "</span></button>";
     var b = $("weekOpen");
     if (b) b.addEventListener("click", function () { S.view = { kind: "week", section: "all" }; S.weekOff = 0; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
