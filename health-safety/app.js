@@ -99,7 +99,7 @@ function viewReview(){
     var idx='';
     Q.sections.forEach(function(s){
       if(s.id==='s24')return;
-      idx+='<a href="#sec-'+s.id+'"><span class="sn">'+secNum(s.id)+'</span><span class="t">'+esc(s.title)+' <span class="c">'+s.count+'</span></span></a>';
+      idx+='<a href="#sec-'+s.id+'"><span class="sn">'+secNum(s.id)+'</span><span class="t">'+esc(s.title)+'&nbsp;<span class="c">'+s.count+'</span></span></a>';
     });
     h+='<div class="index">'+idx+'</div>';
     h+='<details class="index-m"><summary>الأقسام · '+Q.meta.counts.sections+'</summary><div class="index-in">'+idx+'</div></details>';
