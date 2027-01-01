@@ -18,16 +18,17 @@ body{
   line-height:1.85; font-size:16px;
   background-image:radial-gradient(rgba(27,27,25,.055) 1px, transparent 1px);
   background-size:22px 22px; background-position:-11px -11px;
+  overflow-x:hidden;
 }
 .wrap{max-width:740px;margin:0 auto;padding:56px 24px 72px}
 header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
 h1{font-size:30px;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:0}
 .sub{color:var(--mut);font-size:14px;margin:0}
 .sub b{color:var(--ink);font-weight:600}
-nav{margin:22px 0 0;font-size:13.5px;line-height:2.1}
+nav{margin:22px 0 0;font-size:13.5px;line-height:2.1;display:flex;flex-wrap:wrap;align-items:baseline}
 nav a{color:var(--mut);text-decoration:none;white-space:nowrap}
 nav a:hover{color:var(--accent)}
-nav span{color:var(--line);padding:0 7px}
+nav span{color:var(--line);padding:0 6px}
 .search{width:100%;margin:26px 0 4px;padding:11px 2px;font:inherit;font-size:14.5px;
   color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .search::placeholder{color:#9a9a90}
@@ -70,7 +71,7 @@ footer a{color:var(--mut)}
 <header>
 <h1>مكتبة فتحي</h1>
 <p class="sub"><b>٨ قسم</b> · ٧٠ مدخل · كل مدخل مكتوب تحته بيعمل إيه في سطر · آخر تحديث ١ يناير ٢٠٢٧</p>
-<nav><a href="#motion">١. أدوات ومواقع للموشن</a><span>·</span><a href="#mg">٢. موشن جرافيك</a><span>·</span><a href="#edit">٣. مونتاج</a><span>·</span><a href="#styles">٤. ستايلات من بنترست وبهاينس</a><span>·</span><a href="#trans">٥. انتقالات متحركة</a><span>·</span><a href="#fx">٦. مؤثرات متحركة وبصرية</a><span>·</span><a href="#captions">٧. كاتات وتيتلات</a><span>·</span><a href="#sfx">٨. مؤثرات صوت</a></nav>
+<nav><a href="#motion">١. أدوات ومواقع للموشن</a> <span>·</span> <a href="#mg">٢. موشن جرافيك</a> <span>·</span> <a href="#edit">٣. مونتاج</a> <span>·</span> <a href="#styles">٤. ستايلات من بنترست وبهاينس</a> <span>·</span> <a href="#trans">٥. انتقالات متحركة</a> <span>·</span> <a href="#fx">٦. مؤثرات متحركة وبصرية</a> <span>·</span> <a href="#captions">٧. كاتات وتيتلات</a> <span>·</span> <a href="#sfx">٨. مؤثرات صوت</a></nav>
 <input class="search" id="q" type="search" placeholder="دوّر على أداة أو موقع" autocomplete="off">
 </header>
 <section id="motion">
