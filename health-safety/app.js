@@ -493,120 +493,184 @@ function viewNotes(){
 }
 
 /* exam */
-var EXKEY='hs.exam.v1';
-var EXS=null;
-function loadExam(){try{var r=localStorage.getItem(EXKEY);EXS=r?JSON.parse(r):null;}catch(e){EXS=null;}}
-function saveExam(){try{if(EXS)localStorage.setItem(EXKEY,JSON.stringify(EXS));else localStorage.removeItem(EXKEY);}catch(e){}}
+var EXKEY='hs.exam.v2';
+var EXST=null;
+function loadExam(){
+  try{var r=localStorage.getItem(EXKEY);EXST=r?JSON.parse(r):null;}catch(e){EXST=null;}
+  if(!EXST||!EXST.models)EXST={models:{},active:null};
+}
+function saveExam(){try{localStorage.setItem(EXKEY,JSON.stringify(EXST));}catch(e){}}
 function model(id){return EX&&EX.models?EX.models.filter(function(m){return m.id===id;})[0]:null;}
+function stOf(id){EXST.models[id]=EXST.models[id]||{};return EXST.models[id];}
+function hashStr(s){var h=0;for(var i=0;i<(s||'').length;i++){h=(h*31+s.charCodeAt(i))|0;}return h;}
+function resolveQ(ref,defMarks){
+  var q;
+  if(typeof ref==='string'){q=QBY[ref];return q?{q:q,marks:defMarks||1}:null;}
+  if(!ref||!ref.question)return null;
+  q={id:ref.id||('x-'+Math.abs(hashStr(ref.question))),n:ref.n||'',section:ref.section||'',
+     question:ref.question,options:ref.options||{},answer:ref.answer,
+     answer_text:ref.answer_text||((ref.options&&ref.answer)?(ref.options[ref.answer]||''):''),
+     explanation:ref.explanation||'',answer_en:ref.answer_en||'',answer_ar:ref.answer_ar||'',
+     source:ref.source||null,flags:ref.flags||[]};
+  QBY[q.id]=q;
+  return {q:q,marks:ref.marks||defMarks||1};
+}
+function examItems(m){
+  var out=[];
+  (m.mcq||[]).forEach(function(r){var x=resolveQ(r,m.perMcq||1);if(x){x.kind='mcq';out.push(x);}});
+  (m.open||[]).forEach(function(r){var x=resolveQ(r,m.perOpen||5);if(x){x.kind='open';out.push(x);}});
+  return out;
+}
+function totalMarks(m){var t=0;examItems(m).forEach(function(x){t+=x.marks;});return t;}
+function scoreModel(m){
+  var items=examItems(m),st=stOf(m.id),got=0,tot=0,perSec={};
+  items.forEach(function(x){
+    tot+=x.marks;
+    var sk=x.q.section||'—';
+    perSec[sk]=perSec[sk]||{got:0,tot:0};
+    perSec[sk].tot+=x.marks;
+    if(x.kind==='mcq'){if(st.ans&&st.ans[x.q.id]===x.q.answer){got+=x.marks;perSec[sk].got+=x.marks;}}
+    else{var g=(st.open&&st.open[x.q.id])||0;got+=g;perSec[sk].got+=g;}
+  });
+  return {got:got,tot:tot,perSec:perSec,items:items};
+}
+function modelRow(m){
+  var st=stOf(m.id);
+  if(m.state!=='ready'){
+    return '<div class="await" style="margin-bottom:8px"><b style="color:#08090a">'+esc(m.name||m.title)+'</b><br>'+esc(m.note||'مستني المحتوى')+'</div>';
+  }
+  var tm=totalMarks(m),res=st.done?scoreModel(m):null;
+  var h='<button class="pick" data-model="'+m.id+'"><span class="bdg">'+tm+'</span><span class="txt"><b>'+esc(m.name||m.title)+'</b>'+
+    '<br><span class="muted" style="font-size:12.5px">'+(m.minutes?m.minutes+' دقيقة · ':'')+(m.mcq||[]).length+' اختيار + '+(m.open||[]).length+' مفتوح · '+tm+' درجة</span>'+
+    (res?('<br><span style="font-size:12.5px;color:var(--ok-tx);font-weight:600">آخر نتيجة: '+res.got+' / '+res.tot+' ('+Math.round(100*res.got/(res.tot||1))+'%)</span>'):'')+
+    '</span></button>';
+  return h;
+}
 function viewExam(){
-  var h='<h2 class="vt">الاختبار</h2>';
-  h+='<p class="vsub">'+(EX?esc(EX.note):'')+'</p>';
-  if(!EX)return h+'<div class="empty">ملف الاختبار مش موجود.</div>';
-  if(!EXS||!EXS.model){
+  var h='<h2 class="vt">الاختبار</h2><p class="vsub">'+(EX?esc(EX.note||''):'')+'</p>';
+  if(!EX||!EX.models)return h+'<div class="empty">ملف الاختبار مش موجود.</div>';
+  if(!EXST.active){
     h+='<p class="side-t" style="font-size:12px">النماذج</p>';
-    EX.models.forEach(function(m){
-      if(m.state==='ready'){
-        h+='<button class="pick" data-model="'+m.id+'"><span class="bdg">'+ar(m.mcq.length)+'</span><span class="txt"><b>'+esc(m.title)+'</b> — '+esc(m.name)+'<br><span class="muted" style="font-size:12.5px">'+ar(m.minutes)+' دقيقة · '+ar(m.mcq.length)+' اختيار + '+ar(m.open.length)+' مفتوح · '+ar(m.marks.total)+' درجة</span></span></button>';
-      }else{
-        h+='<div class="await" style="margin-bottom:8px"><b style="color:#08090a">'+esc(m.title)+' — '+esc(m.name)+'</b><br>مستني المحتوى</div>';
-      }
-    });
-    h+='<div class="card" style="margin-top:14px"><h3>شكل النموذج</h3><p class="muted">'+esc(EX.note)+'. الأسئلة بنصها من الملف، والتوزيع على الأقسام بنسبة عدد أسئلة كل قسم، والدرجات والوقت من التحليل.</p></div>';
+    EX.models.forEach(function(m){h+=modelRow(m);});
+    h+='<div class="card" style="margin-top:12px"><h3>إزاي الامتحان بيتم</h3>'+
+       '<p class="muted">اختار النموذج قبل البدء. كل نموذج مستقل بإجاباته ونتيجته. الأسئلة بتتصحح أول ما تسلّم، والغلط بيتعرض في الآخر بإجابتك والإجابة الصح والشرح.</p></div>';
     return h;
   }
-  var m=model(EXS.model);
+  var m=model(EXST.active);
   if(!m)return h+'<div class="empty">النموذج مش موجود.</div>';
-  var total=m.mcq.length+m.open.length;
-  var answeredN=Object.keys(EXS.ans||{}).length;
-  var left=Math.max(0,Math.round((EXS.endsAt-Date.now())/1000));
+  var st=stOf(m.id),items=examItems(m),tm=totalMarks(m);
+  var answeredN=items.filter(function(x){return st.ans&&st.ans[x.q.id];}).length;
+  var left=Math.max(0,Math.round(((st.endsAt||Date.now())-Date.now())/1000));
   var mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
-  h+='<div class="exbar"><span class="t'+(left<300?' low':'')+'" id="clock">'+ar(mm)+':'+ar(ss)+'</span>'+
-     '<span class="muted mono" style="font-size:12px">'+ar(answeredN)+'/'+ar(total)+'</span>'+
-     '<div class="prog bar"><i style="width:'+Math.round(100*answeredN/total)+'%"></i></div>'+
-     '<button class="btn pri" id="submitExam">سلّم</button>'+
-     '<button class="btn" id="abortExam">إلغاء</button></div>';
-  h+='<p class="vsub">'+esc(m.title)+' · '+esc(m.name)+' · '+ar(m.minutes)+' دقيقة · '+ar(m.marks.total)+' درجة</p>';
-  if(EXS.done){
-    var sc=scoreOf(m);
+  h+='<div class="exbar"><span class="t" id="clock">'+mm+':'+ss+'</span>'+
+     '<span class="muted mono" style="font-size:12px">'+answeredN+'/'+items.length+'</span>'+
+     '<div class="prog bar"><i style="width:'+Math.round(100*answeredN/items.length)+'%"></i></div>'+
+     (st.done?'<button class="btn" id="backModels">النماذج</button><button class="btn pri" id="newRun">امتحان جديد</button>'
+            :'<button class="btn pri" id="submitExam">سلّم</button><button class="btn" id="abortExam">إلغاء</button>')+
+     '</div>';
+  h+='<p class="vsub">'+esc(m.name||m.title)+(m.minutes?(' · '+m.minutes+' دقيقة'):'')+' · '+tm+' درجة</p>';
+  if(st.done){
+    var sc=scoreModel(m);
     h+='<div class="card"><h3>النتيجة</h3><div class="score">'+
-       '<div><b>'+ar(sc.mcq)+'</b><span>من '+ar(m.marks.mcq)+' (اختيار)</span></div>'+
-       '<div><b>'+ar(sc.open)+'</b><span>من '+ar(m.marks.open)+' (مفتوح)</span></div>'+
-       '<div><b>'+ar(sc.total)+'</b><span>من '+ar(m.marks.total)+'</span></div>'+
-       '<div><b>'+ar(Math.round(100*sc.total/m.marks.total))+'٪</b><span>النسبة</span></div></div>'+
-       '<p class="muted">المفتوح بيتقيّم ذاتيًا: شوف الإجابة النموذجية وحدد درجتك من ٥.</p></div>';
-  }
-  m.mcq.forEach(function(id,i){
-    var q=QBY[id];if(!q)return;
-    var s={a:EXS.ans&&EXS.ans[id],ok:EXS.ans&&EXS.ans[id]===q.answer};
-    var hh='<article class="q" data-exam="'+id+'"><div class="qn"><span>'+ar(i+1)+'</span><span class="tag">'+esc(secTitle(q.section))+'</span></div>';
-    hh+='<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
-    hh+=optsHTML(q,s);
-    if(EXS.done&&q.explanation)hh+='<div class="why"><b>ليه:</b> '+esc(q.explanation)+'</div>';
-    hh+='</article>';
-    h+=hh;
-  });
-  m.open.forEach(function(id,i){
-    var o=QBY[id];if(!o)return;
-    h+='<article class="q" data-open="'+id+'"><div class="qn"><span>م '+ar(i+1)+'</span><span class="tag">سؤال مفتوح · ٥ درجات</span></div>';
-    h+='<p class="qtext" dir="ltr">'+esc(o.question)+'</p>';
-    if(!EXS.done){
-      h+='<p class="muted" style="font-size:13px">اكتب إجابتك في ورقة، ولما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>';
-    }else{
-      h+='<div class="qa"><div class="col"><h4>EN</h4><p dir="ltr" style="text-align:left">'+esc(o.answer_en)+'</p></div><div class="col"><h4>AR</h4><p>'+esc(o.answer_ar)+'</p></div></div>';
-      h+='<div class="selfgrade">درجتي: ';
-      for(var g=0;g<=5;g++)h+='<button data-grade="'+g+'" data-oid="'+id+'"'+(EXS.open&&EXS.open[id]===g?' class="on"':'')+'>'+ar(g)+'</button>';
+       '<div><b>'+sc.got+'</b><span>من '+sc.tot+'</span></div>'+
+       '<div><b>'+Math.round(100*sc.got/(sc.tot||1))+'%</b><span>النسبة</span></div>'+
+       '<div><b>'+items.filter(function(x){return x.kind==='mcq'&&st.ans&&st.ans[x.q.id]===x.q.answer;}).length+'</b><span>اختيار صح</span></div>'+
+       '<div><b>'+items.filter(function(x){return x.kind==='mcq'&&st.ans&&st.ans[x.q.id]&&st.ans[x.q.id]!==x.q.answer;}).length+'</b><span>اختيار غلط</span></div>'+
+       '</div>';
+    var secs=Object.keys(sc.perSec);
+    if(secs.length){
+      h+='<div style="margin-top:6px">';
+      secs.forEach(function(k){
+        var d=sc.perSec[k],pc=Math.round(100*d.got/(d.tot||1));
+        h+='<div class="distrow"><div class="nm"><b>'+esc(secTitle(k))+'</b><div class="bar" style="margin-top:2px"><i style="width:'+pc+'%"></i></div></div>'+
+           '<div class="n">'+d.got+'/'+d.tot+'</div><div class="p">'+pc+'%</div></div>';
+      });
       h+='</div>';
     }
-    h+='</article>';
+    h+='</div>';
+    var wrong=items.filter(function(x){return x.kind==='mcq'&&st.ans&&st.ans[x.q.id]&&st.ans[x.q.id]!==x.q.answer;});
+    h+='<div class="card"><h3>الإجابات الغلط · '+wrong.length+'</h3>';
+    if(!wrong.length){h+='<p class="muted">مفيش إجابات غلط في النموذج ده.</p>';}
+    wrong.forEach(function(x){
+      var q=x.q;
+      h+='<p style="margin-bottom:10px"><b'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</b><br>'+
+         'إجابتك: <b>'+esc(st.ans[q.id])+'</b> — '+esc(q.options[st.ans[q.id]]||'')+'<br>'+
+         'الصح: <b style="color:var(--ok-tx)">'+esc(q.answer)+'</b> — '+esc(q.options[q.answer]||q.answer_text)+
+         (q.explanation?('<br><span class="muted">'+esc(q.explanation)+'</span>'):'')+'</p>';
+    });
+    h+='</div>';
+  }
+  items.forEach(function(x,i){
+    var q=x.q;
+    if(x.kind==='mcq'){
+      var a=st.ans&&st.ans[q.id];
+      h+='<article class="q" data-exam="'+q.id+'"><div class="qn"><span>'+(i+1)+'</span>'+(x.marks!==1?('<span>· '+x.marks+' درجات</span>'):'')+
+         (q.section?('<span class="tag">'+esc(secTitle(q.section))+'</span>'):'')+'</div>'+
+         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
+      h+=optsHTML(q,{a:a,ok:a===q.answer});
+      if(st.done&&q.explanation)h+='<div class="why"><b>ليه:</b> '+esc(q.explanation)+'</div>';
+      h+='</article>';
+    }else{
+      h+='<article class="q open-q" data-open="'+q.id+'"><div class="qn"><span>م '+(i+1)+'</span><span class="tag">سؤال مفتوح · '+x.marks+' درجات</span></div>'+
+         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
+      if(!st.done){h+='<p class="muted" style="font-size:13px">اكتب إجابتك، ولما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>';}
+      else{
+        h+='<div class="qa"><div class="col"><h4>EN</h4><p dir="ltr" style="text-align:left">'+esc(q.answer_en||q.answer_text||'')+'</p></div>'+
+           '<div class="col"><h4>AR</h4><p>'+esc(q.answer_ar||'')+'</p></div></div>';
+        h+='<div class="selfgrade">درجتي: ';
+        for(var g=0;g<=x.marks;g++)h+='<button data-grade="'+g+'" data-oid="'+q.id+'"'+(st.open&&st.open[q.id]===g?' class="on"':'')+'>'+g+'</button>';
+        h+='</div>';
+      }
+      h+='</article>';
+    }
   });
   return h;
 }
-function scoreOf(m){
-  var mcq=0;
-  m.mcq.forEach(function(id){var q=QBY[id];if(q&&EXS.ans&&EXS.ans[id]===q.answer)mcq++;});
-  var op=0;Object.keys(EXS.open||{}).forEach(function(k){op+=EXS.open[k]||0;});
-  return {mcq:mcq,open:op,total:mcq+op};
-}
 var clockT=null;
 function bindExam(){
-  var m=EXS&&EXS.model?model(EXS.model):null;
+  var m=EXST&&EXST.active?model(EXST.active):null;
   if(clockT){clearInterval(clockT);clockT=null;}
   var mn=$('#main');
   if(!mn.dataset.examBound){mn.dataset.examBound='1';
   mn.addEventListener('click',function(e){
     var p=e.target.closest('[data-model]');
-    if(p){startExam(p.getAttribute('data-model'));return;}
+    if(p){startModel(p.getAttribute('data-model'));return;}
+    if(e.target.closest('#backModels')){EXST.active=null;saveExam();route();return;}
+    if(e.target.closest('#newRun')){var cur=EXST.active;stOf(cur).done=false;stOf(cur).ans={};stOf(cur).open={};startModel(cur);return;}
     var pick=e.target.closest('[data-pick]');
-    if(pick&&EXS&&!EXS.done){
-      var card=pick.closest('[data-exam]');var id=card.getAttribute('data-exam');
-      EXS.ans=EXS.ans||{};EXS.ans[id]=pick.getAttribute('data-pick');saveExam();route();return;
+    if(pick&&EXST.active){
+      var st=stOf(EXST.active);if(st.done)return;
+      var card=pick.closest('[data-exam]');
+      st.ans=st.ans||{};st.ans[card.getAttribute('data-exam')]=pick.getAttribute('data-pick');saveExam();route();return;
     }
     if(e.target.closest('#submitExam')){finishExam();return;}
     if(e.target.closest('#abortExam')){
-      if(confirm('تلغي الاختبار وتشيل الإجابات؟')){EXS=null;saveExam();route();}
+      if(confirm('تلغي الامتحان وتشيل الإجابات؟')){delete EXST.models[EXST.active];EXST.active=null;saveExam();route();}
       return;
     }
     var g=e.target.closest('[data-grade]');
-    if(g){EXS.open=EXS.open||{};EXS.open[g.getAttribute('data-oid')]=+g.getAttribute('data-grade');saveExam();route();return;}
+    if(g){var s2=stOf(EXST.active);s2.open=s2.open||{};s2.open[g.getAttribute('data-oid')]=+g.getAttribute('data-grade');saveExam();route();return;}
   });}
-  if(m&&EXS&&!EXS.done){
+  if(m&&EXST&&!stOf(m.id).done){
     clockT=setInterval(function(){
-      var left=Math.max(0,Math.round((EXS.endsAt-Date.now())/1000));
+      var st=stOf(m.id),left=Math.max(0,Math.round(((st.endsAt||Date.now())-Date.now())/1000));
       var c=$('#clock');
-      if(c){c.textContent=ar(String(Math.floor(left/60)).padStart(2,'0'))+':'+ar(String(left%60).padStart(2,'0'));
-        if(left<300)c.classList.add('low');}
+      if(c){c.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');}
       if(left<=0){clearInterval(clockT);clockT=null;finishExam();}
     },1000);
   }
 }
-function startExam(id){
-  var m=model(id);if(!m)return;
-  EXS={model:id,ans:{},open:{},startedAt:Date.now(),endsAt:Date.now()+m.minutes*60000,done:false};
-  saveExam();route();
+function startModel(id){
+  var m=model(id);if(!m||m.state!=='ready')return;
+  var st=stOf(id);
+  if(st.done){st.done=false;st.ans={};st.open={};}
+  st.startedAt=Date.now();st.endsAt=Date.now()+(m.minutes||60)*60000;
+  EXST.active=id;saveExam();route();
 }
 function finishExam(){
-  if(!EXS||EXS.done)return;
-  EXS.done=true;EXS.endsAt=Date.now();saveExam();route();
+  if(!EXST.active)return;
+  var st=stOf(EXST.active);if(st.done)return;
+  st.done=true;st.endsAt=Date.now();saveExam();route();
 }
 
 /* ---------- router ---------- */
