@@ -511,7 +511,7 @@ function resolveQ(ref,defMarks){
      question:ref.question,options:ref.options||{},answer:ref.answer,
      answer_text:ref.answer_text||((ref.options&&ref.answer)?(ref.options[ref.answer]||''):''),
      explanation:ref.explanation||'',answer_en:ref.answer_en||'',answer_ar:ref.answer_ar||'',
-     source:ref.source||null,flags:ref.flags||[]};
+     question_ar:ref.question_ar||'',grading:ref.grading||'',source:ref.source||null,flags:ref.flags||[]};
   QBY[q.id]=q;
   return {q:q,marks:ref.marks||defMarks||1};
 }
@@ -541,9 +541,22 @@ function modelRow(m){
   }
   var tm=totalMarks(m),res=st.done?scoreModel(m):null;
   var h='<button class="pick" data-model="'+m.id+'"><span class="bdg">'+tm+'</span><span class="txt"><b>'+esc(m.name||m.title)+'</b>'+
-    '<br><span class="muted" style="font-size:12.5px">'+(m.minutes?m.minutes+' دقيقة · ':'')+(m.mcq||[]).length+' اختيار + '+(m.open||[]).length+' مفتوح · '+tm+' درجة</span>'+
+    '<br><span class="muted" style="font-size:12.5px">'+(m.minutes?(m.minutes+' دقيقة · '):'من غير وقت · ')+(m.mcq||[]).length+' اختيار + '+(m.open||[]).length+' مقالي · '+tm+' درجة</span>'+
     (res?('<br><span style="font-size:12.5px;color:var(--ok-tx);font-weight:600">آخر نتيجة: '+res.got+' / '+res.tot+' ('+Math.round(100*res.got/(res.tot||1))+'%)</span>'):'')+
     '</span></button>';
+  if(m.intro&&m.intro.length){
+    h+='<div class="card" style="margin:-2px 0 12px"><h3>'+esc(m.name||m.title)+' — قبل ما تبدأ</h3>';
+    m.intro.forEach(function(x){h+='<p style="font-size:13.5px">'+esc(x)+'</p>';});
+    h+='</div>';
+  }
+  if(m.topics&&m.topics.length){
+    h+='<details class="card" style="margin:-2px 0 12px"><summary style="cursor:pointer;font-size:14px;font-weight:600">توزيع الدرجات على '+m.topics.length+' موضوع</summary><div style="margin-top:8px">';
+    m.topics.forEach(function(t){
+      h+='<div class="distrow"><div class="nm"><b>'+esc(t.title)+'</b><span class="muted" style="font-size:12px">'+(t.questions||[]).join(' · ')+'</span></div>'+
+         '<div class="n">'+t.marks+'</div><div class="p">'+esc(t.essay||'')+'</div></div>';
+    });
+    h+='</div></details>';
+  }
   return h;
 }
 function viewExam(){
@@ -562,13 +575,14 @@ function viewExam(){
   var answeredN=items.filter(function(x){return st.ans&&st.ans[x.q.id];}).length;
   var left=Math.max(0,Math.round(((st.endsAt||Date.now())-Date.now())/1000));
   var mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
-  h+='<div class="exbar"><span class="t" id="clock">'+mm+':'+ss+'</span>'+
+  h+='<div class="exbar">'+(m.minutes?('<span class="t" id="clock">'+mm+':'+ss+'</span>'):'<span class="t muted" style="font-size:12.5px">من غير وقت</span>')+
      '<span class="muted mono" style="font-size:12px">'+answeredN+'/'+items.length+'</span>'+
      '<div class="prog bar"><i style="width:'+Math.round(100*answeredN/items.length)+'%"></i></div>'+
      (st.done?'<button class="btn" id="backModels">النماذج</button><button class="btn pri" id="newRun">امتحان جديد</button>'
             :'<button class="btn pri" id="submitExam">سلّم</button><button class="btn" id="abortExam">إلغاء</button>')+
      '</div>';
   h+='<p class="vsub">'+esc(m.name||m.title)+(m.minutes?(' · '+m.minutes+' دقيقة'):'')+' · '+tm+' درجة</p>';
+  if(m.intro&&m.intro.length)h+='<div class="card" style="margin:0 0 12px"><p style="font-size:13px">'+esc(m.intro[0])+'</p>'+(m.intro[1]?('<p style="font-size:13px" class="muted">'+esc(m.intro[1])+'</p>'):'')+'</div>';
   if(st.done){
     var sc=scoreModel(m);
     h+='<div class="card"><h3>النتيجة</h3><div class="score">'+
@@ -606,17 +620,20 @@ function viewExam(){
       var a=st.ans&&st.ans[q.id];
       h+='<article class="q" data-exam="'+q.id+'"><div class="qn"><span>'+(i+1)+'</span>'+(x.marks!==1?('<span>· '+x.marks+' درجات</span>'):'')+
          (q.section?('<span class="tag">'+esc(secTitle(q.section))+'</span>'):'')+'</div>'+
-         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
+         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>'+
+         (q.question_ar?('<p class="qar">'+esc(q.question_ar)+'</p>'):'');
       h+=optsHTML(q,{a:a,ok:a===q.answer});
       if(st.done&&q.explanation)h+='<div class="why"><b>ليه:</b> '+esc(q.explanation)+'</div>';
       h+='</article>';
     }else{
       h+='<article class="q open-q" data-open="'+q.id+'"><div class="qn"><span>م '+(i+1)+'</span><span class="tag">سؤال مفتوح · '+x.marks+' درجات</span></div>'+
-         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
-      if(!st.done){h+='<p class="muted" style="font-size:13px">اكتب إجابتك، ولما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>';}
+         '<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>'+
+         (q.question_ar?('<p class="qar">'+esc(q.question_ar)+'</p>'):'');
+      if(!st.done){h+='<p class="muted" style="font-size:13px">اكتب إجابتك، ولما تسلّم هتشوف الإجابة النموذجية ونقاط التصحيح وتقيّم نفسك.</p>';}
       else{
-        h+='<div class="qa"><div class="col"><h4>EN</h4><p dir="ltr" style="text-align:left">'+esc(q.answer_en||q.answer_text||'')+'</p></div>'+
-           '<div class="col"><h4>AR</h4><p>'+esc(q.answer_ar||'')+'</p></div></div>';
+        h+='<div class="qa"><div class="col"><h4>EN</h4><p dir="ltr" style="text-align:left">'+esc(q.answer_en||q.answer_text||'—')+'</p></div>'+
+           '<div class="col"><h4>AR</h4><p>'+esc(q.answer_ar||'—')+'</p></div></div>';
+        if(q.grading)h+='<p class="gradepts"><b>نقاط التصحيح:</b> '+esc(q.grading)+'</p>';
         h+='<div class="selfgrade">درجتي: ';
         for(var g=0;g<=x.marks;g++)h+='<button data-grade="'+g+'" data-oid="'+q.id+'"'+(st.open&&st.open[q.id]===g?' class="on"':'')+'>'+g+'</button>';
         h+='</div>';
@@ -651,7 +668,7 @@ function bindExam(){
     var g=e.target.closest('[data-grade]');
     if(g){var s2=stOf(EXST.active);s2.open=s2.open||{};s2.open[g.getAttribute('data-oid')]=+g.getAttribute('data-grade');saveExam();route();return;}
   });}
-  if(m&&EXST&&!stOf(m.id).done){
+  if(m&&m.minutes&&EXST&&!stOf(m.id).done){
     clockT=setInterval(function(){
       var st=stOf(m.id),left=Math.max(0,Math.round(((st.endsAt||Date.now())-Date.now())/1000));
       var c=$('#clock');
@@ -664,7 +681,7 @@ function startModel(id){
   var m=model(id);if(!m||m.state!=='ready')return;
   var st=stOf(id);
   if(st.done){st.done=false;st.ans={};st.open={};}
-  st.startedAt=Date.now();st.endsAt=Date.now()+(m.minutes||60)*60000;
+  st.startedAt=Date.now();st.endsAt=m.minutes?(Date.now()+m.minutes*60000):null;
   EXST.active=id;saveExam();route();
 }
 function finishExam(){
