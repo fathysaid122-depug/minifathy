@@ -1,0 +1,379 @@
+[
+ {
+  "term": "risk",
+  "def": "The combination of the likelihood of harm and its severity",
+  "ar": "الخطر (risk) = احتمال الضرر × شدته.",
+  "ref": "س 6",
+  "sec": "s1"
+ },
+ {
+  "term": "a hazard",
+  "def": "A source or situation with the potential to cause harm",
+  "ar": "الخطر (hazard) = مصدر أو موقف عنده قدرة على إحداث ضرر.",
+  "ref": "س 11",
+  "sec": "s1"
+ },
+ {
+  "term": "purpose of safety signs",
+  "def": "To communicate hazards, warnings, instructions, or emergency information",
+  "ar": "اللافتات بتنقل تحذيرات وتعليمات ومعلومات طوارئ.",
+  "ref": "س 25",
+  "sec": "s16"
+ },
+ {
+  "term": "main purpose of hazard identification",
+  "def": "To identify potential sources of harm",
+  "ar": "تحديد المخاطر = معرفة مصادر الضرر المحتملة.",
+  "ref": "س 31",
+  "sec": "s4"
+ },
+ {
+  "term": "first step in a typical risk assessment process",
+  "def": "Identifying hazards",
+  "ar": "أول خطوة في تقييم المخاطر = تحديد المخاطر.",
+  "ref": "س 33",
+  "sec": "s4"
+ },
+ {
+  "term": "primary objective of safety training",
+  "def": "To develop knowledge and skills for working safely",
+  "ar": "هدف التدريب على السلامة = بناء معرفة ومهارات العمل الآمن.",
+  "ref": "س 34",
+  "sec": "s17"
+ },
+ {
+  "term": "main purpose of risk evaluation",
+  "def": "To determine whether risks require control measures",
+  "ar": "تقييم المخاطر بيحدد إذا كانت تحتاج ضوابط ولا لأ.",
+  "ref": "س 44",
+  "sec": "s4"
+ },
+ {
+  "term": "main role of PPE in workplace safety",
+  "def": "To minimize injury or exposure when other controls fail",
+  "ar": "دور PPE تقليل الإصابة أو التعرض لما الضوابط التانية تفشل.",
+  "ref": "س 46",
+  "sec": "s6"
+ },
+ {
+  "term": "a risk matrix used for",
+  "def": "Evaluating and prioritizing risks",
+  "ar": "مصفوفة المخاطر تُستخدم لتقييم المخاطر وترتيب أولوياتها.",
+  "ref": "س 49",
+  "sec": "s4"
+ },
+ {
+  "term": "relationship between cybersecurity and occupational safety",
+  "def": "Both contribute to protecting people, equipment, and information.",
+  "ar": "الاثنان بيساهموا في حماية الناس والمعدات والمعلومات.",
+  "ref": "س 97",
+  "sec": "s18"
+ },
+ {
+  "term": "main purpose of the Confidentiality principle",
+  "def": "Ensuring that information is accessible only to authorized persons",
+  "ar": "السرية = المعلومة متاحة للمصرّح لهم بس.",
+  "ref": "س 102",
+  "sec": "s18"
+ },
+ {
+  "term": "main purpose of a password manager",
+  "def": "To securely store and generate unique passwords",
+  "ar": "مدير كلمات السر بيخزن ويولّد كلمات فريدة بأمان.",
+  "ref": "س 113",
+  "sec": "s19"
+ },
+ {
+  "term": "phishing",
+  "def": "An attempt to deceive someone into providing information or performing an unsafe action",
+  "ar": "التصيّد = محاولة خداع للحصول على معلومات أو دفع الضحية لفعل غير آمن.",
+  "ref": "س 117",
+  "sec": "s20"
+ },
+ {
+  "term": "social engineering",
+  "def": "Manipulating people into revealing information or performing actions that compromise security",
+  "ar": "الهندسة الاجتماعية = التلاعب بالناس عشان يفصحوا عن معلومات أو يعملوا أفعال.",
+  "ref": "س 123",
+  "sec": "s20"
+ },
+ {
+  "term": "pretexting",
+  "def": "Inventing a convincing story to obtain information",
+  "ar": "Pretexting = قصة ملفّقة مقنعة للحصول على معلومات.",
+  "ref": "س 124",
+  "sec": "s20"
+ },
+ {
+  "term": "baiting",
+  "def": "Offering something attractive to persuade a person to perform an unsafe action",
+  "ar": "Baiting = إغراء (زي فلاشة مجانية) يدفع الضحية لفعل غير آمن.",
+  "ref": "س 125",
+  "sec": "s20"
+ },
+ {
+  "term": "tailgating",
+  "def": "An unauthorized person following an authorized person into a restricted area",
+  "ar": "Tailgating = شخص غير مصرّح بيدخل ورا شخص مصرّح.",
+  "ref": "س 126",
+  "sec": "s20"
+ },
+ {
+  "term": "basic principle for accessing confidential information",
+  "def": "Access only the information needed for your authorized task.",
+  "ar": "مبدأ الوصول: الحد الأدنى اللازم لمهمتك المصرّح بها.",
+  "ref": "س 128",
+  "sec": "s21"
+ },
+ {
+  "term": "main risks associated with removable storage devices",
+  "def": "Malware infection and data leakage",
+  "ar": "المخاطر: إصابة ببرمجيات خبيثة وتسريب بيانات.",
+  "ref": "س 132",
+  "sec": "s21"
+ },
+ {
+  "term": "one major benefit of cloud services",
+  "def": "Convenient storage, collaboration, and data processing",
+  "ar": "ميزة السحابة: تخزين وتعاون ومعالجة بيانات بشكل مريح.",
+  "ref": "س 136",
+  "sec": "s22"
+ },
+ {
+  "term": "risk of sharing a file using Anyone with the link",
+  "def": "Confidential information may be unintentionally exposed.",
+  "ar": "\"Anyone with the link\" ممكن يكشف معلومات بالغلط.",
+  "ref": "س 140",
+  "sec": "s22"
+ },
+ {
+  "term": "recommended procedure for handling research data",
+  "def": "Collect → Classify → Store → Access → Use → Share → Archive/Destroy",
+  "ar": "الدورة: جمع → تصنيف → تخزين → وصول → استخدام → مشاركة → أرشفة/إتلاف.",
+  "ref": "س 142",
+  "sec": "s21"
+ },
+ {
+  "term": "a recommended method for disposing of sensitive paper documents",
+  "def": "Cross-cut shredding where appropriate",
+  "ar": "إتلاف الورق الحساس = تقطيع cross-cut shredding.",
+  "ref": "س 159",
+  "sec": "s23"
+ },
+ {
+  "term": "What is the difference between a hazard and a risk",
+  "def": "A hazard is anything with the potential to cause harm. A risk is the likelihood or probability that the harm will actually occur, combined with the severity of that harm.",
+  "ar": "الخطر (Hazard): أي مصدر أو موقف لديه القدرة على التسبب في ضرر أو إصابة. المخاطرة (Risk): احتمالية حدوث الضرر فعليًا، مع الأخذ في الاعتبار مدى خطورة هذا الضرر وشدته.",
+  "ref": "م 1",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "What is the order of the Hierarchy of Controls, from most effective to least effective",
+  "def": "Elimination → Substitution → Engineering Controls → Administrative Controls → Personal Protective Equipment (PPE).",
+  "ar": "الإزالة (Elimination) → الاستبدال (Substitution) → الضوابط الهندسية (Engineering Controls) → الضوابط الإدارية (Administrative Controls) → معدات الوقاية الشخصية (PPE).",
+  "ref": "م 2",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "Why is PPE considered the last line of defense",
+  "def": "PPE does not eliminate or reduce the hazard itself; it only protects the wearer if it is fitted properly, worn correctly, and does not fail.",
+  "ar": "لأنها لا تزيل مصدر الخطر ولا تقلل من وجوده، وإنما توفر الحماية للشخص الذي يرتديها، بشرط أن تكون مناسبة له، وأن تُرتدى وتُستخدم بطريقة صحيحة، وألا تتعرض للتلف أو الفشل أثناء الاستخدام.",
+  "ref": "م 3",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "What are the 5 basic steps of a Risk Assessment",
+  "def": "1) Identify the hazards. 2) Decide who might be harmed and how. 3) Evaluate the risks and decide on control measures. 4) Record your findings and implement them. 5) Review your assessment and update it if necessary.",
+  "ar": "1) تحديد مصادر الخطر. 2) تحديد الأشخاص الذين قد يتعرضون للضرر وكيفية حدوث ذلك. 3) تقييم المخاطر وتحديد إجراءات التحكم المناسبة. 4) تسجيل نتائج التقييم وتنفيذ الإجراءات الوقائية. 5) مراجعة التقييم وتحديثه عند الضرورة.",
+  "ref": "م 4",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "What is a near miss, and why is it important to report it",
+  "def": "A near miss is an unplanned event that did not result in injury, illness, or damage, but had the potential to do so. Reporting matters because it helps identify hazards and take preventive action before a real accident occurs.",
+  "ar": "هي واقعة غير مخطط لها لم ينتج عنها إصابة أو مرض أو تلف في الممتلكات، ولكن كان من الممكن أن تؤدي إلى ذلك. الإبلاغ عنها مهم لاكتشاف مصادر الخطر واتخاذ الإجراءات الوقائية قبل وقوع حادث فعلي.",
+  "ref": "م 5",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "What are the main responsibilities of an employer regarding health and safety",
+  "def": "Provide a safe workplace and safe equipment, conduct risk assessments, provide adequate information, instruction, training and supervision, supply necessary PPE free of charge, and establish emergency procedures.",
+  "ar": "توفير بيئة عمل آمنة ومعدات سليمة، إجراء تقييم للمخاطر، توفير المعلومات والتعليمات والتدريب والإشراف المناسب، توفير معدات الوقاية الشخصية اللازمة مجانًا، ووضع إجراءات وخطط للطوارئ.",
+  "ref": "م 6",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "What are the main responsibilities of an employee regarding health and safety",
+  "def": "Take reasonable care of their own health and safety and that of others who may be affected by their actions, follow all safety training and instructions, use provided PPE properly, and promptly report any hazards, defects or incidents to a supervisor.",
+  "ar": "الحرص بشكل معقول على سلامته وصحته وسلامة الآخرين الذين قد يتأثرون بتصرفاته، الالتزام بتعليمات وتدريب السلامة، استخدام معدات الوقاية الشخصية بطريقة صحيحة، والإبلاغ الفوري عن أي مخاطر أو أعطال أو حوادث للمشرف المسؤول.",
+  "ref": "م 7",
+  "sec": "s24",
+  "open": true
+ },
+ {
+  "term": "Hazard ≠ Risk",
+  "def": "الخطر مصدر الضرر؛ المخاطرة احتمال حدوثه × شدته",
+  "ar": "",
+  "ref": "س11 · س6 · م1",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "Risk = Likelihood × Severity",
+  "def": "المعادلة اللي بيتحسب بيها الخطر في المصفوفة",
+  "ar": "",
+  "ref": "س40 · س39",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "خطوات تقييم المخاطر الخمسة",
+  "def": "تحديد → مين هيتأذى → تقييم وضوابط → تسجيل وتنفيذ → مراجعة",
+  "ar": "",
+  "ref": "م4 · س33",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "هرمية الضوابط بالترتيب",
+  "def": "إزالة → استبدال → هندسي → إداري → PPE",
+  "ar": "",
+  "ref": "س66 · م2",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "PPE آخر خط دفاع",
+  "def": "مش بتزيل الخطر، وبتعتمد على سلوك العامل",
+  "ar": "",
+  "ref": "س65 · س46 · م3",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "أنواع المخاطر الستة",
+  "def": "فيزيائي · كيميائي · بيولوجي · أرغونومي · نفسي · كهربائي (+ سيبراني في المادة دي)",
+  "ar": "",
+  "ref": "س7-10 · س18 · س22 · س35",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "ألوان اللافتات",
+  "def": "أحمر منع · أصفر تحذير · أزرق إلزامي · أخضر آمن/مخرج",
+  "ar": "",
+  "ref": "س16 · س29 · س27 · س32",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "مسؤوليات صاحب العمل",
+  "def": "بيئة آمنة، تقييم مخاطر، تدريب، PPE مجانًا، طوارئ",
+  "ar": "",
+  "ref": "س17 · م6",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "مسؤوليات الموظف",
+  "def": "يتبع التعليمات، يستخدم PPE صح، ويبلّغ عن المخاطر",
+  "ar": "",
+  "ref": "س12 · م7",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "Near miss",
+  "def": "حادث كان ممكن يحصل — الإبلاغ عنه بيمنع الحادث الحقيقي",
+  "ar": "",
+  "ref": "س15 · م5",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "الخوذ الكهربائية",
+  "def": "Class C بدون حماية · Class E لحد 20,000 فولت",
+  "ar": "",
+  "ref": "س58 · س62",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "حماية السمع",
+  "def": "إلزامية فوق 85 dB · سدادات جوه القناة · Earmuffs برة",
+  "ar": "",
+  "ref": "س81 · س82 · س78",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "أجهزة التنفس",
+  "def": "SCBA أسطوانة · APR فلتر · SAR هواء موصّل",
+  "ar": "",
+  "ref": "س69 · س71 · س72",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "حماية القدم",
+  "def": "Steel toe للصدم · Metatarsal لأعلى القدم · EH للكهرباء",
+  "ar": "",
+  "ref": "س83 · س85 · س86",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "حماية اليد",
+  "def": "قطع · كيماوي · حراري · أحادي الاستخدام",
+  "ar": "",
+  "ref": "س79 · س80 · س88",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "CIA Triad",
+  "def": "Confidentiality · Integrity · Availability — و Authentication مش منها",
+  "ar": "",
+  "ref": "س100 · س98 · س103",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "MFA",
+  "def": "أكتر من دليل: something you know / are / have",
+  "ar": "",
+  "ref": "س114 · س115 · س116",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "علامات التصيّد",
+  "def": "إلحاح + مُرسل مشبوه + رابط غريب · وإشعار MFA غير متوقع = متوافقش",
+  "ar": "",
+  "ref": "س118 · س120 · س122",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "تصنيف البيانات",
+  "def": "Public · Internal · Confidential · Highly sensitive",
+  "ar": "",
+  "ref": "س143 · س144 · س145",
+  "sec": "top20",
+  "arOnly": true
+ },
+ {
+  "term": "الإبلاغ عن الحادث السيبراني",
+  "def": "فورًا · للـIT/الأمن · وافصل الجهاز لو المؤسسة طلبت",
+  "ar": "",
+  "ref": "س147 · س153 · س155",
+  "sec": "top20",
+  "arOnly": true
+ }
+]
