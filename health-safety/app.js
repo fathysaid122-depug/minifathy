@@ -26,6 +26,9 @@ function boot(){
     $('#fab').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
     window.addEventListener('scroll',function(){$('#fab').classList.toggle('show',window.scrollY>700);},{passive:true});
     window.addEventListener('hashchange',route);
+    var qIn=$('#q');
+    function fitSearch(){qIn.placeholder=(window.innerWidth<=700)?'بحث':'دوّر في الأسئلة';}
+    fitSearch();window.addEventListener('resize',fitSearch);
     document.addEventListener('keydown',function(e){
       if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
       else if(e.key==='Escape'){$('#q').blur();}
@@ -94,7 +97,7 @@ function viewReview(){
     var idx='';
     Q.sections.forEach(function(s){
       if(s.id==='s24')return;
-      idx+='<a href="#sec-'+s.id+'"><span class="t">'+esc(s.title)+'</span><span class="n">'+s.count+'</span></a>';
+      idx+='<a href="#sec-'+s.id+'"><span class="sn">'+secNum(s.id)+'</span><span class="t">'+esc(s.title)+'</span><span class="n">'+s.count+'</span></a>';
     });
     h+='<div class="index">'+idx+'</div>';
     h+='<details class="index-m"><summary>الأقسام · '+Q.meta.counts.sections+'</summary><div class="index-in">'+idx+'</div></details>';
