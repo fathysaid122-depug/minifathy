@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصحة والسلامة — مراجعة</title>
 <meta name="description" content="مراجعة الصحة والسلامة: 159 سؤال اختيار من متعدد و7 أسئلة مفتوحة على 24 قسم، ونموذجا امتحان متوقّع، وقائمة مصطلحات.">
-<link rel="stylesheet" href="fonts.css?v=20270101h">
+<link rel="stylesheet" href="fonts.css?v=20270101i">
 <style>
 :root{
   --bg:#f5f3ee; --ink:#1a1a1a; --grey:#5f646d; --rule:#e3ded2;
@@ -53,10 +53,12 @@ h2 .c{font-size:13px;color:var(--grey);font-weight:400;font-family:var(--mono)}
 
 /* section index */
 .index{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;margin:0 0 8px;
-  display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;font-size:14.5px}
-.index a{color:var(--grey);text-decoration:none;display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 24px;font-size:14.5px}
+.index a{color:var(--grey);text-decoration:none;display:flex;justify-content:flex-start;gap:7px;padding:2px 0;
+  min-width:0}
+.index a span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .index a:hover{color:var(--ink)}
-.index a span.n{font-family:var(--mono);font-size:12.5px;color:#8a8d93}
+.index a span.n{font-family:var(--mono);font-size:12.5px;color:#8a8d93;flex:0 0 auto}
 
 /* question */
 .q{padding:18px 0;border-top:1px solid var(--rule)}
@@ -134,7 +136,7 @@ ol.opts li.ok .t{font-weight:600}
   h1{font-size:27px}
   .lede{font-size:15px;margin-bottom:22px}
   h2{font-size:19px;margin-top:34px}
-  .index{grid-template-columns:1fr;gap:0}
+  .index{grid-template-columns:1fr;gap:1px}
   .qt{font-size:16px}
   ol.opts li{font-size:15.5px}
   .why{font-size:14.5px}
@@ -162,6 +164,6 @@ ol.opts li.ok .t{font-weight:600}
 <main id="main" aria-live="polite"></main>
 <button class="fab" id="fab" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
 
-<script src="app.js?v=20270101h"></script>
+<script src="app.js?v=20270101i"></script>
 </body>
 </html>
