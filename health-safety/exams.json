@@ -1,7 +1,28 @@
 {
  "generated": "2027-01-01",
  "note": "الأسئلة من الملف بنصها، والتوزيع والدرجات من تحليل instinct",
+ "schema": {
+  "models": "كل نموذج مستقل: id, name, by, state=ready|awaiting, minutes, note, mcq[], open[]",
+  "mcq": "عنصر إما id لسؤال من questions.json، أو كائن كامل {id,question,options,answer,answer_text,explanation,section,marks,source}",
+  "open": "نفس الفكرة: id أو كائن {id,question,answer_en,answer_ar,marks}"
+ },
  "models": [
+  {
+   "id": "myos-1",
+   "name": "نموذج ١ — ميوس",
+   "title": "امتحان متوقّع",
+   "by": "myos",
+   "state": "awaiting",
+   "note": "مستني المحتوى"
+  },
+  {
+   "id": "myos-2",
+   "name": "نموذج ٢ — ميوس",
+   "title": "امتحان متوقّع",
+   "by": "myos",
+   "state": "awaiting",
+   "note": "مستني المحتوى"
+  },
   {
    "id": "instinct",
    "name": "نموذج instinct",
@@ -91,15 +112,6 @@
     },
     "rule": "عدد أسئلة كل قسم بنسبة أسئلته في الملف (٤٠ سؤال من ١٥٨ ليهم إجابة) + سؤالين مفتوحين × ٥ درجات"
    }
-  },
-  {
-   "id": "myos",
-   "name": "نموذج ميوس",
-   "title": "امتحان كامل متوقّع",
-   "by": "myos",
-   "state": "awaiting",
-   "note": "مستني المحتوى"
   }
- ],
- "awaitingText": "مستني المحتوى"
+ ]
 }
