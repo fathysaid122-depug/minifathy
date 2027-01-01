@@ -4,8 +4,7 @@
 var Q=null, AN=null, EX=null;
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-var ARD='٠١٢٣٤٥٦٧٨٩';
-function ar(v){return String(v).replace(/[0-9]/g,function(d){return ARD[+d];});}
+function ar(v){return String(v);}
 function hasAr(s){return /[\u0600-\u06FF]/.test(s||'');}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function dattr(s){return hasAr(s)?'':' dir="ltr"';}
@@ -21,8 +20,8 @@ function norm(s){
 
 /* ---------- state ---------- */
 var KEY='hs.v2';
-var ST={items:{},review:false,filter:'all'};
-function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.items)ST.items=o.items;if(typeof o.review==='boolean')ST.review=o.review;if(o.filter)ST.filter=o.filter;}}catch(e){}}
+var ST={items:{},review:false,filter:'all',last:null};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.items)ST.items=o.items;if(typeof o.review==='boolean')ST.review=o.review;if(o.filter)ST.filter=o.filter;if(o.last)ST.last=o.last;}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
 function it(id){return ST.items[id]||(ST.items[id]={});}
 
@@ -39,17 +38,16 @@ function boot(){
 function afterBoot(){
   var m=Q.meta.counts;
   $('#q').placeholder='دوّر في '+ar(m.total)+' سؤال...';
-  $('#reviewBtn').setAttribute('aria-pressed',ST.review?'true':'false');
+  setToph();
+  window.addEventListener('resize',setToph);
   window.addEventListener('hashchange',route);
   $('#q').addEventListener('input',onSearch);
-  $('#reviewBtn').addEventListener('click',function(){
-    ST.review=!ST.review;save();
-    this.setAttribute('aria-pressed',ST.review?'true':'false');
-    route();
-  });
+  window.toggleHide=function(){
+    ST.review=!ST.review;save();route();
+  };
   document.addEventListener('keydown',function(e){
     if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
-    else if((e.key==='r'||e.key==='R')&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();$('#reviewBtn').click();}
+    else if((e.key==='r'||e.key==='R')&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();window.toggleHide();}
     else if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').blur();}
   });
   route();
@@ -71,6 +69,25 @@ function pagesOf(sec){
   if(!ps.length)return '';
   return ps.length===1?('PDF ص '+ar(ps[0])):('PDF ص '+ar(ps[0])+'–'+ar(ps[ps.length-1]));
 }
+function setToph(){
+  var t=document.querySelector('.top');
+  if(t)document.documentElement.style.setProperty('--toph',Math.round(t.getBoundingClientRect().height)+'px');
+}
+function readingOrder(){
+  var out=[];
+  Q.sections.forEach(function(sec){
+    if(sec.id==='s24')return;
+    sec.questions.forEach(function(n){var q=Q.mcq.find(function(x){return x.n===n;});if(q)out.push(q);});
+  });
+  return out;
+}
+function resumeTarget(){
+  var ord=readingOrder();
+  if(ST.last){var i=ord.findIndex(function(q){return q.id===ST.last;});if(i>-1&&!ST.items[ST.last]||i>-1)return {q:ord[i],pos:i+1};}
+  for(var i=0;i<ord.length;i++){if(!(ST.items[ord[i].id]&&ST.items[ord[i].id].a))return {q:ord[i],pos:i+1};}
+  return {q:ord[0],pos:1};
+}
+function resumeLabel(){var r=resumeTarget();return 'كمّل من سؤال '+r.pos;}
 function answered(id){var s=ST.items[id];return s&&s.a?1:0;}
 function sectionPct(id){
   var sec=SECBY[id];
@@ -87,84 +104,94 @@ function reviewCount(){return Q.mcq.filter(function(q){return ST.items[q.id]&&ST
 
 /* ---------- sidebar + mobnav ---------- */
 var PAGES=[['','المراجعة'],['analysis','تحليل'],['methods','طرق المذاكرة'],['exam','الاختبار'],['open','المفتوحة'],['notes','ملاحظاتي']];
+
+function shortSec(t){return t.split('—')[0].split(':')[0].split('(')[0].trim();}
 function renderSide(cur){
   var side=$('#side'),mo=$('#mobnav');
   if(!Q){side.innerHTML='';mo.innerHTML='';return;}
-  var h='<p class="side-t">الصفحات</p><ul class="seclist" style="margin-bottom:14px">';
+  var h='<p class="side-t">الصفحات</p><ul class="seclist" style="margin-bottom:8px">';
   PAGES.forEach(function(p){
     var href='#'+(p[0]?'/'+p[0]:'');
-    h+='<li><a href="'+href+'"'+(cur===p[0]?' class="on"':'')+'><span>'+p[1]+'</span></a></li>';
+    h+='<li><a href="'+href+'"'+(cur===p[0]?' class="on"':'')+'><span class="nm">'+p[1]+'</span></a></li>';
   });
   h+='</ul><div class="sidebar-sep"></div>';
   if(cur===''){
-    h+='<p class="side-t">الأقسام · '+ar(Q.meta.counts.sections)+'</p><ul class="seclist">';
+    h+='<p class="side-t">الأقسام · '+Q.meta.counts.sections+'</p><ul class="seclist">';
     Q.sections.forEach(function(s){
-      var pct=sectionPct(s.id);
-      h+='<li><a href="#sec-'+s.id+'" data-sec="'+s.id+'"><span>'+esc(s.title)+'</span><span class="pc">'+ar(pct)+'٪</span></a></li>';
+      if(s.id==='s24')return;
+      h+='<li><a href="#sec-'+s.id+'" data-sec="'+s.id+'"><span class="nm">'+esc(s.title)+'</span><span class="ct">'+s.count+'</span></a>'+
+         '<div class="mini"><i style="width:'+sectionPct(s.id)+'%"></i></div></li>';
     });
-    h+='</ul>';
-    h+='<div class="sidebar-sep"></div><p class="side-t">عرض</p><div style="display:flex;flex-wrap:wrap;gap:6px">';
-    [['all','الكل'],['mcq','اختيار'],['review','راجعها بعدين']].forEach(function(f){
-      h+='<button class="chip'+(ST.filter===f[0]?' on':'')+'" data-filter="'+f[0]+'">'+f[1]+'</button>';
-    });
-    h+='</div>';
-  }else{
-    h+='<p class="side-t">إجمالي التقدم</p><div class="bar"><i style="width:'+overallPct()+'%"></i></div>'+
-       '<p class="muted" style="font-size:12px;margin:6px 0 0">'+ar(overallPct())+'٪ · '+ar(countAnswered())+' من '+ar(Q.meta.counts.mcq)+'</p>';
+    h+='</ul><div class="sidebar-sep"></div>';
   }
+  h+='<div class="totalbar">اتجاوب '+countAnswered()+' من '+Q.meta.counts.mcq+'<div class="bar h6"><i style="width:'+overallPct()+'%"></i></div></div>';
   side.innerHTML=h;
   side.onclick=function(e){
-    var b=e.target.closest('[data-filter]');
-    if(b){ST.filter=b.getAttribute('data-filter');save();route();return;}
     var a=e.target.closest('[data-sec]');
-    if(a){e.preventDefault();var id=a.getAttribute('data-sec');var el=document.getElementById('sec-'+id);
-      if(el){el.scrollIntoView({block:'start'});}else{location.hash='#sec-'+id;}return;}
+    if(a){e.preventDefault();var el=document.getElementById('sec-'+a.getAttribute('data-sec'));
+      if(el)el.scrollIntoView({block:'start'});else location.hash='#sec-'+a.getAttribute('data-sec');}
   };
-  // mobile nav
-  var m='<div class="row">';
+  var m='<div class="pages">';
   PAGES.forEach(function(p){m+='<a class="chip'+(cur===p[0]?' on':'')+'" href="#'+(p[0]?'/'+p[0]:'')+'">'+p[1]+'</a>';});
   m+='</div>';
   if(cur===''){
-    m+='<div class="row">';
-    Q.sections.forEach(function(s){m+='<a class="chip" href="#sec-'+s.id+'"><span class="num">'+secNum(s.id)+'</span>'+esc(s.title.split('—')[0].split(':')[0])+'</a>';});
+    m+='<div class="secstrip">';
+    Q.sections.forEach(function(s){
+      if(s.id==='s24')return;
+      m+='<a class="chip" href="#sec-'+s.id+'" data-sec="'+s.id+'"><span class="num">'+secNum(s.id)+'</span>'+esc(shortSec(s.title))+'</a>';
+    });
     m+='</div>';
   }
   mo.innerHTML=m;
+  mo.onclick=function(e){
+    var a=e.target.closest('[data-sec]');
+    if(a){e.preventDefault();var el=document.getElementById('sec-'+a.getAttribute('data-sec'));if(el)el.scrollIntoView({block:'start'});}
+  };
 }
+
 function countAnswered(){var d=0;Q.mcq.forEach(function(q){if(answered(q.id))d++;});return d;}
 
 /* ---------- question card ---------- */
-function cardHTML(q,opts){
-  opts=opts||{};
-  var s=it(q.id);
-  var isRev=opts.forceReview||ST.review;
-  var qd=dattr(q.question);
-  var h='<article class="q" id="q-'+q.id+'" data-id="'+q.id+'">';
-  h+='<div class="qn"><span>س '+ar(q.n)+'</span>';
-  if(q.flags&&q.flags.length)h+='<span class="tag">إجابة المصدر مش متأكد</span>';
-  if(!q.answer)h+='<span class="tag">مفيش سطر إجابة في الملف</span>';
-  if(s.s==='review')h+='<span class="tag">راجعها بعدين</span>';
-  h+='</div>';
-  h+='<p class="qtext"'+qd+'>'+esc(q.question)+'</p>';
-  h+='<div class="opts">';
+
+function optsHTML(q,s){
+  var ltr=!hasAr(q.question);
+  var h='<div class="opts"'+(ltr?' dir="ltr"':'')+'>';
   ['A','B','C','D'].forEach(function(L){
     var t=q.options[L];if(t==null)return;
     var cls='opt';
     if(s.a){ if(L===q.answer)cls+=' ok'; else if(L===s.a)cls+=' bad'; }
     var mk='';
-    if(s.a&&L===q.answer)mk='<span class="mk">✓</span>';
-    else if(s.a&&L===s.a)mk='<span class="mk">✕</span>';
-    h+='<button class="'+cls+'" data-pick="'+L+'"'+(s.a?' disabled':'')+'><span class="txt"'+dattr(t)+'>'+esc(t)+'</span>'+mk+'<span class="bdg">'+L+'</span></button>';
+    if(s.a&&L===q.answer)mk='<span class="mk">\u2713</span>';
+    else if(s.a&&L===s.a)mk='<span class="mk">\u2715</span>';
+    var bdg='<span class="bdg">'+L+'</span>';
+    var txt='<span class="txt">'+esc(t)+'</span>';
+    h+='<button class="'+cls+'" data-pick="'+L+'"'+(s.a?' disabled':'')+'>'+(ltr?(bdg+txt+mk):(txt+mk+bdg))+'</button>';
   });
+  h+='</div>';return h;
+}
+function cardHTML(q,opts){
+  opts=opts||{};
+  var s=it(q.id);
+  var isRev=opts.forceReview||ST.review;
+  var ltr=!hasAr(q.question);
+  var h='<article class="q" id="q-'+q.id+'" data-id="'+q.id+'">';
+  h+='<div class="qn"><span>س '+q.n+'</span>';
+  if(q.source&&q.source.page)h+='<span>· PDF ص '+q.source.page+'</span>';
+  if(q.flags&&q.flags.length)h+='<span class="tag warn">إجابة المصدر مش متأكد</span>';
+  if(!q.answer)h+='<span class="tag warn">مفيش سطر إجابة في الملف</span>';
+  if(s.s==='review')h+='<span class="tag">للمراجعة</span>';
   h+='</div>';
+  h+='<p class="qtext"'+(ltr?' dir="ltr"':'')+'>'+esc(q.question)+'</p>';
+  h+=optsHTML(q,s);
   var showWhy=!isRev||!!s.a;
   if(q.explanation)h+='<div class="why"'+(showWhy?'':' hidden')+'><b>ليه:</b> '+esc(q.explanation)+'</div>';
-  h+='<div class="qfoot"><span class="src">'+(q.source&&q.source.page?('PDF ص '+ar(q.source.page)):'')+'</span>';
+  h+='<div class="qfoot">';
   h+='<button class="btn pri" data-know="1">'+(s.a?'عرفتها':'عرفها')+'</button>';
   h+='<button class="btn" data-mark="1" aria-pressed="'+(s.s==='review')+'">راجعها بعدين</button>';
   h+='</div></article>';
   return h;
 }
+
 function bindCards(root){
   root.addEventListener('click',function(e){
     var card=e.target.closest('.q');if(!card)return;
@@ -192,31 +219,60 @@ function redrawCard(card,q){
 }
 
 /* ---------- views ---------- */
+
+function openCardHTML(o,i){
+  return '<article class="q open-q" data-oid="'+o.id+'"><div class="qn"><span>م '+(i+1)+'</span><span>· سؤال مفتوح</span>'+
+    (o.source?('<span class="tag">'+esc(o.source.file)+' · س '+o.source.q+'</span>'):'')+'</div>'+
+    '<p class="qtext"'+(hasAr(o.question)?'':' dir="ltr"')+'>'+esc(o.question)+'</p>'+
+    '<div class="qfoot"><button class="btn pri" data-reveal="'+o.id+'">اعرض الإجابة</button></div>'+
+    '<div class="qa" data-ans="'+o.id+'" hidden>'+
+    '<div class="col"><h4>EN</h4><p dir="ltr" style="text-align:left">'+esc(o.answer_en)+'</p></div>'+
+    '<div class="col"><h4>AR</h4><p>'+esc(o.answer_ar)+'</p></div></div></article>';
+}
 function viewReview(){
-  var h='<h1>الصحة والسلامة</h1>'+
-    '<p class="sub">ملف منظم من الملفين اللي بعتهم: '+ar(Q.meta.counts.mcq)+' سؤال اختيار من متعدد و'+ar(Q.meta.counts.open)+' أسئلة مفتوحة، مرتبين بترتيب المذاكرة مش بترتيب الصفحات.</p>';
-  h+='<div class="counts">'+
-     '<div class="cnt"><b>'+ar(Q.meta.counts.mcq)+'</b><span>اختيار من متعدد</span></div>'+
-     '<div class="cnt"><b>'+ar(Q.meta.counts.open)+'</b><span>أسئلة مفتوحة</span></div>'+
-     '<div class="cnt"><b>'+ar(Q.meta.counts.sections)+'</b><span>قسم</span></div>'+
-     '<div class="cnt acc"><b>'+ar(overallPct())+'٪</b><span>خلصت</span></div></div>';
-  var q=norm($('#q').value||'');
-  var f=ST.filter;
-  var shown=0;
+  var done=countAnswered(),tot=Q.meta.counts.mcq+Q.meta.counts.open;
+  var pct=Math.round(100*done/Q.meta.counts.mcq);
+  var h='<header class="hero"><h1>الصحة والسلامة</h1>'+
+    '<p class="sub">'+Q.meta.counts.mcq+' سؤال اختيار من متعدد و'+Q.meta.counts.open+' مفتوحة، مرتبين للمذاكرة مش لترتيب الصفحات.</p>'+
+    '<div class="statrow"><div class="stats">'+
+      '<span><b>'+Q.meta.counts.mcq+'</b> اختيار</span><span class="sep">·</span>'+
+      '<span><b>'+Q.meta.counts.open+'</b> مفتوحة</span><span class="sep">·</span>'+
+      '<span><b>'+Q.meta.counts.sections+'</b> قسم</span><span class="sep">·</span>'+
+      '<span>اتجاوب <b>'+done+'</b>/'+tot+' (<b>'+pct+'%</b>)</span></div>'+
+      '<a class="btn acc" id="resumeBtn" href="#">'+resumeLabel()+'</a></div>'+
+    '<div class="bar h6"><i style="width:'+pct+'%"></i></div></header>';
+  h+='<div class="filters">';
+  [['all','الكل'],['left','لسه'],['wrong','غلطت فيها'],['review','للمراجعة']].forEach(function(f){
+    h+='<button class="chip'+(ST.filter===f[0]?' on':'')+'" data-filter="'+f[0]+'">'+f[1]+'</button>';
+  });
+  h+='<span class="spacer"></span>';
+  h+='<button class="chip'+(ST.review?' on':'')+'" data-hide="1" aria-pressed="'+(ST.review?'true':'false')+'">اخفي الصح لحد ما أجاوب <kbd>R</kbd></button>';
+  h+='</div>';
+  h+='<p class="note">أرقام الأسئلة هي رقمها في ملف الـPDF.</p>';
+  var q=norm($('#q').value||''),f=ST.filter,shown=0;
   Q.sections.forEach(function(sec){
     if(sec.id==='s24')return;
     var list=sec.questions.map(function(n){return Q.mcq.find(function(x){return x.n===n;});}).filter(Boolean);
     if(f==='review')list=list.filter(function(x){return ST.items[x.id]&&ST.items[x.id].s==='review';});
+    else if(f==='left')list=list.filter(function(x){return !(ST.items[x.id]&&ST.items[x.id].a);});
+    else if(f==='wrong')list=list.filter(function(x){return ST.items[x.id]&&ST.items[x.id].a&&!ST.items[x.id].ok;});
     if(q)list=list.filter(function(x){return matchQ(x,q);});
     if(!list.length)return;
     shown+=list.length;
     h+='<div class="shead" id="sec-'+sec.id+'"><span class="snum">'+secNum(sec.id)+'</span><h2>'+esc(sec.title)+'</h2>'+
-       '<span class="meta">'+ar(list.length)+' أسئلة · '+pagesOf(sec)+'</span></div>';
+       '<span class="meta">'+list.length+' أسئلة · '+pagesOf(sec)+'</span></div>';
     list.forEach(function(x){h+=cardHTML(x);});
+    h+='<div class="sectail"><button class="btn sm" data-top="1">↑ أعلى الصفحة</button></div>';
   });
   if(!shown)h+='<div class="empty">'+(q?'مفيش سؤال فيه «'+esc($('#q').value)+'».':'مفيش أسئلة في الفلتر ده.')+'</div>';
+  if(!q&&f==='all'){
+    h+='<div class="shead" id="sec-s24"><span class="snum">م</span><h2>أسئلة مفتوحة (Word)</h2><span class="meta">'+Q.open.length+' أسئلة</span></div>';
+    Q.open.forEach(function(o,i){h+=openCardHTML(o,i);});
+    h+='<div class="sectail"><button class="btn sm" data-top="1">↑ أعلى الصفحة</button></div>';
+  }
   return h;
 }
+
 function matchQ(q,nq){
   var hay=[q.question,q.explanation,q.answer_text].concat(['A','B','C','D'].map(function(L){return q.options[L]||'';})).join(' ');
   return norm(hay).indexOf(nq)>-1;
@@ -474,14 +530,8 @@ function viewExam(){
     var q=QBY[id];if(!q)return;
     var s={a:EXS.ans&&EXS.ans[id],ok:EXS.ans&&EXS.ans[id]===q.answer};
     var hh='<article class="q" data-exam="'+id+'"><div class="qn"><span>'+ar(i+1)+'</span><span class="tag">'+esc(secTitle(q.section))+'</span></div>';
-    hh+='<p class="qtext"'+dattr(q.question)+'>'+esc(q.question)+'</p><div class="opts">';
-    ['A','B','C','D'].forEach(function(L){
-      var t=q.options[L];if(t==null)return;
-      var cls='opt';
-      if(s.a){ if(L===q.answer)cls+=' ok'; else if(L===s.a)cls+=' bad'; }
-      hh+='<button class="'+cls+'" data-pick="'+L+'"'+(s.a?' disabled':'')+'><span class="txt"'+dattr(t)+'>'+esc(t)+'</span><span class="bdg">'+L+'</span></button>';
-    });
-    hh+='</div>';
+    hh+='<p class="qtext"'+(hasAr(q.question)?'':' dir="ltr"')+'>'+esc(q.question)+'</p>';
+    hh+=optsHTML(q,s);
     if(EXS.done&&q.explanation)hh+='<div class="why"><b>ليه:</b> '+esc(q.explanation)+'</div>';
     hh+='</article>';
     h+=hh;
@@ -575,33 +625,67 @@ function route(){
   main.innerHTML=html;
   renderSide(current);
   if(hash==='')bindCardsRoot();
+  setToph();
+  requestAnimationFrame(measureTwoCol);
   if(hash==='cards')bindFlash();
   if(hash==='open')bindOpen();
   if(hash==='exam')bindExam();
   if(secMatch){var el=document.getElementById('sec-'+secMatch[1]);if(el)el.scrollIntoView({block:'start'});}
   else window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
 }
+function measureTwoCol(){
+  if(window.innerWidth<861)return;
+  $$('.opts').forEach(function(o){
+    if(o.dataset.m)return;o.dataset.m='1';
+    var opts=$$('.opt',o);if(opts.length<2)return;
+    var lh=parseFloat(getComputedStyle(opts[0]).lineHeight)||20;
+    o.classList.add('two');
+    var bad=opts.some(function(b){var t=b.querySelector('.txt');return t.getBoundingClientRect().height>lh*1.35;});
+    if(bad)o.classList.remove('two');
+  });
+}
 function bindCardsRoot(){bindQ($('#main'));}
+
 function bindQ(root){
   if(root.dataset.bound)return;
   root.dataset.bound='1';
   root.addEventListener('click',function(e){
+    var fb=e.target.closest('[data-filter]');
+    if(fb){ST.filter=fb.getAttribute('data-filter');save();route();return;}
+    if(e.target.closest('[data-hide]')){window.toggleHide();return;}
+    var rb=e.target.closest('#resumeBtn');
+    if(rb){e.preventDefault();var t=resumeTarget();
+      var el=document.getElementById('q-'+t.q.id);
+      if(el){el.scrollIntoView({block:'center'});el.style.outline='2px solid var(--acc)';setTimeout(function(){el.style.outline='';},1600);}
+      return;}
+    if(e.target.closest('[data-top]')){window.scrollTo({top:0,behavior:'smooth'});return;}
+    var rev=e.target.closest('[data-reveal]');
+    if(rev){var box=$('[data-ans="'+rev.getAttribute('data-reveal')+'"]');
+      if(box){box.hidden=!box.hidden;rev.textContent=box.hidden?'اعرض الإجابة':'اخفي الإجابة';}return;}
     var card=e.target.closest('.q[data-id]');if(!card)return;
     var id=card.getAttribute('data-id'),q=QBY[id];if(!q)return;
     var pick=e.target.closest('[data-pick]');
-    if(pick){var s=it(id);s.a=pick.getAttribute('data-pick');s.ok=(s.a===q.answer);s.s=s.s||'seen';save();swap(card,q);syncChrome();return;}
-    if(e.target.closest('[data-know]')){var s2=it(id);s2.s='seen';if(!s2.a){s2.a=q.answer;s2.ok=true;}save();swap(card,q);syncChrome();return;}
+    if(pick){var s=it(id);s.a=pick.getAttribute('data-pick');s.ok=(s.a===q.answer);s.s=s.s||'seen';ST.last=id;save();swap(card,q);syncChrome();return;}
+    if(e.target.closest('[data-know]')){var s2=it(id);s2.s='seen';if(!s2.a){s2.a=q.answer;s2.ok=true;}ST.last=id;save();swap(card,q);syncChrome();return;}
     if(e.target.closest('[data-mark]')){var s3=it(id);s3.s=(s3.s==='review')?'seen':'review';save();swap(card,q);syncChrome();return;}
   });
 }
+
 function swap(card,q){
   var tmp=document.createElement('div');tmp.innerHTML=cardHTML(q);
   card.replaceWith(tmp.firstChild);
+  requestAnimationFrame(measureTwoCol);
 }
 function syncChrome(){
   var side=$('#side');
-  if(side&&current==='')renderSide(current);
-  var mo=$('#mobnav');if(mo&&current!==''){/* noop */}
+  if(side)renderSide(current);
+  var st=$('.statrow .stats');
+  if(st&&current===''){
+    var done=countAnswered(),tot=Q.meta.counts.mcq+Q.meta.counts.open,pct=Math.round(100*done/Q.meta.counts.mcq);
+    st.innerHTML='<span><b>'+Q.meta.counts.mcq+'</b> اختيار</span><span class="sep">·</span><span><b>'+Q.meta.counts.open+'</b> مفتوحة</span><span class="sep">·</span><span><b>'+Q.meta.counts.sections+'</b> قسم</span><span class="sep">·</span><span>اتجاوب <b>'+done+'</b>/'+tot+' (<b>'+pct+'%</b>)</span>';
+    var b=$('.hero .bar i');if(b)b.style.width=pct+'%';
+    var r=$('#resumeBtn');if(r)r.textContent=resumeLabel();
+  }
 }
 
 loadExam();
