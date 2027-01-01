@@ -233,7 +233,7 @@ function viewReview(){
   var done=countAnswered(),tot=Q.meta.counts.mcq+Q.meta.counts.open;
   var pct=Math.round(100*done/Q.meta.counts.mcq);
   var h='<header class="hero"><h1>الصحة والسلامة</h1>'+
-    '<p class="sub">'+Q.meta.counts.mcq+' سؤال اختيار من متعدد و'+Q.meta.counts.open+' مفتوحة، مرتبين للمذاكرة مش لترتيب الصفحات.</p>'+
+    '<p class="sub">'+Q.meta.counts.mcq+' سؤال اختيار و'+Q.meta.counts.open+' مفتوحة، مرتبين للمذاكرة مش للصفحات.</p>'+
     '<div class="statrow"><div class="stats">'+
       '<span><b>'+Q.meta.counts.mcq+'</b> اختيار</span><span class="sep">·</span>'+
       '<span><b>'+Q.meta.counts.open+'</b> مفتوحة</span><span class="sep">·</span>'+
