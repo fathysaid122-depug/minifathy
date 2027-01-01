@@ -91,12 +91,13 @@ function viewReview(){
   var nq=norm($('#q').value||'');
   var h='<h1>الصحة والسلامة</h1><p class="lede">'+Q.meta.counts.mcq+' سؤال اختيار من متعدد و'+Q.meta.counts.open+' أسئلة مفتوحة على '+Q.meta.counts.sections+' قسم. الإجابة الصح معلّمة على الجنب، والشرح تحت كل سؤال.</p>';
   if(!nq){
-    h+='<div class="index">';
+    var idx='';
     Q.sections.forEach(function(s){
       if(s.id==='s24')return;
-      h+='<a href="#sec-'+s.id+'"><span class="n">'+s.count+'</span><span class="t">'+esc(s.title)+'</span></a>';
+      idx+='<a href="#sec-'+s.id+'"><span class="t">'+esc(s.title)+'</span><span class="n">'+s.count+'</span></a>';
     });
-    h+='</div>';
+    h+='<div class="index">'+idx+'</div>';
+    h+='<details class="index-m"><summary>الأقسام · '+Q.meta.counts.sections+'</summary><div class="index-in">'+idx+'</div></details>';
   }
   var shown=0;
   Q.sections.forEach(function(sec){
