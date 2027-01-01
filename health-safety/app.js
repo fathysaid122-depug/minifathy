@@ -200,7 +200,6 @@ function viewReview(){
      '<div class="cnt"><b>'+ar(Q.meta.counts.open)+'</b><span>أسئلة مفتوحة</span></div>'+
      '<div class="cnt"><b>'+ar(Q.meta.counts.sections)+'</b><span>قسم</span></div>'+
      '<div class="cnt acc"><b>'+ar(overallPct())+'٪</b><span>خلصت</span></div></div>';
-  h+='<div class="hero-sub"><a class="chip" href="#/analysis">التحليل العميق</a><a class="chip" href="#/methods">طرق المذاكرة</a><a class="chip" href="#/exam">امتحان بوقت</a></div>';
   var q=norm($('#q').value||'');
   var f=ST.filter;
   var shown=0;
