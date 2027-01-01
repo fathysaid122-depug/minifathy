@@ -42,6 +42,12 @@ function afterBoot(){
   window.addEventListener('resize',setToph);
   window.addEventListener('hashchange',route);
   $('#q').addEventListener('input',onSearch);
+  var pagesBtn=$('#pagesBtn'),pagesMenu=$('#pagesMenu');
+  if(pagesBtn&&pagesMenu){pagesBtn.addEventListener('click',function(e){e.stopPropagation();
+    pagesMenu.hidden=!pagesMenu.hidden;pagesBtn.setAttribute('aria-expanded',pagesMenu.hidden?'false':'true');});}
+  var fab=$('#fab');
+  if(fab){fab.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    window.addEventListener('scroll',function(){fab.classList.toggle('show',window.scrollY>600);},{passive:true});}
   window.toggleHide=function(){
     ST.review=!ST.review;save();route();
   };
@@ -131,9 +137,14 @@ function renderSide(cur){
     if(a){e.preventDefault();var el=document.getElementById('sec-'+a.getAttribute('data-sec'));
       if(el)el.scrollIntoView({block:'start'});else location.hash='#sec-'+a.getAttribute('data-sec');}
   };
-  var m='<div class="pages">';
-  PAGES.forEach(function(p){m+='<a class="chip'+(cur===p[0]?' on':'')+'" href="#'+(p[0]?'/'+p[0]:'')+'">'+p[1]+'</a>';});
-  m+='</div>';
+  var pm=$('#pagesMenu');
+  if(pm){
+    var mm='';
+    PAGES.forEach(function(p){mm+='<a href="#'+(p[0]?'/'+p[0]:'')+'"'+(cur===p[0]?' class="on"':'')+'>'+p[1]+'</a>';});
+    pm.innerHTML=mm;
+    pm.onclick=function(){pm.hidden=true;var b=$('#pagesBtn');if(b)b.setAttribute('aria-expanded','false');};
+  }
+  var m='';
   if(cur===''){
     m+='<div class="secstrip">';
     Q.sections.forEach(function(s){
@@ -262,13 +273,11 @@ function viewReview(){
     h+='<div class="shead" id="sec-'+sec.id+'"><span class="snum">'+secNum(sec.id)+'</span><h2>'+esc(sec.title)+'</h2>'+
        '<span class="meta">'+list.length+' أسئلة · '+pagesOf(sec)+'</span></div>';
     list.forEach(function(x){h+=cardHTML(x);});
-    h+='<div class="sectail"><button class="btn sm" data-top="1">↑ أعلى الصفحة</button></div>';
   });
   if(!shown)h+='<div class="empty">'+(q?'مفيش سؤال فيه «'+esc($('#q').value)+'».':'مفيش أسئلة في الفلتر ده.')+'</div>';
   if(!q&&f==='all'){
     h+='<div class="shead" id="sec-s24"><span class="snum">م</span><h2>أسئلة مفتوحة (Word)</h2><span class="meta">'+Q.open.length+' أسئلة</span></div>';
     Q.open.forEach(function(o,i){h+=openCardHTML(o,i);});
-    h+='<div class="sectail"><button class="btn sm" data-top="1">↑ أعلى الصفحة</button></div>';
   }
   return h;
 }
