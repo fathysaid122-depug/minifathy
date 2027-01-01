@@ -68,10 +68,12 @@ function optsHTML(q){
   });
   h+='</ol>';return h;
 }
-function qHTML(q,i){
+function qHTML(q,ord,tot){
   var ltr=!hasAr(q.question);
   var h='<div class="q" id="q-'+q.id+'">';
-  h+='<p class="qn">س '+q.n+(q.source&&q.source.page?(' · PDF ص '+q.source.page):'')+
+  var src=(String(ord)===String(q.n)?'':('في الملف س '+q.n+' · '))+(q.source&&q.source.page?('PDF ص '+q.source.page):'');
+  h+='<p class="qn"><span class="run">س '+ord+(tot?(' من '+tot):'')+'</span>'+
+     (src?(' · <span class="src">'+src+'</span>'):'')+
      (q.flags&&q.flags.length?' · <span class="flag">إجابة المصدر مش متأكد</span>':'')+
      (!q.answer?' · <span class="flag">مفيش سطر إجابة في الملف</span>':'')+'</p>';
   h+='<p class="qt"'+(ltr?' dir="ltr"':'')+'>'+esc(q.question)+'</p>';
@@ -97,7 +99,7 @@ function viewReview(){
     var idx='';
     Q.sections.forEach(function(s){
       if(s.id==='s24')return;
-      idx+='<a href="#sec-'+s.id+'"><span class="sn">'+secNum(s.id)+'</span><span class="t">'+esc(s.title)+'</span><span class="n">'+s.count+'</span></a>';
+      idx+='<a href="#sec-'+s.id+'"><span class="sn">'+secNum(s.id)+'</span><span class="t">'+esc(s.title)+' <span class="c">'+s.count+'</span></span></a>';
     });
     h+='<div class="index">'+idx+'</div>';
     h+='<details class="index-m"><summary>الأقسام · '+Q.meta.counts.sections+'</summary><div class="index-in">'+idx+'</div></details>';
@@ -105,13 +107,13 @@ function viewReview(){
   var shown=0;
   Q.sections.forEach(function(sec){
     if(sec.id==='s24')return;
-    var list=sec.questions.map(function(n){return Q.mcq.find(function(x){return x.n===n;});}).filter(Boolean);
-    if(nq)list=list.filter(function(x){return matchQ(x,nq);});
+    var full=sec.questions.map(function(n){return Q.mcq.find(function(x){return x.n===n;});}).filter(Boolean);
+    var list=nq?full.filter(function(x){return matchQ(x,nq);}):full;
     if(!list.length)return;
     shown+=list.length;
     h+='<h2 id="sec-'+sec.id+'"><span class="n">'+secNum(sec.id)+'</span>'+esc(sec.title)+' <span class="c">'+list.length+' أسئلة</span></h2>';
     if(pagesOf(sec))h+='<p class="meta">'+pagesOf(sec)+'</p>';
-    list.forEach(function(x,i){h+=qHTML(x,i);});
+    list.forEach(function(x){h+=qHTML(x,full.indexOf(x)+1,full.length);});
   });
   if(nq&&!shown)h+='<p class="empty">مفيش سؤال فيه «'+esc($('#q').value)+'».</p>';
   if(!nq){
