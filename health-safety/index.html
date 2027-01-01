@@ -111,6 +111,10 @@
   .q.rev .opt.ok .k{border-color:var(--ink);color:var(--ink)}
   .q.rev.revealed .opt.ok{background:var(--soft)}
   .q.rev.revealed .opt.ok .ck{visibility:visible}
+  .q.rev .why,.q.rev .note{display:none}
+  .q.rev.revealed .why,.q.rev.revealed .note{display:block}
+  .qt.ltr{text-align:left;direction:ltr}
+  .opt.ltr{text-align:left}
   .why{font-size:14px;line-height:1.5;color:var(--charcoal);margin:12px 0 0;padding-inline-start:12px;
     border-inline-start:2px solid var(--hairline)}
   .why b{color:var(--ink)}
@@ -263,12 +267,18 @@
     return n;
   }
 
+  function secCount(){
+    var seen = {};
+    allQ().forEach(function(q){ seen[q.section] = 1; });
+    return Object.keys(seen).length;
+  }
+  function isLatin(s){ return !/[\u0600-\u06FF]/.test(String(s == null ? "" : s)); }
   function countsHTML(){
     var c = D.meta.counts || {};
     var total = c.total || (allQ().length + openQ().length);
     return '<span><b>' + ar(allQ().length) + '</b> اختيار من متعدد</span>' +
       '<span><b>' + ar(openQ().length) + '</b> مفتوحة</span>' +
-      '<span><b>' + ar((D.sections || []).filter(function(s){ return s.count; }).length) + '</b> قسم</span>' +
+      '<span><b>' + ar(secCount()) + '</b> قسم</span>' +
       '<span>اتجاوب: <b id="ansCount">' + ar(answeredCount()) + '</b> من ' + ar(total) + '</span>';
   }
 
@@ -294,12 +304,14 @@
     var h = "";
     keys.forEach(function(k){
       var isOk = (k === q.answer);
-      var cls = "opt" + (isOk ? " ok" : "");
+      var lat = isLatin(q.options[k]);
+      var cls = "opt" + (isOk ? " ok" : "") + (lat ? " ltr" : "");
+      var dr = lat ? ' dir="ltr"' : '';
       if(view.review){
-        h += '<li><button class="' + cls + '" data-k="' + k + '" data-id="' + q.id + '">' +
+        h += '<li><button class="' + cls + '" data-k="' + k + '" data-id="' + q.id + '"' + dr + '>' +
           '<span class="k">' + k + '</span><span class="t">' + mix(q.options[k]) + '</span><span class="ck">✓</span></button></li>';
       } else {
-        h += '<li><div class="' + cls + '">' +
+        h += '<li><div class="' + cls + '"' + dr + '>' +
           '<span class="k">' + k + '</span><span class="t">' + mix(q.options[k]) + '</span><span class="ck">✓</span></div></li>';
       }
     });
@@ -313,7 +325,8 @@
     h += '<div class="qhead"><span class="qnum">' + qNum(q) + '</span><span class="qsrc">' + esc(refLine(q)) + '</span>';
     h += '<button class="mark' + (s === "review" ? " on" : "") + '" data-mark="' + q.id + '" aria-pressed="' + (s === "review") + '">' +
       (s === "review" ? "مراجعها بعدين ✓" : "راجعها بعدين") + '</button></div>';
-    h += '<h3 class="qt">' + mix(q.question) + '</h3>';
+    var qLat = isLatin(q.question);
+    h += '<h3 class="qt' + (qLat ? ' ltr' : '') + '"' + (qLat ? ' dir="ltr"' : '') + '>' + mix(q.question) + '</h3>';
     h += optsHTML(q);
     h += '<p class="why"><b>ليه:</b> ' + esc(q.explanation || "—") + '</p>';
     if(q.note) h += '<p class="note">' + esc(q.note) + '</p>';
@@ -393,7 +406,7 @@
         '<div class="qhead"><span class="qnum">' + esc(o.n) + '</span><span class="qsrc">Word</span>' +
         '<button class="mark' + (s === "review" ? " on" : "") + '" data-mark="' + o.id + '" aria-pressed="' + (s === "review") + '">' +
         (s === "review" ? "مراجعها بعدين ✓" : "راجعها بعدين") + '</button></div>' +
-        '<h3 class="qt">' + mix(o.question) + '</h3>' +
+        '<h3 class="qt' + (isLatin(o.question) ? ' ltr' : '') + '"' + (isLatin(o.question) ? ' dir="ltr"' : '') + '>' + mix(o.question) + '</h3>' +
         '<div class="qfoot"><button class="pill ghost" data-hide="' + o.id + '" aria-pressed="false">إخفاء الإجابة</button></div>' +
         '<div class="pair" data-ans="' + o.id + '">' +
         '<div class="col"><p class="lbl">English</p><p class="en">' + esc(o.answer_en) + '</p></div>' +
