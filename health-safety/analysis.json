@@ -1,0 +1,396 @@
+{
+ "generated": "2027-01-01",
+ "totals": {
+  "mcq": 159,
+  "open": 7,
+  "sections": 24
+ },
+ "letters": {
+  "A": 31,
+  "B": 71,
+  "C": 47,
+  "D": 9
+ },
+ "dist": [
+  {
+   "id": "s23",
+   "title": "الحوادث السيبرانية والأمن المادي والاستجابة",
+   "count": 14,
+   "pct": 9
+  },
+  {
+   "id": "s19",
+   "title": "السلوك الآمن وكلمات المرور و MFA",
+   "count": 12,
+   "pct": 8
+  },
+  {
+   "id": "s21",
+   "title": "حماية البيانات وتصنيفها",
+   "count": 11,
+   "pct": 7
+  },
+  {
+   "id": "s3",
+   "title": "أنواع المخاطر",
+   "count": 10,
+   "pct": 6
+  },
+  {
+   "id": "s4",
+   "title": "تحديد المخاطر وتقييمها",
+   "count": 10,
+   "pct": 6
+  },
+  {
+   "id": "s18",
+   "title": "الأمن السيبراني — مفاهيم و CIA Triad",
+   "count": 10,
+   "pct": 6
+  },
+  {
+   "id": "s20",
+   "title": "التصيّد والهندسة الاجتماعية",
+   "count": 10,
+   "pct": 6
+  },
+  {
+   "id": "s9",
+   "title": "PPE — حماية التنفس",
+   "count": 9,
+   "pct": 6
+  },
+  {
+   "id": "s1",
+   "title": "مفاهيم أساسية وتعريفات",
+   "count": 8,
+   "pct": 5
+  },
+  {
+   "id": "s22",
+   "title": "السحابة والوسائط القابلة للإزالة",
+   "count": 8,
+   "pct": 5
+  },
+  {
+   "id": "s5",
+   "title": "هرمية الضوابط",
+   "count": 7,
+   "pct": 4
+  },
+  {
+   "id": "s13",
+   "title": "PPE — الملابس الواقية",
+   "count": 6,
+   "pct": 4
+  },
+  {
+   "id": "s15",
+   "title": "الحوادث والإبلاغ والطوارئ",
+   "count": 5,
+   "pct": 3
+  },
+  {
+   "id": "s16",
+   "title": "اللافتات وألوان السلامة",
+   "count": 5,
+   "pct": 3
+  },
+  {
+   "id": "s6",
+   "title": "PPE — المبدأ والحدود",
+   "count": 4,
+   "pct": 3
+  },
+  {
+   "id": "s8",
+   "title": "PPE — حماية العين والوجه",
+   "count": 4,
+   "pct": 3
+  },
+  {
+   "id": "s11",
+   "title": "PPE — حماية اليدين",
+   "count": 4,
+   "pct": 3
+  },
+  {
+   "id": "s12",
+   "title": "PPE — حماية القدمين",
+   "count": 4,
+   "pct": 3
+  },
+  {
+   "id": "s14",
+   "title": "المسؤوليات: صاحب العمل · الموظف · المشرف · الطالب",
+   "count": 4,
+   "pct": 3
+  },
+  {
+   "id": "s2",
+   "title": "خلفية وتشريعات: ILO · OSHA · رانا بلازا",
+   "count": 3,
+   "pct": 2
+  },
+  {
+   "id": "s10",
+   "title": "PPE — حماية السمع",
+   "count": 3,
+   "pct": 2
+  },
+  {
+   "id": "s13b",
+   "title": "PPE — السقوط والرؤية العالية",
+   "count": 3,
+   "pct": 2
+  },
+  {
+   "id": "s17",
+   "title": "ثقافة السلامة والتدريب",
+   "count": 3,
+   "pct": 2
+  },
+  {
+   "id": "s7",
+   "title": "PPE — حماية الرأس",
+   "count": 2,
+   "pct": 1
+  }
+ ],
+ "templates": [
+  {
+   "stem": "Which of the following is an example of …",
+   "count": 9,
+   "letters": {
+    "A": 5,
+    "B": 3,
+    "C": 1
+   },
+   "note": "تسعة أسئلة بنفس القالب، الإجابة الصح بتتنقل بين A وB وC. متحفظش الحرف — اقرا الخيار."
+  },
+  {
+   "stem": "Which of the following is a … hazard?",
+   "count": 5,
+   "letters": {
+    "A": 2,
+    "B": 3
+   },
+   "note": "نفس القالب لأنواع المخاطر (ergonomic / chemical / electrical / physical / cybersecurity)."
+  }
+ ],
+ "repeats": [
+  {
+   "a": 8,
+   "b": 18,
+   "sim": 0.9,
+   "qa": "Which of the following is a physical hazard?",
+   "qb": "Which of the following is a psychological hazard?",
+   "aa": "B",
+   "ab": "B",
+   "ta": "Noise",
+   "tb": "Excessive work-related stress"
+  },
+  {
+   "a": 22,
+   "b": 42,
+   "sim": 0.86,
+   "qa": "Which of the following is an example of an ergonomic hazard?",
+   "qb": "Which of the following is an example of a cybersecurity hazard?",
+   "aa": "A",
+   "ab": "A",
+   "ta": "Incorrect sitting posture for long periods",
+   "tb": "Unpatched computer system"
+  },
+  {
+   "a": 42,
+   "b": 43,
+   "sim": 0.87,
+   "qa": "Which of the following is an example of a cybersecurity hazard?",
+   "qb": "Which of the following is an example of a cybersecurity-related workplace hazard?",
+   "aa": "A",
+   "ab": "A",
+   "ta": "Unpatched computer system",
+   "tb": "An unsecured computer containing sensitive information"
+  },
+  {
+   "a": 99,
+   "b": 154,
+   "sim": 0.97,
+   "qa": "Unauthorized access to a computer system may result in:",
+   "qb": "Unauthorized access to computer systems may result in:",
+   "aa": "A",
+   "ab": "A",
+   "ta": "Unauthorized operation of equipment",
+   "tb": "Data theft and equipment damage"
+  },
+  {
+   "a": 106,
+   "b": 139,
+   "sim": 0.93,
+   "qa": "Which of the following is a recommended cybersecurity practice?",
+   "qb": "Which of the following is a recommended cloud security practice?",
+   "aa": "C",
+   "ab": "C",
+   "ta": "Using authorized storage services",
+   "tb": "Checking sharing permissions"
+  }
+ ],
+ "traps": [
+  {
+   "a": 7,
+   "b": 8,
+   "sim": 0.88,
+   "qa": "Which of the following is an electrical hazard?",
+   "qb": "Which of the following is a physical hazard?",
+   "aa": "C",
+   "ab": "B",
+   "ta": "Damaged electrical cable",
+   "tb": "Noise"
+  },
+  {
+   "a": 7,
+   "b": 18,
+   "sim": 0.85,
+   "qa": "Which of the following is an electrical hazard?",
+   "qb": "Which of the following is a psychological hazard?",
+   "aa": "C",
+   "ab": "B",
+   "ta": "Damaged electrical cable",
+   "tb": "Excessive work-related stress"
+  },
+  {
+   "a": 7,
+   "b": 35,
+   "sim": 0.85,
+   "qa": "Which of the following is an electrical hazard?",
+   "qb": "Which of the following is an example of a chemical hazard?",
+   "aa": "C",
+   "ab": "B",
+   "ta": "Damaged electrical cable",
+   "tb": "Exposure to cleaning solvents"
+  },
+  {
+   "a": 22,
+   "b": 35,
+   "sim": 0.91,
+   "qa": "Which of the following is an example of an ergonomic hazard?",
+   "qb": "Which of the following is an example of a chemical hazard?",
+   "aa": "A",
+   "ab": "B",
+   "ta": "Incorrect sitting posture for long periods",
+   "tb": "Exposure to cleaning solvents"
+  },
+  {
+   "a": 35,
+   "b": 42,
+   "sim": 0.87,
+   "qa": "Which of the following is an example of a chemical hazard?",
+   "qb": "Which of the following is an example of a cybersecurity hazard?",
+   "aa": "B",
+   "ab": "A",
+   "ta": "Exposure to cleaning solvents",
+   "tb": "Unpatched computer system"
+  },
+  {
+   "a": 148,
+   "b": 152,
+   "sim": 0.86,
+   "qa": "Which of the following is a physical security measure for server rooms?",
+   "qb": "Which of the following is a physical security measure?",
+   "aa": "C",
+   "ab": "A",
+   "ta": "Restricted access",
+   "tb": "Security cameras"
+  }
+ ],
+ "extraTraps": [
+  {
+   "a": 27,
+   "b": 29,
+   "why": "نفس القالب («إيه اللون المرتبط بـ…») وإجابتين مختلفتين: الأزرق للتعليمات الإلزامية، الأصفر للتحذير."
+  },
+  {
+   "a": 143,
+   "b": 144,
+   "why": "نفس فكرة تصنيف البيانات: «منشور» = Public، «إجراءات داخلية» = Internal."
+  },
+  {
+   "a": 17,
+   "b": 23,
+   "why": "سؤال ١٧ فيه NOT (مسؤوليات صاحب العمل) — الإجابة هي التصرف اللي مش من مسؤوليته."
+  }
+ ],
+ "issues": [
+  {
+   "title": "سؤال بدون إجابة (PDF)",
+   "detail": "سؤال «Machine guarding is an example of:» (رقم 57) مالوش سطر إجابة في الملف خالص. مفيش إجابة مذكورة، فمتحفظهاش كإجابة من المصدر.",
+   "where": "PDF ص 6"
+  },
+  {
+   "title": "إجابة مقطوعة (PDF)",
+   "detail": "سؤال «Which of the following is NOT an example of PPE?» (رقم 50) سطر إجابته ظهر لوحده في أول صفحة 6 («Answer: c)») بعيد عن السؤال. الإجابة C منطقيًا ومطابقة للسطر المقطوع.",
+   "where": "PDF ص 5-6"
+  },
+  {
+   "title": "العدد الفعلي",
+   "detail": "الـPDF فيه 159 سؤال اختيار من متعدد، مش 133. الـWord فيه 7 أسئلة مفتوحة. الإجمالي 166.",
+   "where": "الملفان"
+  },
+  {
+   "title": "أسئلة متقاربة جدًا",
+   "detail": "42/43 (نفس فكرة الخطر السيبراني) · 99/154 (وصول غير مصرّح) · 106/139 (ممارسة أمنية موصى بها) · 89/94 (FRC). مش تكرار حرفي، بس نفس الفكرة بصياغتين.",
+   "where": "PDF"
+  },
+  {
+   "title": "محتوى ناقص",
+   "detail": "مفيش أي محتوى عن الإسعافات الأولية (first aid) ولا عن أرقام الطوارئ، رغم إنها في خطة الأقسام. ناقص في المصدرين.",
+   "where": "الملفان"
+  },
+  {
+   "title": "تعارض PDF ضد Word",
+   "detail": "لا يوجد. التعريفات والهرمية والمسؤوليات ونظام المخاطرة كلها متوافقة بين الملفين.",
+   "where": "الملفان"
+  },
+  {
+   "title": "أخطاء نصية في Word",
+   "detail": "قوس ناقص في «Personal Protective Equipment (PPE» · «لخطر» بدل «الخطر» · ترجمة PPE ناقصة في القائمة العربية لسؤال 2 · ترقيم «1. 2. 3.» متكرر جوه إجابة سؤال 4.",
+   "where": "Word"
+  },
+  {
+   "title": "ترقيم شاذ في PDF",
+   "detail": "سؤال «Research results are generally classified as:» مرقّم «16.» جوه الملف، وده ترقيم قديم متبقي من نسخة سابقة.",
+   "where": "PDF ص 14"
+  }
+ ],
+ "flags": [
+  {
+   "n": 50,
+   "id": "pdf-50",
+   "flags": [
+    "answer-line-detached"
+   ],
+   "question": "Which of the following is NOT an example of PPE?"
+  }
+ ],
+ "noAnswer": [
+  {
+   "n": 57,
+   "id": "pdf-57",
+   "question": "Machine guarding is an example of:",
+   "section": "s5"
+  }
+ ],
+ "sourceFiles": [
+  {
+   "file": "Health and Safety Questions__for Final Exam-af2eea77.pdf",
+   "pages": 16,
+   "mcq": 159,
+   "author": "Hussein Sayed AbdelSalam",
+   "created": "2026-12-09"
+  },
+  {
+   "file": "Questions -b6e5feb1.docx",
+   "open_questions": 7
+  }
+ ]
+}
