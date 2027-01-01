@@ -177,17 +177,6 @@ p{margin:0 0 10px}
 .trow:hover{background:#f6f1e4}
 .trow.on{background:var(--acc-soft);border-color:#c8dccf}
 .trow b{margin-inline-start:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
-.ibox{background:#fffcf4;border:1px solid #e7ddc7;border-radius:12px;margin-top:10px;overflow:hidden}
-.ibox summary{cursor:pointer;padding:11px 13px;font-size:14px;font-weight:650;list-style:none}
-.ibox summary::-webkit-details-marker{display:none}
-.ibox summary::before{content:"؟ ";color:var(--acc);font-weight:700}
-.ibox .in{padding:0 13px 12px;font-size:13px;color:var(--ink2);line-height:1.7}
-.ibox .in p{margin:0 0 7px}
-.ibox .in b{color:var(--ink)}
-.ibox .in .kv{display:flex;gap:8px;padding:4px 0;border-top:1px solid #f0e8d6}
-.ibox .in .kv:first-child{border-top:0}
-.ibox .in .kv span:first-child{flex:1}
-.ibox .in .kv span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
 .card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:13px 15px;margin-bottom:10px;box-shadow:var(--sh)}
 .chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--grey);margin-bottom:6px}
 .chead .n{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12.5px}
@@ -680,29 +669,10 @@ function fcardHTML(){
     <div class="fb2"><span>أهميته</span><p>${D}</p></div>
     ${extra}</div>`;
 }
-function buildFracHTML(){
-  const E = ST.exam;
-  return `<details class="ibox" id="ibox"><summary>إزاي اتبنت الفلترة؟</summary><div class="in">
-    <p><b>مين حلّل:</b> تحليل الملف والسلايدات (20 نقطة أساسية + علامات التكرار والفخاخ)، وفريق لينكس
-    (ترتيب بالوزن مش بالحجم، وهو كمان اللي صحّح تقسيمة الأقسام)، وميوز لسه، والجروب بيراجع ورا الاتنين.</p>
-    <p><b>مين راجع ورا مين:</b> فريق لينكس راجع تحليل الملف سؤال بسؤال، وأكد إن الأقسام بتغطي 1..159 من غير
-    تكرار أو نقص، ولقى ${ST.moved} أسئلة في أقسام غلط.</p>
-    <p><b>اللي اختلفوا فيه:</b> ${ST.linux_promoted} سؤال رفعهم لينكس للطبقة الأولى (وزن الفكرة)، و${ST.deck_higher} سؤال
-    تحليل الملف شايفهم أساسيين وهما في طبقة أقل (التكرار والربط). السبب إن المعيارين مختلفين، مش إن حد غلط.</p>
-    <p><b>الأساس كان الملف نفسه، مش إحساس:</b></p>
-    <div class="kv"><span>أسئلة بتعيد نفس الفكرة</span><span>${ST.dupIdeaQs}</span></div>
-    <div class="kv"><span>إجابات متطابقة حرفيًا</span><span>${ST.dupAnswers}</span></div>
-    <div class="kv"><span>أسئلة صيغتها NOT / استثناء</span><span>${E.negatives.length}</span></div>
-    <div class="kv"><span>أسئلة إجابتها رقم لازم يتحفظ</span><span>${ST.numericAnswers}</span></div>
-    <div class="kv"><span>صيغة TRUE / MOST</span><span>${E.superlative.length}</span></div>
-    <div class="kv"><span>عيوب في المصدر</span><span>${ST.srcd}</span></div>
-  </div></details>`;
-}
 function questionsHTML(){
   return `
   <div class="qbar">
-    ${buildFracHTML()}
-    <div class="r1" style="margin-top:10px">
+    <div class="r1">
       <div class="seg" id="seg">
         <button data-mode="solve" class="${S.mode==='solve'?'on':''}">حل</button>
         <button data-mode="browse" class="${S.mode==='browse'?'on':''}">تصفح</button>
