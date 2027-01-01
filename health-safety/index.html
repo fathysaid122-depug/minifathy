@@ -239,6 +239,7 @@ p{margin:0 0 10px}
 .gv i.u{color:var(--grey);font-weight:600}
 .gcard p{margin:6px 0 0;font-size:14.5px;line-height:1.8;color:var(--grey)}
 .gcard p b{color:var(--ink2)}
+.gcard .ordnote{margin-top:12px;font-size:14px;line-height:1.8;color:#7a3b33;background:#fbeeea;border:1px solid #f0d8d1;border-radius:9px;padding:10px 12px}
 .gq{display:inline-block;font-size:12.5px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:3px 7px;margin:5px 4px 0 0;font-variant-numeric:tabular-nums}
 .gtbl{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
 .gtbl td{padding:5px 0;font-size:14px;border-top:1px solid var(--rule2)}
@@ -270,6 +271,7 @@ mark{background:none;color:inherit;padding:0}
 .rule .rl{display:flex;gap:9px;align-items:flex-start}
 .rule .rn{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .rule .rl p{margin:0;font-size:16px;font-weight:700;line-height:1.6}
+.rule .rnote{margin:10px 0 0;font-size:14px;line-height:1.75;color:#7a3b33;background:#fbeeea;border:1px solid #f0d8d1;border-radius:9px;padding:9px 11px}
 .rule h5{margin:12px 0 3px;font-size:11.5px;color:var(--acc);font-weight:700;letter-spacing:.2px}
 .rsteps{margin:0;padding-inline-start:18px;font-size:14.5px;line-height:1.8;color:var(--ink2)}
 .rsteps li{margin-bottom:3px}
@@ -728,6 +730,7 @@ function ruleEx(n, why){
 function ruleBlock(o){
   return `<div class="rule">
     <div class="rl"><span class="rn">${o.n}</span><p>${o.rule}</p></div>
+    ${o.note ? `<p class="rnote">${o.note}</p>` : ''}
     <h5>إزاي تطبقها</h5>
     <ol class="rsteps">${o.steps.map(t => `<li>${t}</li>`).join('')}</ol>
     <h5>مثال حقيقي من الملف</h5>
@@ -744,6 +747,7 @@ function guessHTML(){
               'قبل ما تختاره، اتأكد إنه مفيهوش only / all / always / need.'],
       ex: ruleEx(85, 'التعريف الكامل بيحتاج كلمات أكتر من الكلمة الواحدة. «Upper part of the foot (instep)» وصف كامل، والتلاتة التانية كلمة واحدة (Toes / Ankles / Calves) — فالإجابة الصح هي الأطول بفارق كبير.'),
       num: `${G.len.strict} من ${G.n} الإجابة الصح فيهم أطول لوحدها من غير تعادل. و${G.len.longest - G.len.strict} كمان الصح فيهم بنفس طول اختيار تاني. يعني لو مشيت على «اختار الأطول» هتجيب ${G.len.strict} مضمون + هتخمن في الـ${G.len.longest - G.len.strict} وتجيب نصهم = حوالي 62%. التفصيل في قسم «الأرقام» تحت.`,
+      note: 'الطول يعني عدد الحروف. مفيش داعي تقيس، شوف بعينك: لو واحد أطول من التلاتة بوضوح فهو ده.',
       cav: `لما يكون فيه اختيارين طوال بنفس الطول، أو لما الأطول نفسه فيه كلمة استبعاد. في السيبر القاعدة أضعف (${G.track.cyber.longest} من ${G.track.cyber.n} = ${Math.round(G.track.cyber.longest/G.track.cyber.n*100)}%) منها في السلامة (${G.track.safety.longest} من ${G.track.safety.n} = ${Math.round(G.track.safety.longest/G.track.safety.n*100)}%).` },
     { n: 2, rule: 'أي إجابة فيها only أو all أو always أو need غالبًا غلط — اشطبها الأول.',
       steps: ['دور على الأربع كلمات دول في الاختيارات قبل أي حاجة.',
@@ -764,6 +768,7 @@ function guessHTML(){
               'لو لقيتها في اختيار واحد بس، اختاره.',
               'لو لقيتها في أكتر من اختيار، القاعدة دي مش بتنفع — سيبها.'],
       ex: ruleEx(49, 'اختيار واحد بس فيه and: «Evaluating and prioritizing risks». الباقي أفعال منفردة (Designing / Measuring / Recording) ومش من موضوع السؤال.'),
+      note: 'مش (أي إجابة فيها and اختارها). دي قاعدة 22% بس. تستخدمها في حالة واحدة: انت محتار بين اتنين، وواحد فيهم فيه and — يبقى ميل بسيط لصالحه، خلاص.',
       num: `${G.and.hit} من ${G.and.unique} سؤال فيهم and في اختيار واحد بس (${G.and.pct}% من كل البنك).`,
       cav: `أضعف قاعدة في القايمة: بتشتغل في ${G.and.unique} سؤال بس من ${G.n}. لو مش لاقي and، متفتّش عنها.` },
     { n: 5, rule: 'لو السؤال فيه NOT أو except، الصح هو الشاذ مش المتوقع.',
@@ -788,14 +793,17 @@ function guessHTML(){
     (س57 مفيش ليه إجابة في الملف) — <b>تقدير مبني على الملف</b>، مش ضمان بنتيجة الامتحان.</p>
   </section>
 
-  <h2>الترتيب اللي بيشتغل</h2>
+  <h2>امشي كده بالترتيب</h2>
   <div class="gcard">
     <ol class="steps">
-      <li>اشطب أي إجابة فيها <span dir="ltr">only</span> أو <span dir="ltr">all</span> أو <span dir="ltr">always</span> أو <span dir="ltr">need</span>.</li>
-      <li>من الباقي اختار <b>الأطول</b>.</li>
-      <li>لو لسه محتار بين اتنين: <b>B</b>.</li>
-      <li>سؤال فيه <span dir="ltr">NOT</span> أو <span dir="ltr">except</span>: اختار الشاذ.</li>
+      <li>اقرا السؤال.</li>
+      <li>أي اختيار فيه <span dir="ltr">only</span> أو <span dir="ltr">all</span> أو <span dir="ltr">always</span> أو <span dir="ltr">need</span> — اشطبه على طول من غير تفكير.</li>
+      <li>لو فضل اختيار واحد بس بعد الشطب، ده الصح. اختاره وامشي.</li>
+      <li>لو فضل اتنين أو أكتر، شوف الطول. الطول يعني عدد الحروف. لو واحد فيهم أطول من الباقي بوضوح، اختاره.</li>
+      <li>لو اتنين بنفس الطول تقريبًا (فرق 5 حروف أو أقل)، يبقى مش هتعرف تفرق. خمّن. وده بيحصل في 8 أسئلة بس من ${G.n}.</li>
+      <li>لو لسه محتار أصلاً، اختار <b>B</b>.</li>
     </ol>
+    <p class="ordnote">الترتيب مهم: اشطب الأول، وبعدها الطول، وبعدها B. متبداش بالطول قبل الشطب، لأنك ممكن تختار إجابة طويلة وفيها only وهي غلط.</p>
   </div>
 
   <h2>القواعد واحدة واحدة</h2>
@@ -853,7 +861,7 @@ function guessHTML(){
   <p class="note">كل الأرقام محسوبة من الـ${G.n} سؤال اللي ليهم إجابة، من غير أي تعديل في نص السؤال أو الإجابة.
   والقواعد دي مش بديل عن المراجعة: بتفرق في السؤال اللي مش عارفه بس.</p>
 
-  <a class="cta" href="guess.pdf" download style="text-decoration:none;display:block;text-align:center">نزّل نفس الكلام PDF<small style="color:#dbe7e1">4 صفحات · تتقرا على الموبايل من غير نت</small></a>`;
+  <a class="cta" href="guess.pdf" download style="text-decoration:none;display:block;text-align:center">نزّل نفس الكلام PDF<small style="color:#dbe7e1">5 صفحات · تتقرا على الموبايل من غير نت</small></a>`;
 }
 
 function renderQuestions(){
