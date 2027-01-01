@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصحة والسلامة — مراجعة</title>
 <meta name="description" content="مراجعة الصحة والسلامة: 159 سؤال اختيار من متعدد و7 أسئلة مفتوحة على 24 قسم، ونموذجا امتحان متوقّع، وقائمة مصطلحات.">
-<link rel="stylesheet" href="fonts.css?v=20270101j">
+<link rel="stylesheet" href="fonts.css?v=20270101l">
 <style>
 :root{
   --bg:#f5f3ee; --ink:#1a1a1a; --grey:#5f646d; --rule:#e3ded2;
@@ -56,7 +56,8 @@ h2 .c{font-size:13px;color:var(--grey);font-weight:400;font-family:var(--mono)}
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 24px;font-size:14.5px}
 .index a{color:var(--grey);text-decoration:none;display:flex;justify-content:flex-start;gap:7px;padding:2px 0;
   min-width:0}
-.index a span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index a span.t{white-space:normal;line-height:1.5}
+.index a span.sn{font-family:var(--mono);font-size:12px;color:#8a8d93;flex:0 0 auto;min-width:16px}
 .index a:hover{color:var(--ink)}
 .index a span.n{font-family:var(--mono);font-size:12.5px;color:#8a8d93;flex:0 0 auto;margin-inline-start:auto}
 .index-m{display:none}
@@ -65,7 +66,8 @@ h2 .c{font-size:13px;color:var(--grey);font-weight:400;font-family:var(--mono)}
 .index-m[open] summary{border-bottom:0}
 .index-in{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0 10px;border-bottom:1px solid var(--rule)}
 .index-in a{color:var(--grey);text-decoration:none;display:flex;gap:8px;font-size:14.5px;padding:3px 0}
-.index-in a span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index-in a span.t{white-space:normal;line-height:1.5}
+.index-in a span.sn{font-family:var(--mono);font-size:12px;color:#8a8d93;flex:0 0 auto;min-width:16px}
 .index-in a span.n{font-family:var(--mono);font-size:12.5px;color:#8a8d93;margin-inline-start:auto}
 
 /* question */
@@ -136,10 +138,12 @@ ol.opts li.ok .t{font-weight:600}
 
 @media(max-width:700px){
   body{font-size:16px}
-  header.site .in{padding:12px 18px;gap:12px 16px}
-  nav.pages{font-size:14.5px;gap:14px}
-  .search{margin-inline-start:0;flex:1 1 100%}
-  .search input{width:100%}
+  header.site .in{padding:9px 12px;gap:8px;flex-wrap:nowrap;align-items:center}
+  .brand{font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+  nav.pages{font-size:12px;gap:8px;flex:0 0 auto}
+  nav.pages a{padding-bottom:1px;border-bottom-width:2px}
+  .search{margin-inline-start:0;flex:1 1 auto;min-width:52px}
+  .search input{width:100%;height:26px;font-size:12.5px;padding:0}
   main{padding:24px 18px 100px}
   h1{font-size:27px}
   .lede{font-size:15px;margin-bottom:22px}
@@ -173,6 +177,6 @@ ol.opts li.ok .t{font-weight:600}
 <main id="main" aria-live="polite"></main>
 <button class="fab" id="fab" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
 
-<script src="app.js?v=20270101j"></script>
+<script src="app.js?v=20270101l"></script>
 </body>
 </html>
