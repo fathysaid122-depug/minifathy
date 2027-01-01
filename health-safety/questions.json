@@ -1,0 +1,3936 @@
+{
+ "meta": {
+  "title": "Health & Safety — ملف منظم للمراجعة",
+  "subject": "Workplace Health & Safety + Cybersecurity",
+  "sources": [
+   {
+    "file": "Health and Safety Questions__for Final Exam-af2eea77.pdf",
+    "pages": 16,
+    "mcq": 159,
+    "author": "Hussein Sayed AbdelSalam",
+    "created": "2026-12-09"
+   },
+   {
+    "file": "Questions -b6e5feb1.docx",
+    "open_questions": 7
+   }
+  ],
+  "counts": {
+   "mcq": 159,
+   "open": 7,
+   "total": 166,
+   "sections": 24
+  },
+  "generated": "2027-01-01",
+  "answer_key": "الإجابة الصح من الملف نفسه. حرف + نص الخيار."
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "title": "مفاهيم أساسية وتعريفات",
+   "count": 8,
+   "questions": [
+    1,
+    5,
+    6,
+    11,
+    14,
+    24,
+    26,
+    30
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "خلفية وتشريعات: ILO · OSHA · رانا بلازا",
+   "count": 3,
+   "questions": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "أنواع المخاطر",
+   "count": 10,
+   "questions": [
+    7,
+    8,
+    9,
+    10,
+    18,
+    22,
+    35,
+    38,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "تحديد المخاطر وتقييمها",
+   "count": 10,
+   "questions": [
+    31,
+    33,
+    39,
+    40,
+    41,
+    44,
+    45,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "هرمية الضوابط",
+   "count": 7,
+   "questions": [
+    51,
+    52,
+    55,
+    56,
+    57,
+    65,
+    66
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "PPE — المبدأ والحدود",
+   "count": 4,
+   "questions": [
+    46,
+    50,
+    53,
+    54
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "PPE — حماية الرأس",
+   "count": 2,
+   "questions": [
+    58,
+    62
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "PPE — حماية العين والوجه",
+   "count": 4,
+   "questions": [
+    63,
+    64,
+    67,
+    68
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "PPE — حماية التنفس",
+   "count": 9,
+   "questions": [
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "PPE — حماية السمع",
+   "count": 3,
+   "questions": [
+    78,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "PPE — حماية اليدين",
+   "count": 4,
+   "questions": [
+    79,
+    80,
+    87,
+    88
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "PPE — حماية القدمين",
+   "count": 4,
+   "questions": [
+    83,
+    84,
+    85,
+    86
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "PPE — الملابس الواقية",
+   "count": 6,
+   "questions": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "id": "s13b",
+   "title": "PPE — السقوط والرؤية العالية",
+   "count": 3,
+   "questions": [
+    59,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "المسؤوليات: صاحب العمل · الموظف · المشرف · الطالب",
+   "count": 4,
+   "questions": [
+    12,
+    13,
+    17,
+    23
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "الحوادث والإبلاغ والطوارئ",
+   "count": 5,
+   "questions": [
+    15,
+    19,
+    20,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "اللافتات وألوان السلامة",
+   "count": 5,
+   "questions": [
+    16,
+    25,
+    27,
+    29,
+    32
+   ]
+  },
+  {
+   "id": "s17",
+   "title": "ثقافة السلامة والتدريب",
+   "count": 3,
+   "questions": [
+    21,
+    28,
+    34
+   ]
+  },
+  {
+   "id": "s18",
+   "title": "الأمن السيبراني — مفاهيم و CIA Triad",
+   "count": 10,
+   "questions": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "id": "s19",
+   "title": "السلوك الآمن وكلمات المرور و MFA",
+   "count": 12,
+   "questions": [
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+   ]
+  },
+  {
+   "id": "s20",
+   "title": "التصيّد والهندسة الاجتماعية",
+   "count": 10,
+   "questions": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
+   ]
+  },
+  {
+   "id": "s21",
+   "title": "حماية البيانات وتصنيفها",
+   "count": 11,
+   "questions": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    141,
+    142,
+    143,
+    144,
+    145
+   ]
+  },
+  {
+   "id": "s22",
+   "title": "السحابة والوسائط القابلة للإزالة",
+   "count": 8,
+   "questions": [
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ]
+  },
+  {
+   "id": "s23",
+   "title": "الحوادث السيبرانية والأمن المادي والاستجابة",
+   "count": 14,
+   "questions": [
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+   ]
+  },
+  {
+   "id": "s24",
+   "title": "أسئلة مفتوحة (Word)",
+   "count": 7,
+   "questions": []
+  }
+ ],
+ "mcq": [
+  {
+   "n": 1,
+   "id": "pdf-1",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 1
+   },
+   "question": "Workplace Health & Safety (WHS) is primarily about:",
+   "options": {
+    "A": "Increasing company profits",
+    "B": "Preventing injuries, illnesses, and accidents",
+    "C": "Improving customer satisfaction",
+    "D": "Reducing working hours"
+   },
+   "answer": "B",
+   "answer_text": "Preventing injuries, illnesses, and accidents",
+   "explanation": "WHS هدفه منع الإصابة والمرض والحوادث، مش زيادة الأرباح ولا تقليل الساعات.",
+   "flags": []
+  },
+  {
+   "n": 2,
+   "id": "pdf-2",
+   "section": "s2",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 2
+   },
+   "question": "The Rana Plaza factory collapse (2013) highlighted:",
+   "options": {
+    "A": "Overproduction issues",
+    "B": "Neglect of workplace safety standards",
+    "C": "Global trade competition",
+    "D": "Lack of worker training"
+   },
+   "answer": "B",
+   "answer_text": "Neglect of workplace safety standards",
+   "explanation": "انهيار مصنع رانا بلازا ٢٠١٣ كشف إهمال معايير السلامة في مكان العمل.",
+   "flags": []
+  },
+  {
+   "n": 3,
+   "id": "pdf-3",
+   "section": "s2",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 3
+   },
+   "question": "According to the ILO, how many people die annually from work-related accidents and diseases?",
+   "options": {
+    "A": "About 100,000",
+    "B": "About 1 million",
+    "C": "About 2.78 million",
+    "D": "About 10 million"
+   },
+   "answer": "C",
+   "answer_text": "About 2.78 million",
+   "explanation": "ILO: حوالي ٢.٧٨ مليون وفاة سنويًا من حوادث وأمراض العمل.",
+   "flags": []
+  },
+  {
+   "n": 4,
+   "id": "pdf-4",
+   "section": "s2",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 4
+   },
+   "question": "OSHA is an agency in:",
+   "options": {
+    "A": "United Kingdom",
+    "B": "United States",
+    "C": "Egypt",
+    "D": "European Union"
+   },
+   "answer": "B",
+   "answer_text": "United States",
+   "explanation": "OSHA هي جهة السلامة المهنية في الولايات المتحدة.",
+   "flags": []
+  },
+  {
+   "n": 5,
+   "id": "pdf-5",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 5
+   },
+   "question": "What does “health” in occupational health and safety primarily refer to?",
+   "options": {
+    "A": "Only the absence of physical injuries",
+    "B": "Only physical fitness",
+    "C": "Physical, mental, and social well-being",
+    "D": "The ability to work long hours"
+   },
+   "answer": "C",
+   "answer_text": "Physical, mental, and social well-being",
+   "explanation": "الصحة في OHS = بدنية ونفسية واجتماعية، مش مجرد غياب الإصابة.",
+   "flags": []
+  },
+  {
+   "n": 6,
+   "id": "pdf-6",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 6
+   },
+   "question": "What is meant by “risk” in occupational safety?",
+   "options": {
+    "A": "The number of employees in a workplace",
+    "B": "The combination of the likelihood of harm and its severity",
+    "C": "The cost of safety equipment",
+    "D": "The number of safety signs"
+   },
+   "answer": "B",
+   "answer_text": "The combination of the likelihood of harm and its severity",
+   "explanation": "الخطر (risk) = احتمال الضرر × شدته.",
+   "flags": []
+  },
+  {
+   "n": 7,
+   "id": "pdf-7",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 7
+   },
+   "question": "Which of the following is an electrical hazard?",
+   "options": {
+    "A": "Poor sitting posture",
+    "B": "Excessive workload",
+    "C": "Damaged electrical cable",
+    "D": "Loud conversation"
+   },
+   "answer": "C",
+   "answer_text": "Damaged electrical cable",
+   "explanation": "الكابل الكهربائي التالف خطر كهربائي.",
+   "flags": []
+  },
+  {
+   "n": 8,
+   "id": "pdf-8",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 8
+   },
+   "question": "Which of the following is a physical hazard?",
+   "options": {
+    "A": "Bullying",
+    "B": "Noise",
+    "C": "Viruses",
+    "D": "Solvents"
+   },
+   "answer": "B",
+   "answer_text": "Noise",
+   "explanation": "الضوضاء خطر فيزيائي.",
+   "flags": []
+  },
+  {
+   "n": 9,
+   "id": "pdf-9",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 9
+   },
+   "question": "Which is an example of a chemical hazard?",
+   "options": {
+    "A": "Slips and trips",
+    "B": "Exposure to solvents and toxic fumes",
+    "C": "Stress from workload",
+    "D": "Poor workstation design"
+   },
+   "answer": "B",
+   "answer_text": "Exposure to solvents and toxic fumes",
+   "explanation": "المذيبات والأبخرة السامة خطر كيميائي.",
+   "flags": []
+  },
+  {
+   "n": 10,
+   "id": "pdf-10",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 1,
+    "q": 10
+   },
+   "question": "Biological hazards include:",
+   "options": {
+    "A": "Heavy lifting",
+    "B": "Viruses and bacteria",
+    "C": "Radiation exposure",
+    "D": "Poor posture"
+   },
+   "answer": "B",
+   "answer_text": "Viruses and bacteria",
+   "explanation": "الفيروسات والبكتيريا خطر بيولوجي.",
+   "flags": []
+  },
+  {
+   "n": 11,
+   "id": "pdf-11",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 11
+   },
+   "question": "What is a hazard?",
+   "options": {
+    "A": "A source or situation with the potential to cause harm",
+    "B": "The cost of an accident",
+    "C": "A safety inspection report",
+    "D": "A workplace rule"
+   },
+   "answer": "A",
+   "answer_text": "A source or situation with the potential to cause harm",
+   "explanation": "الخطر (hazard) = مصدر أو موقف عنده قدرة على إحداث ضرر.",
+   "flags": []
+  },
+  {
+   "n": 12,
+   "id": "pdf-12",
+   "section": "s14",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 12
+   },
+   "question": "Employees are required to:",
+   "options": {
+    "A": "Write safety policies",
+    "B": "Enforce regulations on others",
+    "C": "Follow safety procedures and report hazards",
+    "D": "Issue fines for violations"
+   },
+   "answer": "C",
+   "answer_text": "Follow safety procedures and report hazards",
+   "explanation": "الموظف بيتبع إجراءات السلامة ويبلّغ عن المخاطر.",
+   "flags": []
+  },
+  {
+   "n": 13,
+   "id": "pdf-13",
+   "section": "s14",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 13
+   },
+   "question": "A supervisor’s role in WHS includes:",
+   "options": {
+    "A": "Monitoring compliance and conducting inspections",
+    "B": "Setting salaries",
+    "C": "Managing customer relations",
+    "D": "Approving annual leave"
+   },
+   "answer": "A",
+   "answer_text": "Monitoring compliance and conducting inspections",
+   "explanation": "المشرف بيراقب الالتزام ويعمل تفتيش.",
+   "flags": []
+  },
+  {
+   "n": 14,
+   "id": "pdf-14",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 14
+   },
+   "question": "An accident is generally defined as:",
+   "options": {
+    "A": "A planned workplace activity",
+    "B": "An unplanned event that results in injury, damage, or loss",
+    "C": "A routine safety inspection",
+    "D": "A training session"
+   },
+   "answer": "B",
+   "answer_text": "An unplanned event that results in injury, damage, or loss",
+   "explanation": "الحادث = حدث غير مخطط نتج عنه إصابة أو تلف أو خسارة.",
+   "flags": []
+  },
+  {
+   "n": 15,
+   "id": "pdf-15",
+   "section": "s15",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 15
+   },
+   "question": "Why should near misses be reported?",
+   "options": {
+    "A": "They always result in financial losses",
+    "B": "They can help identify hazards before a serious accident occurs",
+    "C": "They eliminate the need for safety training",
+    "D": "They replace emergency procedures"
+   },
+   "answer": "B",
+   "answer_text": "They can help identify hazards before a serious accident occurs",
+   "explanation": "الـnear miss يتبلّغ عنه عشان نلحق الخطر قبل ما يحصل حادث.",
+   "flags": []
+  },
+  {
+   "n": 16,
+   "id": "pdf-16",
+   "section": "s16",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 16
+   },
+   "question": "Which color is commonly associated with prohibition or danger in safety signs?",
+   "options": {
+    "A": "Red",
+    "B": "Green",
+    "C": "Blue",
+    "D": "White"
+   },
+   "answer": "A",
+   "answer_text": "Red",
+   "explanation": "الأحمر = منع أو خطر.",
+   "flags": []
+  },
+  {
+   "n": 17,
+   "id": "pdf-17",
+   "section": "s14",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 17
+   },
+   "question": "Which of the following is NOT a responsibility of employers under WHS?",
+   "options": {
+    "A": "Provide PPE",
+    "B": "Identify hazards",
+    "C": "Maintain safe systems of work",
+    "D": "Report unsafe practices to supervisors"
+   },
+   "answer": "D",
+   "answer_text": "Report unsafe practices to supervisors",
+   "explanation": "الإبلاغ عن الممارسات غير الآمنة مسؤولية الموظف، مش صاحب العمل.",
+   "flags": []
+  },
+  {
+   "n": 18,
+   "id": "pdf-18",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 18
+   },
+   "question": "Which of the following is a psychological hazard?",
+   "options": {
+    "A": "Sharp metal edge",
+    "B": "Excessive work-related stress",
+    "C": "Damaged power socket",
+    "D": "Wet laboratory floor"
+   },
+   "answer": "B",
+   "answer_text": "Excessive work-related stress",
+   "explanation": "الضغط النفسي الزائد خطر نفسي.",
+   "flags": []
+  },
+  {
+   "n": 19,
+   "id": "pdf-19",
+   "section": "s15",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 19
+   },
+   "question": "Which action should be taken when a student notices a damaged electrical socket?",
+   "options": {
+    "A": "Continue using it carefully",
+    "B": "Cover it with paper",
+    "C": "Report it and avoid using it until it is made safe",
+    "D": "Repair it without authorization"
+   },
+   "answer": "C",
+   "answer_text": "Report it and avoid using it until it is made safe",
+   "explanation": "مقبس تالف → بلّغ عنه وامتنع عن استخدامه لحد ما يتصلح.",
+   "flags": []
+  },
+  {
+   "n": 20,
+   "id": "pdf-20",
+   "section": "s15",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 20
+   },
+   "question": "Why should organizations investigate workplace incidents?",
+   "options": {
+    "A": "To identify causes and prevent similar incidents from happening again",
+    "B": "To punish every employee involved",
+    "C": "To eliminate safety training",
+    "D": "To avoid reporting incidents"
+   },
+   "answer": "A",
+   "answer_text": "To identify causes and prevent similar incidents from happening again",
+   "explanation": "التحقيق في الحوادث لمعرفة الأسباب ومنع التكرار.",
+   "flags": []
+  },
+  {
+   "n": 21,
+   "id": "pdf-21",
+   "section": "s17",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 2,
+    "q": 21
+   },
+   "question": "A “safety culture” means:",
+   "options": {
+    "A": "Having policies on paper only",
+    "B": "Employees ignoring safety risks",
+    "C": "Allowing workers to decide their own rules",
+    "D": "Integrating safety into every decision and action"
+   },
+   "answer": "D",
+   "answer_text": "Integrating safety into every decision and action",
+   "explanation": "ثقافة السلامة = السلامة جزء من كل قرار وكل تصرف.",
+   "flags": []
+  },
+  {
+   "n": 22,
+   "id": "pdf-22",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 22
+   },
+   "question": "Which of the following is an example of an ergonomic hazard?",
+   "options": {
+    "A": "Incorrect sitting posture for long periods",
+    "B": "Exposed electrical wire",
+    "C": "Chemical spill",
+    "D": "Malware infection"
+   },
+   "answer": "A",
+   "answer_text": "Incorrect sitting posture for long periods",
+   "explanation": "الجلسة الغلط لفترة طويلة خطر أرغونومي.",
+   "flags": []
+  },
+  {
+   "n": 23,
+   "id": "pdf-23",
+   "section": "s14",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 23
+   },
+   "question": "Which of the following is an important responsibility of students in a computer laboratory?",
+   "options": {
+    "A": "Ignoring damaged equipment",
+    "B": "Reporting unsafe conditions",
+    "C": "Repairing electrical equipment without authorization",
+    "D": "Disabling safety systems"
+   },
+   "answer": "B",
+   "answer_text": "Reporting unsafe conditions",
+   "explanation": "الطالب في معمل الكمبيوتر مسؤوليته يبلّغ عن الأوضاع غير الآمنة.",
+   "flags": []
+  },
+  {
+   "n": 24,
+   "id": "pdf-24",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 24
+   },
+   "question": "Which statement best describes occupational health and safety?",
+   "options": {
+    "A": "It deals only with physical injuries",
+    "B": "It is concerned only with industrial factories",
+    "C": "It involves identifying hazards, assessing risks, implementing controls, and protecting people's health and safety",
+    "D": "It is required only after an accident occurs"
+   },
+   "answer": "C",
+   "answer_text": "It involves identifying hazards, assessing risks, implementing controls, and protecting people's health and safety",
+   "explanation": "OHS = تحديد مخاطر + تقييم + ضوابط + حماية صحة الناس.",
+   "flags": []
+  },
+  {
+   "n": 25,
+   "id": "pdf-25",
+   "section": "s16",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 25
+   },
+   "question": "What is the purpose of safety signs?",
+   "options": {
+    "A": "To decorate the workplace",
+    "B": "To communicate hazards, warnings, instructions, or emergency information",
+    "C": "To increase workplace productivity",
+    "D": "To replace safety training completely"
+   },
+   "answer": "B",
+   "answer_text": "To communicate hazards, warnings, instructions, or emergency information",
+   "explanation": "اللافتات بتنقل تحذيرات وتعليمات ومعلومات طوارئ.",
+   "flags": []
+  },
+  {
+   "n": 26,
+   "id": "pdf-26",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 26
+   },
+   "question": "Who has responsibility for workplace safety?",
+   "options": {
+    "A": "Only the safety officer",
+    "B": "Only the manager",
+    "C": "Only the employees",
+    "D": "Everyone has responsibilities appropriate to their role"
+   },
+   "answer": "D",
+   "answer_text": "Everyone has responsibilities appropriate to their role",
+   "explanation": "السلامة مسؤولية الكل بحسب دور كل واحد، مش طرف واحد.",
+   "flags": []
+  },
+  {
+   "n": 27,
+   "id": "pdf-27",
+   "section": "s16",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 27
+   },
+   "question": "Which color is commonly associated with mandatory safety instructions?",
+   "options": {
+    "A": "Green",
+    "B": "Blue",
+    "C": "Yellow",
+    "D": "Red"
+   },
+   "answer": "B",
+   "answer_text": "Blue",
+   "explanation": "الأزرق = تعليمات إلزامية.",
+   "flags": []
+  },
+  {
+   "n": 28,
+   "id": "pdf-28",
+   "section": "s17",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 28
+   },
+   "question": "Which behavior demonstrates good safety culture?",
+   "options": {
+    "A": "Reporting hazards promptly",
+    "B": "Ignoring warning signs",
+    "C": "Removing protective equipment",
+    "D": "Hiding accidents"
+   },
+   "answer": "A",
+   "answer_text": "Reporting hazards promptly",
+   "explanation": "الإبلاغ الفوري عن المخاطر سلوك بيعكس ثقافة سلامة سليمة.",
+   "flags": []
+  },
+  {
+   "n": 29,
+   "id": "pdf-29",
+   "section": "s16",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 29
+   },
+   "question": "Which color is commonly associated with warning signs?",
+   "options": {
+    "A": "Yellow",
+    "B": "Blue",
+    "C": "Green",
+    "D": "Black"
+   },
+   "answer": "A",
+   "answer_text": "Yellow",
+   "explanation": "الأصفر = تحذير.",
+   "flags": []
+  },
+  {
+   "n": 30,
+   "id": "pdf-30",
+   "section": "s1",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 30
+   },
+   "question": "Why is personal responsibility important in occupational safety?",
+   "options": {
+    "A": "Safety depends only on management",
+    "B": "Individual actions can prevent or contribute to accidents",
+    "C": "It eliminates the need for safety procedures",
+    "D": "It makes safety training unnecessary"
+   },
+   "answer": "B",
+   "answer_text": "Individual actions can prevent or contribute to accidents",
+   "explanation": "تصرف الفرد ممكن يمنع الحادث أو يساهم فيه.",
+   "flags": []
+  },
+  {
+   "n": 31,
+   "id": "pdf-31",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 3,
+    "q": 31
+   },
+   "question": "What is the main purpose of hazard identification?",
+   "options": {
+    "A": "To increase workplace costs",
+    "B": "To identify potential sources of harm",
+    "C": "To eliminate all workplace activities",
+    "D": "To reduce the number of employees"
+   },
+   "answer": "B",
+   "answer_text": "To identify potential sources of harm",
+   "explanation": "تحديد المخاطر = معرفة مصادر الضرر المحتملة.",
+   "flags": []
+  },
+  {
+   "n": 32,
+   "id": "pdf-32",
+   "section": "s16",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 32
+   },
+   "question": "Green safety signs are commonly used to indicate:",
+   "options": {
+    "A": "Prohibition",
+    "B": "Warning",
+    "C": "Safe conditions or emergency escape information",
+    "D": "Mandatory actions"
+   },
+   "answer": "C",
+   "answer_text": "Safe conditions or emergency escape information",
+   "explanation": "الأخضر = حالة آمنة أو معلومات مخرج الطوارئ.",
+   "flags": []
+  },
+  {
+   "n": 33,
+   "id": "pdf-33",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 33
+   },
+   "question": "What is the first step in a typical risk assessment process?",
+   "options": {
+    "A": "Selecting personal protective equipment",
+    "B": "Identifying hazards",
+    "C": "Investigating an accident",
+    "D": "Purchasing new equipment"
+   },
+   "answer": "B",
+   "answer_text": "Identifying hazards",
+   "explanation": "أول خطوة في تقييم المخاطر = تحديد المخاطر.",
+   "flags": []
+  },
+  {
+   "n": 34,
+   "id": "pdf-34",
+   "section": "s17",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 34
+   },
+   "question": "What is the primary objective of safety training?",
+   "options": {
+    "A": "To teach workers how to ignore hazards",
+    "B": "To develop knowledge and skills for working safely",
+    "C": "To eliminate the need for supervision",
+    "D": "To increase workplace noise"
+   },
+   "answer": "B",
+   "answer_text": "To develop knowledge and skills for working safely",
+   "explanation": "هدف التدريب على السلامة = بناء معرفة ومهارات العمل الآمن.",
+   "flags": []
+  },
+  {
+   "n": 35,
+   "id": "pdf-35",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 35
+   },
+   "question": "Which of the following is an example of a chemical hazard?",
+   "options": {
+    "A": "Poor sitting posture",
+    "B": "Exposure to cleaning solvents",
+    "C": "Excessive computer screen time",
+    "D": "Weak password"
+   },
+   "answer": "B",
+   "answer_text": "Exposure to cleaning solvents",
+   "explanation": "منظفات كيميائية = خطر كيميائي.",
+   "flags": []
+  },
+  {
+   "n": 36,
+   "id": "pdf-36",
+   "section": "s15",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 36
+   },
+   "question": "Why should emergency exits remain unobstructed?",
+   "options": {
+    "A": "To improve the appearance of the workplace",
+    "B": "To allow rapid and safe evacuation during emergencies",
+    "C": "To provide additional storage space",
+    "D": "To reduce ventilation"
+   },
+   "answer": "B",
+   "answer_text": "To allow rapid and safe evacuation during emergencies",
+   "explanation": "مخارج الطوارئ لازم تفضل فاضية عشان الإخلاء السريع.",
+   "flags": []
+  },
+  {
+   "n": 37,
+   "id": "pdf-37",
+   "section": "s15",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 37
+   },
+   "question": "Which of the following best demonstrates safe behavior in a technology workplace?",
+   "options": {
+    "A": "Eating beside electronic equipment",
+    "B": "Blocking emergency exits with equipment",
+    "C": "Reporting hazards and following established procedures",
+    "D": "Using damaged electrical cables"
+   },
+   "answer": "C",
+   "answer_text": "Reporting hazards and following established procedures",
+   "explanation": "السلوك الآمن = تبلّغ عن المخاطر وتتبع الإجراءات.",
+   "flags": []
+  },
+  {
+   "n": 38,
+   "id": "pdf-38",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 38
+   },
+   "question": "Which hazard may result from poor workstation design?",
+   "options": {
+    "A": "Ergonomic hazard",
+    "B": "Biological hazard",
+    "C": "Chemical hazard",
+    "D": "Radiation hazard"
+   },
+   "answer": "A",
+   "answer_text": "Ergonomic hazard",
+   "explanation": "تصميم محطة العمل السيئ ينتج خطر أرغونومي.",
+   "flags": []
+  },
+  {
+   "n": 39,
+   "id": "pdf-39",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 39
+   },
+   "question": "What two main factors are commonly used to determine risk?",
+   "options": {
+    "A": "Cost and time",
+    "B": "Likelihood and severity",
+    "C": "Temperature and humidity",
+    "D": "Training and experience"
+   },
+   "answer": "B",
+   "answer_text": "Likelihood and severity",
+   "explanation": "الخطر يُحدد بعاملين: الاحتمال والشدّة.",
+   "flags": []
+  },
+  {
+   "n": 40,
+   "id": "pdf-40",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 40
+   },
+   "question": "In a simple risk assessment matrix, risk is often calculated as:",
+   "options": {
+    "A": "Risk = Likelihood × Severity",
+    "B": "Risk = Cost × Time",
+    "C": "Risk = Training ÷ Employees",
+    "D": "Risk = Equipment − Maintenance"
+   },
+   "answer": "A",
+   "answer_text": "Risk = Likelihood × Severity",
+   "explanation": "Risk = Likelihood × Severity.",
+   "flags": []
+  },
+  {
+   "n": 41,
+   "id": "pdf-41",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 41
+   },
+   "question": "If a hazard has a high likelihood and high severity, it generally requires:",
+   "options": {
+    "A": "No action",
+    "B": "Immediate or urgent risk control",
+    "C": "Removal of all safety signs",
+    "D": "A lower level of supervision"
+   },
+   "answer": "B",
+   "answer_text": "Immediate or urgent risk control",
+   "explanation": "احتمال عالي + شدة عالية = تدخل فوري أو عاجل.",
+   "flags": []
+  },
+  {
+   "n": 42,
+   "id": "pdf-42",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 42
+   },
+   "question": "Which of the following is an example of a cybersecurity hazard?",
+   "options": {
+    "A": "Unpatched computer system",
+    "B": "Properly adjusted chair",
+    "C": "Clear emergency exit",
+    "D": "Adequate lighting"
+   },
+   "answer": "A",
+   "answer_text": "Unpatched computer system",
+   "explanation": "نظام كمبيوتر غير محدّث = خطر سيبراني.",
+   "flags": []
+  },
+  {
+   "n": 43,
+   "id": "pdf-43",
+   "section": "s3",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 43
+   },
+   "question": "Which of the following is an example of a cybersecurity-related workplace hazard?",
+   "options": {
+    "A": "An unsecured computer containing sensitive information",
+    "B": "A properly adjusted office chair",
+    "C": "A clearly marked emergency exit",
+    "D": "Adequate laboratory lighting"
+   },
+   "answer": "A",
+   "answer_text": "An unsecured computer containing sensitive information",
+   "explanation": "جهاز غير مؤمّن فيه بيانات حساسة = خطر سيبراني.",
+   "flags": []
+  },
+  {
+   "n": 44,
+   "id": "pdf-44",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 44
+   },
+   "question": "What is the main purpose of risk evaluation?",
+   "options": {
+    "A": "To determine whether risks require control measures",
+    "B": "To eliminate all workplace documentation",
+    "C": "To increase the number of hazards",
+    "D": "To replace safety training"
+   },
+   "answer": "A",
+   "answer_text": "To determine whether risks require control measures",
+   "explanation": "تقييم المخاطر بيحدد إذا كانت تحتاج ضوابط ولا لأ.",
+   "flags": []
+  },
+  {
+   "n": 45,
+   "id": "pdf-45",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 45
+   },
+   "question": "What does likelihood describe in risk assessment?",
+   "options": {
+    "A": "How serious the injury could be",
+    "B": "The probability that an event will occur",
+    "C": "The cost of repairing equipment",
+    "D": "The number of workers in a laboratory"
+   },
+   "answer": "B",
+   "answer_text": "The probability that an event will occur",
+   "explanation": "Likelihood = احتمال وقوع الحدث.",
+   "flags": []
+  },
+  {
+   "n": 46,
+   "id": "pdf-46",
+   "section": "s6",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 46
+   },
+   "question": "What is the main role of PPE in workplace safety?",
+   "options": {
+    "A": "To completely eliminate hazards",
+    "B": "To act as the first line of defense",
+    "C": "To minimize injury or exposure when other controls fail",
+    "D": "To replace engineering controls"
+   },
+   "answer": "C",
+   "answer_text": "To minimize injury or exposure when other controls fail",
+   "explanation": "دور PPE تقليل الإصابة أو التعرض لما الضوابط التانية تفشل.",
+   "flags": []
+  },
+  {
+   "n": 47,
+   "id": "pdf-47",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 47
+   },
+   "question": "What does severity describe?",
+   "options": {
+    "A": "The probability of an incident",
+    "B": "The number of safety signs",
+    "C": "The seriousness of the potential harm",
+    "D": "The time required for training"
+   },
+   "answer": "C",
+   "answer_text": "The seriousness of the potential harm",
+   "explanation": "Severity = مدى خطورة الضرر المحتمل.",
+   "flags": []
+  },
+  {
+   "n": 48,
+   "id": "pdf-48",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 48
+   },
+   "question": "Which technique involves physically inspecting a workplace to identify hazards?",
+   "options": {
+    "A": "Workplace inspection",
+    "B": "Password encryption",
+    "C": "Data backup",
+    "D": "Software installation"
+   },
+   "answer": "A",
+   "answer_text": "Workplace inspection",
+   "explanation": "فحص مكان العمل = معاينة فعلية لتحديد المخاطر.",
+   "flags": []
+  },
+  {
+   "n": 49,
+   "id": "pdf-49",
+   "section": "s4",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 49
+   },
+   "question": "What is a risk matrix used for?",
+   "options": {
+    "A": "Designing computer networks",
+    "B": "Evaluating and prioritizing risks",
+    "C": "Measuring employee attendance",
+    "D": "Recording computer specifications"
+   },
+   "answer": "B",
+   "answer_text": "Evaluating and prioritizing risks",
+   "explanation": "مصفوفة المخاطر تُستخدم لتقييم المخاطر وترتيب أولوياتها.",
+   "flags": []
+  },
+  {
+   "n": 50,
+   "id": "pdf-50",
+   "section": "s6",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 50
+   },
+   "question": "Which of the following is NOT an example of PPE?",
+   "options": {
+    "A": "Hard hat",
+    "B": "Safety boots",
+    "C": "Local exhaust ventilation",
+    "D": "Gloves"
+   },
+   "answer": "C",
+   "answer_text": "Local exhaust ventilation",
+   "explanation": "التهوية الموضعية ضابط هندسي مش PPE (الإجابة جايّة من سطر «Answer: c)» المقطوع في أول صفحة ٦).",
+   "flags": [
+    "answer-line-detached"
+   ],
+   "note": "سطر الإجابة في المصدر ظهر مقطوعًا في أول صفحة ٦ («Answer: c)»)، بعيد عن السؤال — الإجابة C."
+  },
+  {
+   "n": 51,
+   "id": "pdf-51",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 51
+   },
+   "question": "Job rotation and rest breaks are examples of:",
+   "options": {
+    "A": "Substitution",
+    "B": "Administrative controls",
+    "C": "Elimination",
+    "D": "PPE"
+   },
+   "answer": "B",
+   "answer_text": "Administrative controls",
+   "explanation": "دوران العمل وفترات الراحة ضوابط إدارية.",
+   "flags": []
+  },
+  {
+   "n": 52,
+   "id": "pdf-52",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 52
+   },
+   "question": "Replacing a toxic chemical with a safer alternative is an example of:",
+   "options": {
+    "A": "Elimination",
+    "B": "Substitution",
+    "C": "Engineering control",
+    "D": "PPE"
+   },
+   "answer": "B",
+   "answer_text": "Substitution",
+   "explanation": "استبدال مادة سامة ببديل أأمن = Substitution.",
+   "flags": []
+  },
+  {
+   "n": 53,
+   "id": "pdf-53",
+   "section": "s6",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 5,
+    "q": 53
+   },
+   "question": "Which of the following statements about PPE is TRUE?",
+   "options": {
+    "A": "PPE eliminates hazards completely.",
+    "B": "PPE effectiveness relies on worker behavior.",
+    "C": "PPE is more effective than engineering controls.",
+    "D": "PPE requires no maintenance."
+   },
+   "answer": "B",
+   "answer_text": "PPE effectiveness relies on worker behavior.",
+   "explanation": "فاعلية PPE بتعتمد على التزام العامل باستخدامها صح.",
+   "flags": []
+  },
+  {
+   "n": 54,
+   "id": "pdf-54",
+   "section": "s6",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 54
+   },
+   "question": "Which factor does NOT affect the effectiveness of PPE?",
+   "options": {
+    "A": "Proper fit",
+    "B": "Consistent use",
+    "C": "Correct selection",
+    "D": "Type of hazard elimination"
+   },
+   "answer": "D",
+   "answer_text": "Type of hazard elimination",
+   "explanation": "إزالة الخطر مش من عوامل فاعلية PPE — دي ضابط في الهرمية.",
+   "flags": []
+  },
+  {
+   "n": 55,
+   "id": "pdf-55",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 55
+   },
+   "question": "Which of the following is the MOST effective level of the Hierarchy of Controls?",
+   "options": {
+    "A": "PPE",
+    "B": "Administrative controls",
+    "C": "Engineering controls",
+    "D": "Elimination"
+   },
+   "answer": "D",
+   "answer_text": "Elimination",
+   "explanation": "الإزالة (Elimination) أعلى مستوى في هرمية الضوابط.",
+   "flags": []
+  },
+  {
+   "n": 56,
+   "id": "pdf-56",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 56
+   },
+   "question": "Ventilation systems used to capture contaminants are an example of:",
+   "options": {
+    "A": "PPE",
+    "B": "Substitution",
+    "C": "Engineering control",
+    "D": "Administrative control"
+   },
+   "answer": "C",
+   "answer_text": "Engineering control",
+   "explanation": "التهوية لسحب الملوثات = ضابط هندسي.",
+   "flags": []
+  },
+  {
+   "n": 57,
+   "id": "pdf-57",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 57
+   },
+   "question": "Machine guarding is an example of:",
+   "options": {
+    "A": "Administrative control",
+    "B": "PPE",
+    "C": "Engineering control",
+    "D": "Substitution"
+   },
+   "answer": null,
+   "answer_text": null,
+   "explanation": "الإجابة مش موجودة في المصدر. التصنيف المنطقي هندسيًا هو Engineering control (C) — دي ملاحظة من التلخيص مش إجابة مذكورة.",
+   "flags": []
+  },
+  {
+   "n": 58,
+   "id": "pdf-58",
+   "section": "s7",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 58
+   },
+   "question": "Which class of hard hats provides no electrical protection?",
+   "options": {
+    "A": "Class G",
+    "B": "Class E",
+    "C": "Class C",
+    "D": "Class II"
+   },
+   "answer": "C",
+   "answer_text": "Class C",
+   "explanation": "Class C خوذة موصلة للكهرباء، مفيش فيها حماية كهربائية.",
+   "flags": []
+  },
+  {
+   "n": 59,
+   "id": "pdf-59",
+   "section": "s13b",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 59
+   },
+   "question": "Which PPE item is essential when working at heights above 6 feet?",
+   "options": {
+    "A": "Safety glasses",
+    "B": "Hard hat",
+    "C": "Harness and lanyard",
+    "D": "Gloves"
+   },
+   "answer": "C",
+   "answer_text": "Harness and lanyard",
+   "explanation": "العمل على ارتفاع فوق 6 أقدام يحتاج حزام أمان وحبل (harness and lanyard).",
+   "flags": []
+  },
+  {
+   "n": 60,
+   "id": "pdf-60",
+   "section": "s13b",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 60
+   },
+   "question": "Fall protection such as harnesses and lanyards belongs to:",
+   "options": {
+    "A": "Administrative control",
+    "B": "PPE",
+    "C": "Substitution",
+    "D": "Engineering control"
+   },
+   "answer": "B",
+   "answer_text": "PPE",
+   "explanation": "حماية السقوط (harness وlanyard) بتتصنف PPE.",
+   "flags": []
+  },
+  {
+   "n": 61,
+   "id": "pdf-61",
+   "section": "s13b",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 61
+   },
+   "question": "High-visibility clothing is mainly used to:",
+   "options": {
+    "A": "Prevent slips and trips",
+    "B": "Reduce exposure to chemicals",
+    "C": "Ensure workers are easily seen by operators and vehicles",
+    "D": "Replace substitution measures"
+   },
+   "answer": "C",
+   "answer_text": "Ensure workers are easily seen by operators and vehicles",
+   "explanation": "الملابس الفسفورية بتخلي العامل مرئي للسائقين والمعدات.",
+   "flags": []
+  },
+  {
+   "n": 62,
+   "id": "pdf-62",
+   "section": "s7",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 62
+   },
+   "question": "A hard hat rated to protect against electrical hazards up to 20,000 volts belongs to which class?",
+   "options": {
+    "A": "Class G",
+    "B": "Class E",
+    "C": "Class C",
+    "D": "Class I"
+   },
+   "answer": "B",
+   "answer_text": "Class E",
+   "explanation": "Class E مصممة لحماية كهربائية لحد 20,000 فولت.",
+   "flags": []
+  },
+  {
+   "n": 63,
+   "id": "pdf-63",
+   "section": "s8",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 63
+   },
+   "question": "The primary purpose of laser safety goggles is to:",
+   "options": {
+    "A": "Enhance vision under laser light",
+    "B": "Protect eyes from harmful laser radiation",
+    "C": "Reflect visible light only",
+    "D": "Allow users to see laser beams clearly"
+   },
+   "answer": "B",
+   "answer_text": "Protect eyes from harmful laser radiation",
+   "explanation": "نظارات الليزر بتحمي العين من إشعاع الليزر.",
+   "flags": []
+  },
+  {
+   "n": 64,
+   "id": "pdf-64",
+   "section": "s8",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 6,
+    "q": 64
+   },
+   "question": "Why can’t ordinary sunglasses replace laser safety goggles?",
+   "options": {
+    "A": "They are not stylish enough",
+    "B": "They cannot block laser radiation effectively",
+    "C": "They are heavier",
+    "D": "They block only UV rays"
+   },
+   "answer": "B",
+   "answer_text": "They cannot block laser radiation effectively",
+   "explanation": "النظارة الشمسية مش بتحجب إشعاع الليزر بفاعلية.",
+   "flags": []
+  },
+  {
+   "n": 65,
+   "id": "pdf-65",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 65
+   },
+   "question": "Why is PPE considered the least effective control in the hierarchy?",
+   "options": {
+    "A": "It is too expensive",
+    "B": "It relies on human behavior and does not remove the hazard",
+    "C": "It cannot be applied in most workplaces",
+    "D": "It is illegal in most industries"
+   },
+   "answer": "B",
+   "answer_text": "It relies on human behavior and does not remove the hazard",
+   "explanation": "PPE أقل فاعلية لأنها بتعتمد على سلوك الإنسان ومش بتزيل الخطر.",
+   "flags": []
+  },
+  {
+   "n": 66,
+   "id": "pdf-66",
+   "section": "s5",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 66
+   },
+   "question": "Which of the following represents the correct order of the Hierarchy of Controls (top to bottom)?",
+   "options": {
+    "A": "Elimination → Substitution → Engineering → Administrative → PPE",
+    "B": "PPE → Administrative → Substitution → Elimination → Engineering",
+    "C": "Engineering → Administrative → Substitution → Elimination → PPE",
+    "D": "Substitution → Elimination → Administrative → PPE → Engineering"
+   },
+   "answer": "A",
+   "answer_text": "Elimination → Substitution → Engineering → Administrative → PPE",
+   "explanation": "الترتيب: إزالة → استبدال → هندسي → إداري → PPE.",
+   "flags": []
+  },
+  {
+   "n": 67,
+   "id": "pdf-67",
+   "section": "s8",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 67
+   },
+   "question": "Why are face shields considered secondary protection?",
+   "options": {
+    "A": "They are lightweight and easy to wear.",
+    "B": "They do not provide a tight seal around the eyes.",
+    "C": "They are only used in laboratories.",
+    "D": "They are made of polycarbonate."
+   },
+   "answer": "B",
+   "answer_text": "They do not provide a tight seal around the eyes.",
+   "explanation": "واقي الوجه حماية ثانوية لأنه مش محكم حول العين.",
+   "flags": []
+  },
+  {
+   "n": 68,
+   "id": "pdf-68",
+   "section": "s8",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 68
+   },
+   "question": "Welding helmets primarily protect against:",
+   "options": {
+    "A": "Impact from falling tools",
+    "B": "Heat and molten metal",
+    "C": "Ultraviolet and infrared radiation",
+    "D": "Dust particles"
+   },
+   "answer": "C",
+   "answer_text": "Ultraviolet and infrared radiation",
+   "explanation": "خوذة اللحام بتحمي من الأشعة فوق البنفسجية وتحت الحمراء.",
+   "flags": []
+  },
+  {
+   "n": 69,
+   "id": "pdf-69",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 69
+   },
+   "question": "Self-Contained Breathing Apparatus (SCBA) provides air from:",
+   "options": {
+    "A": "The surrounding environment",
+    "B": "Compressed air cylinders",
+    "C": "Air lines connected to a pump",
+    "D": "Natural ventilation systems"
+   },
+   "answer": "B",
+   "answer_text": "Compressed air cylinders",
+   "explanation": "SCBA بيوفر هواء من أسطوانات هواء مضغوط.",
+   "flags": []
+  },
+  {
+   "n": 70,
+   "id": "pdf-70",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 70
+   },
+   "question": "Respiratory protection is primarily designed to protect workers from:",
+   "options": {
+    "A": "Falling objects",
+    "B": "High temperatures",
+    "C": "Inhalation of hazardous substances",
+    "D": "Radiation exposure"
+   },
+   "answer": "C",
+   "answer_text": "Inhalation of hazardous substances",
+   "explanation": "حماية التنفس هدفها منع استنشاق المواد الخطرة.",
+   "flags": []
+  },
+  {
+   "n": 71,
+   "id": "pdf-71",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 71
+   },
+   "question": "Air-Purifying Respirators (APR) work by:",
+   "options": {
+    "A": "Supplying air from a tank",
+    "B": "Filtering contaminants from surrounding air",
+    "C": "Cooling the inhaled air",
+    "D": "Compressing outside air"
+   },
+   "answer": "B",
+   "answer_text": "Filtering contaminants from surrounding air",
+   "explanation": "APR بيرشح الملوثات من الهواء المحيط.",
+   "flags": []
+  },
+  {
+   "n": 72,
+   "id": "pdf-72",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 72
+   },
+   "question": "Supplied-Air Respirators (SAR) are best used:",
+   "options": {
+    "A": "In well-ventilated areas",
+    "B": "In oxygen-deficient or highly toxic atmospheres",
+    "C": "For short-duration tasks only",
+    "D": "When filters are unavailable"
+   },
+   "answer": "B",
+   "answer_text": "In oxygen-deficient or highly toxic atmospheres",
+   "explanation": "SAR للبيئات ناقصة الأكسجين أو شديدة السمية.",
+   "flags": []
+  },
+  {
+   "n": 73,
+   "id": "pdf-73",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 73
+   },
+   "question": "Which of the following is an example of respiratory protection used in healthcare?",
+   "options": {
+    "A": "Welding mask",
+    "B": "N95 respirator",
+    "C": "Full-face SCBA",
+    "D": "Earmuff"
+   },
+   "answer": "B",
+   "answer_text": "N95 respirator",
+   "explanation": "N95 هي حماية التنفس المستخدمة في الرعاية الصحية.",
+   "flags": []
+  },
+  {
+   "n": 74,
+   "id": "pdf-74",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 7,
+    "q": 74
+   },
+   "question": "Firefighters typically use which type of respiratory protection?",
+   "options": {
+    "A": "Half-mask respirators",
+    "B": "SCBA (Self-Contained Breathing Apparatus)",
+    "C": "Disposable dust masks",
+    "D": "N95 respirators"
+   },
+   "answer": "B",
+   "answer_text": "SCBA (Self-Contained Breathing Apparatus)",
+   "explanation": "رجال الإطفاء بيستخدموا SCBA.",
+   "flags": []
+  },
+  {
+   "n": 75,
+   "id": "pdf-75",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 75
+   },
+   "question": "Before using a respirator, it must be:",
+   "options": {
+    "A": "Sterilized with alcohol only",
+    "B": "Painted for identification",
+    "C": "Fit-tested for proper seal",
+    "D": "Stored for 24 hours"
+   },
+   "answer": "C",
+   "answer_text": "Fit-tested for proper seal",
+   "explanation": "لازم اختبار ملاءمة (fit test) للتأكد من الإحكام قبل الاستخدام.",
+   "flags": []
+  },
+  {
+   "n": 76,
+   "id": "pdf-76",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 76
+   },
+   "question": "One important maintenance step before and after each use of a respirator is:",
+   "options": {
+    "A": "Inspecting for wear and tear",
+    "B": "Repainting the mask",
+    "C": "Cooling it in water",
+    "D": "Using it without filters"
+   },
+   "answer": "A",
+   "answer_text": "Inspecting for wear and tear",
+   "explanation": "فحص التلف قبل وبعد كل استخدام خطوة صيانة أساسية.",
+   "flags": []
+  },
+  {
+   "n": 77,
+   "id": "pdf-77",
+   "section": "s9",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 77
+   },
+   "question": "Respirators must be selected based on:",
+   "options": {
+    "A": "The wearer’s comfort only",
+    "B": "The type of hazard present",
+    "C": "The color of the respirator",
+    "D": "The price of the equipment"
+   },
+   "answer": "B",
+   "answer_text": "The type of hazard present",
+   "explanation": "اختيار الكمامة حسب نوع الخطر الموجود.",
+   "flags": []
+  },
+  {
+   "n": 78,
+   "id": "pdf-78",
+   "section": "s10",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 78
+   },
+   "question": "Which device covers the entire outer ear to block noise?",
+   "options": {
+    "A": "safety goggles",
+    "B": "Earmuffs",
+    "C": "Hard hat",
+    "D": "Face shields"
+   },
+   "answer": "B",
+   "answer_text": "Earmuffs",
+   "explanation": "Earmuffs بتغطي الأذن الخارجية كلها.",
+   "flags": []
+  },
+  {
+   "n": 79,
+   "id": "pdf-79",
+   "section": "s11",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 79
+   },
+   "question": "Which glove type is best suited for handling sharp metal edges?",
+   "options": {
+    "A": "Latex gloves",
+    "B": "Cut-resistant gloves",
+    "C": "Chemical-resistant gloves",
+    "D": "Disposable gloves"
+   },
+   "answer": "B",
+   "answer_text": "Cut-resistant gloves",
+   "explanation": "الحواف المعدنية الحادة = قفازات مقاومة للقطع.",
+   "flags": []
+  },
+  {
+   "n": 80,
+   "id": "pdf-80",
+   "section": "s11",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 80
+   },
+   "question": "Which type of gloves should be used when handling strong acids?",
+   "options": {
+    "A": "Cut-resistant gloves",
+    "B": "Thermal-resistant gloves",
+    "C": "Chemical-resistant gloves",
+    "D": "Electrical-insulating gloves"
+   },
+   "answer": "C",
+   "answer_text": "Chemical-resistant gloves",
+   "explanation": "الأحماض القوية = قفازات مقاومة كيميائيًا.",
+   "flags": []
+  },
+  {
+   "n": 81,
+   "id": "pdf-81",
+   "section": "s10",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 81
+   },
+   "question": "Hearing protection is required when noise levels exceed:",
+   "options": {
+    "A": "65 dB",
+    "B": "75 dB",
+    "C": "85 dB",
+    "D": "95 dB"
+   },
+   "answer": "C",
+   "answer_text": "85 dB",
+   "explanation": "حماية السمع إلزامية لما الضوضاء تعدّي 85 dB.",
+   "flags": []
+  },
+  {
+   "n": 82,
+   "id": "pdf-82",
+   "section": "s10",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 82
+   },
+   "question": "Earplugs protect hearing by:",
+   "options": {
+    "A": "Covering the entire ear",
+    "B": "Being inserted into the ear canal",
+    "C": "Blocking sound electronically",
+    "D": "Filtering only high-frequency sounds"
+   },
+   "answer": "B",
+   "answer_text": "Being inserted into the ear canal",
+   "explanation": "سدادات الأذن بتتحط جوه قناة الأذن.",
+   "flags": []
+  },
+  {
+   "n": 83,
+   "id": "pdf-83",
+   "section": "s12",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 83
+   },
+   "question": "Steel toe caps in safety shoes protect against:",
+   "options": {
+    "A": "Chemical exposure",
+    "B": "Impact and compression injuries",
+    "C": "Electrical shock",
+    "D": "Slipping hazards"
+   },
+   "answer": "B",
+   "answer_text": "Impact and compression injuries",
+   "explanation": "كاب الحديد بيحمي من الصدم والضغط.",
+   "flags": []
+  },
+  {
+   "n": 84,
+   "id": "pdf-84",
+   "section": "s12",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 84
+   },
+   "question": "Which type of footwear is used for chemical resistance?",
+   "options": {
+    "A": "Leather boots",
+    "B": "PVC or neoprene boots",
+    "C": "Foundry boots",
+    "D": "Composite toe shoes"
+   },
+   "answer": "B",
+   "answer_text": "PVC or neoprene boots",
+   "explanation": "PVC أو neoprene للمقاومة الكيميائية.",
+   "flags": []
+  },
+  {
+   "n": 85,
+   "id": "pdf-85",
+   "section": "s12",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 85
+   },
+   "question": "Metatarsal guards provide protection to the:",
+   "options": {
+    "A": "Toes",
+    "B": "Ankles",
+    "C": "Upper part of the foot (instep)",
+    "D": "Calves"
+   },
+   "answer": "C",
+   "answer_text": "Upper part of the foot (instep)",
+   "explanation": "واقي مشط القدم بيحمي أعلى القدم (instep).",
+   "flags": []
+  },
+  {
+   "n": 86,
+   "id": "pdf-86",
+   "section": "s12",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 8,
+    "q": 86
+   },
+   "question": "Which type of footwear is designed to reduce the risk of electric shock?",
+   "options": {
+    "A": "Foundry boots",
+    "B": "Electrical Hazard (EH) boots",
+    "C": "Chemical-resistant boots",
+    "D": "Metatarsal guards"
+   },
+   "answer": "B",
+   "answer_text": "Electrical Hazard (EH) boots",
+   "explanation": "أحذية EH بتقلل خطر الصدمة الكهربائية.",
+   "flags": []
+  },
+  {
+   "n": 87,
+   "id": "pdf-87",
+   "section": "s11",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 87
+   },
+   "question": "Gloves made of Kevlar or steel mesh are typically used for:",
+   "options": {
+    "A": "Welding",
+    "B": "Electrical work",
+    "C": "Protection against sharp objects",
+    "D": "Cold storage"
+   },
+   "answer": "C",
+   "answer_text": "Protection against sharp objects",
+   "explanation": "الكيفلار والشبك المعدني لحماية من الأجسام الحادة.",
+   "flags": []
+  },
+  {
+   "n": 88,
+   "id": "pdf-88",
+   "section": "s11",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 88
+   },
+   "question": "Which of the following gloves is commonly used in healthcare and food processing?",
+   "options": {
+    "A": "Thermal-resistant gloves",
+    "B": "Disposable gloves",
+    "C": "Leather gloves",
+    "D": "Cut-resistant gloves"
+   },
+   "answer": "B",
+   "answer_text": "Disposable gloves",
+   "explanation": "القفازات أحادية الاستخدام في الصحة والأغذية.",
+   "flags": []
+  },
+  {
+   "n": 89,
+   "id": "pdf-89",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 89
+   },
+   "question": "Flame-Resistant Clothing (FRC) is primarily designed to:",
+   "options": {
+    "A": "Resist chemical splashes",
+    "B": "Self-extinguish when exposed to fire",
+    "C": "Keep workers cool",
+    "D": "Provide radiation protection"
+   },
+   "answer": "B",
+   "answer_text": "Self-extinguish when exposed to fire",
+   "explanation": "FRC بتطفي نفسها لما تتعرض للنار.",
+   "flags": []
+  },
+  {
+   "n": 90,
+   "id": "pdf-90",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 90
+   },
+   "question": "Lead aprons are worn to protect against:",
+   "options": {
+    "A": "Biological agents",
+    "B": "Radiation",
+    "C": "Extreme heat",
+    "D": "Sharp objects"
+   },
+   "answer": "B",
+   "answer_text": "Radiation",
+   "explanation": "المريول الرصاصي بيحمي من الإشعاع.",
+   "flags": []
+  },
+  {
+   "n": 91,
+   "id": "pdf-91",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 91
+   },
+   "question": "Which protective clothing type is commonly used in laboratories?",
+   "options": {
+    "A": "Foundry suits",
+    "B": "Lab coats and gowns",
+    "C": "Chemical-resistant suits",
+    "D": "Aluminized clothing"
+   },
+   "answer": "B",
+   "answer_text": "Lab coats and gowns",
+   "explanation": "في المعامل: بالطو lab coat وجاون.",
+   "flags": []
+  },
+  {
+   "n": 92,
+   "id": "pdf-92",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 92
+   },
+   "question": "Chemical-resistant suits are often made of:",
+   "options": {
+    "A": "Tyvek, PVC, or neoprene",
+    "B": "Cotton",
+    "C": "Leather",
+    "D": "Kevlar"
+   },
+   "answer": "A",
+   "answer_text": "Tyvek, PVC, or neoprene",
+   "explanation": "البدلات المقاومة للكيماويات: Tyvek أو PVC أو neoprene.",
+   "flags": []
+  },
+  {
+   "n": 93,
+   "id": "pdf-93",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 93
+   },
+   "question": "Which specialized protective garment is used in radiation-prone environments?",
+   "options": {
+    "A": "Kevlar gloves",
+    "B": "Tyvek suits",
+    "C": "Lead aprons",
+    "D": "Aluminized suits"
+   },
+   "answer": "C",
+   "answer_text": "Lead aprons",
+   "explanation": "المريول الرصاصي للبيئات اللي فيها إشعاع.",
+   "flags": []
+  },
+  {
+   "n": 94,
+   "id": "pdf-94",
+   "section": "s13",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 94
+   },
+   "question": "Flame-Resistant Clothing (FRC) is mainly used in:",
+   "options": {
+    "A": "Food processing",
+    "B": "Oil, gas, and welding industries",
+    "C": "Cold storage",
+    "D": "Laboratories"
+   },
+   "answer": "B",
+   "answer_text": "Oil, gas, and welding industries",
+   "explanation": "FRC في النفط والغاز واللحام.",
+   "flags": []
+  },
+  {
+   "n": 95,
+   "id": "pdf-95",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 95
+   },
+   "question": "What does cybersecurity primarily protect?",
+   "options": {
+    "A": "Only people and buildings",
+    "B": "Information, computer systems, networks, and digital services",
+    "C": "Only laboratory equipment",
+    "D": "Only financial resources"
+   },
+   "answer": "B",
+   "answer_text": "Information, computer systems, networks, and digital services",
+   "explanation": "الأمن السيبراني بيحمي المعلومات والأنظمة والشبكات والخدمات الرقمية.",
+   "flags": []
+  },
+  {
+   "n": 96,
+   "id": "pdf-96",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 9,
+    "q": 96
+   },
+   "question": "Which of the following is a possible consequence of a cybersecurity incident?",
+   "options": {
+    "A": "Improved research performance",
+    "B": "Reduced need for data protection",
+    "C": "Exposure of personal information",
+    "D": "Automatic software updates"
+   },
+   "answer": "C",
+   "answer_text": "Exposure of personal information",
+   "explanation": "من نتائج الحادث السيبراني كشف معلومات شخصية.",
+   "flags": []
+  },
+  {
+   "n": 97,
+   "id": "pdf-97",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 97
+   },
+   "question": "What is the relationship between cybersecurity and occupational safety?",
+   "options": {
+    "A": "They are completely unrelated.",
+    "B": "Cybersecurity replaces occupational safety.",
+    "C": "Both contribute to protecting people, equipment, and information.",
+    "D": "Occupational safety focuses only on computers."
+   },
+   "answer": "C",
+   "answer_text": "Both contribute to protecting people, equipment, and information.",
+   "explanation": "الاثنان بيساهموا في حماية الناس والمعدات والمعلومات.",
+   "flags": []
+  },
+  {
+   "n": 98,
+   "id": "pdf-98",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 98
+   },
+   "question": "What does Availability mean in the CIA Triad?",
+   "options": {
+    "A": "Information is accessible only to managers.",
+    "B": "Information cannot be modified.",
+    "C": "Authorized users can access information and systems when required.",
+    "D": "Information is always publicly available."
+   },
+   "answer": "C",
+   "answer_text": "Authorized users can access information and systems when required.",
+   "explanation": "Availability = وصول المستخدمين المصرّح لهم للمعلومة وقت الحاجة.",
+   "flags": []
+  },
+  {
+   "n": 99,
+   "id": "pdf-99",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 99
+   },
+   "question": "Unauthorized access to a computer system may result in:",
+   "options": {
+    "A": "Unauthorized operation of equipment",
+    "B": "Improved system availability",
+    "C": "Automatic data backup",
+    "D": "Better password protection"
+   },
+   "answer": "A",
+   "answer_text": "Unauthorized operation of equipment",
+   "explanation": "الوصول غير المصرّح بيه ممكن يشغّل معدات من غير تصريح.",
+   "flags": []
+  },
+  {
+   "n": 100,
+   "id": "pdf-100",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 100
+   },
+   "question": "Which of the following is NOT one of the CIA Triad principles?",
+   "options": {
+    "A": "Confidentiality",
+    "B": "Integrity",
+    "C": "Availability",
+    "D": "Authentication"
+   },
+   "answer": "D",
+   "answer_text": "Authentication",
+   "explanation": "CIA = سرية + سلامة + إتاحة. Authentication مش من الثلاثة.",
+   "flags": []
+  },
+  {
+   "n": 101,
+   "id": "pdf-101",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 101
+   },
+   "question": "Which cybersecurity problem may cause the shutdown of critical systems?",
+   "options": {
+    "A": "Data classification",
+    "B": "Malware",
+    "C": "Password management",
+    "D": "Software updates"
+   },
+   "answer": "B",
+   "answer_text": "Malware",
+   "explanation": "البرمجيات الخبيثة ممكن توقف أنظمة حرجة.",
+   "flags": []
+  },
+  {
+   "n": 102,
+   "id": "pdf-102",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 102
+   },
+   "question": "What is the main purpose of the Confidentiality principle?",
+   "options": {
+    "A": "Ensuring that information is accessible only to authorized persons",
+    "B": "Ensuring that information is always available",
+    "C": "Preventing all software updates",
+    "D": "Increasing network speed"
+   },
+   "answer": "A",
+   "answer_text": "Ensuring that information is accessible only to authorized persons",
+   "explanation": "السرية = المعلومة متاحة للمصرّح لهم بس.",
+   "flags": []
+  },
+  {
+   "n": 103,
+   "id": "pdf-103",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 103
+   },
+   "question": "The Integrity principle ensures that information:",
+   "options": {
+    "A": "Is available to everyone",
+    "B": "Remains accurate and is not improperly modified",
+    "C": "Is deleted regularly",
+    "D": "Is stored only on personal computers"
+   },
+   "answer": "B",
+   "answer_text": "Remains accurate and is not improperly modified",
+   "explanation": "السلامة (Integrity) = المعلومة دقيقة ومش متعدلة بشكل غير سليم.",
+   "flags": []
+  },
+  {
+   "n": 104,
+   "id": "pdf-104",
+   "section": "s18",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 104
+   },
+   "question": "Who is responsible for cybersecurity awareness in the workplace?",
+   "options": {
+    "A": "Only the IT department",
+    "B": "Only managers",
+    "C": "Every employee and student",
+    "D": "Only external security companies"
+   },
+   "answer": "C",
+   "answer_text": "Every employee and student",
+   "explanation": "الوعي السيبراني مسؤولية كل موظف وطالب.",
+   "flags": []
+  },
+  {
+   "n": 105,
+   "id": "pdf-105",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 105
+   },
+   "question": "Which action represents unsafe cybersecurity behavior?",
+   "options": {
+    "A": "Locking the computer when leaving",
+    "B": "Sharing a password with another person",
+    "C": "Updating software",
+    "D": "Reporting suspicious activity"
+   },
+   "answer": "B",
+   "answer_text": "Sharing a password with another person",
+   "explanation": "مشاركة كلمة السر مع شخص تاني سلوك غير آمن.",
+   "flags": []
+  },
+  {
+   "n": 106,
+   "id": "pdf-106",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 10,
+    "q": 106
+   },
+   "question": "Which of the following is a recommended cybersecurity practice?",
+   "options": {
+    "A": "Installing unauthorized software",
+    "B": "Opening all email attachments",
+    "C": "Using authorized storage services",
+    "D": "Sharing confidential documents publicly"
+   },
+   "answer": "C",
+   "answer_text": "Using authorized storage services",
+   "explanation": "استخدام خدمات تخزين مصرّح بها ممارسة موصى بها.",
+   "flags": []
+  },
+  {
+   "n": 107,
+   "id": "pdf-107",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 107
+   },
+   "question": "What should users do when leaving their computer workstation?",
+   "options": {
+    "A": "Leave it unlocked.",
+    "B": "Share their login details.",
+    "C": "Lock the screen.",
+    "D": "Disable security software."
+   },
+   "answer": "C",
+   "answer_text": "Lock the screen.",
+   "explanation": "عند ترك الجهاز: اقفل الشاشة (lock the screen).",
+   "flags": []
+  },
+  {
+   "n": 108,
+   "id": "pdf-108",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 108
+   },
+   "question": "Why should operating systems and applications be updated regularly?",
+   "options": {
+    "A": "To increase exposure to malware",
+    "B": "To maintain security and install security updates",
+    "C": "To remove authentication requirements",
+    "D": "To allow unauthorized access"
+   },
+   "answer": "B",
+   "answer_text": "To maintain security and install security updates",
+   "explanation": "التحديثات بتحافظ على الأمان وبتثبت تصحيحات أمنية.",
+   "flags": []
+  },
+  {
+   "n": 109,
+   "id": "pdf-109",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 109
+   },
+   "question": "What should users do when dealing with software from unknown websites?",
+   "options": {
+    "A": "Download it immediately.",
+    "B": "Disable security controls.",
+    "C": "Avoid downloading software from unknown websites.",
+    "D": "Share the website with colleagues."
+   },
+   "answer": "C",
+   "answer_text": "Avoid downloading software from unknown websites.",
+   "explanation": "متحمّلش برامج من مواقع مجهولة.",
+   "flags": []
+  },
+  {
+   "n": 110,
+   "id": "pdf-110",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 110
+   },
+   "question": "Why can public Wi-Fi be risky?",
+   "options": {
+    "A": "It always prevents internet access.",
+    "B": "It may expose sensitive information during transmission.",
+    "C": "It automatically deletes passwords.",
+    "D": "It prevents software updates."
+   },
+   "answer": "B",
+   "answer_text": "It may expose sensitive information during transmission.",
+   "explanation": "شبكة Wi-Fi عامة ممكن تكشف بيانات حساسة أثناء النقل.",
+   "flags": []
+  },
+  {
+   "n": 111,
+   "id": "pdf-111",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 111
+   },
+   "question": "Which password is considered the strongest according to the lecture?",
+   "options": {
+    "A": "123456",
+    "B": "The user's date of birth",
+    "C": "A long, unique, and difficult-to-guess password",
+    "D": "The user's telephone number"
+   },
+   "answer": "C",
+   "answer_text": "A long, unique, and difficult-to-guess password",
+   "explanation": "أقوى كلمة سر: طويلة وفريدة وصعبة التخمين.",
+   "flags": []
+  },
+  {
+   "n": 112,
+   "id": "pdf-112",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 112
+   },
+   "question": "Which of the following should be avoided when creating a password?",
+   "options": {
+    "A": "Using a unique password",
+    "B": "Using a long password",
+    "C": "Using publicly available personal information",
+    "D": "Keeping the password private"
+   },
+   "answer": "C",
+   "answer_text": "Using publicly available personal information",
+   "explanation": "تتجنب المعلومات الشخصية المتاحة للعامة في كلمة السر.",
+   "flags": []
+  },
+  {
+   "n": 113,
+   "id": "pdf-113",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 113
+   },
+   "question": "What is the main purpose of a password manager?",
+   "options": {
+    "A": "To share passwords publicly",
+    "B": "To securely store and generate unique passwords",
+    "C": "To disable authentication",
+    "D": "To replace all security policies"
+   },
+   "answer": "B",
+   "answer_text": "To securely store and generate unique passwords",
+   "explanation": "مدير كلمات السر بيخزن ويولّد كلمات فريدة بأمان.",
+   "flags": []
+  },
+  {
+   "n": 114,
+   "id": "pdf-114",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 114
+   },
+   "question": "What does Multi-Factor Authentication (MFA) require?",
+   "options": {
+    "A": "Using only a username",
+    "B": "Using more than one form of evidence to verify identity",
+    "C": "Sharing a password with another user",
+    "D": "Logging in without authentication"
+   },
+   "answer": "B",
+   "answer_text": "Using more than one form of evidence to verify identity",
+   "explanation": "MFA = أكتر من دليل واحد للتحقق من الهوية.",
+   "flags": []
+  },
+  {
+   "n": 115,
+   "id": "pdf-115",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 115
+   },
+   "question": "Which of the following is an example of \"Something you know\"?",
+   "options": {
+    "A": "Fingerprint",
+    "B": "Smartphone",
+    "C": "Password",
+    "D": "Security key"
+   },
+   "answer": "C",
+   "answer_text": "Password",
+   "explanation": "\"Something you know\" = كلمة السر.",
+   "flags": []
+  },
+  {
+   "n": 116,
+   "id": "pdf-116",
+   "section": "s19",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 11,
+    "q": 116
+   },
+   "question": "Which authentication method represents \"Something you are\"?",
+   "options": {
+    "A": "Password",
+    "B": "PIN",
+    "C": "Smartphone",
+    "D": "Facial recognition"
+   },
+   "answer": "D",
+   "answer_text": "Facial recognition",
+   "explanation": "\"Something you are\" = بصمة الوجه.",
+   "flags": []
+  },
+  {
+   "n": 117,
+   "id": "pdf-117",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 117
+   },
+   "question": "What is phishing?",
+   "options": {
+    "A": "A method of updating software",
+    "B": "An attempt to deceive someone into providing information or performing an unsafe action",
+    "C": "A method of protecting confidential information",
+    "D": "A technique for creating strong passwords"
+   },
+   "answer": "B",
+   "answer_text": "An attempt to deceive someone into providing information or performing an unsafe action",
+   "explanation": "التصيّد = محاولة خداع للحصول على معلومات أو دفع الضحية لفعل غير آمن.",
+   "flags": []
+  },
+  {
+   "n": 118,
+   "id": "pdf-118",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 118
+   },
+   "question": "Which of the following is a common warning sign of phishing?",
+   "options": {
+    "A": "A message creating a strong sense of urgency",
+    "B": "A message from a verified source that you expected",
+    "C": "A routine software update from an authorized system",
+    "D": "A properly secured organizational website"
+   },
+   "answer": "A",
+   "answer_text": "A message creating a strong sense of urgency",
+   "explanation": "من علامات التصيّد: إلحاح شديد في الرسالة.",
+   "flags": []
+  },
+  {
+   "n": 119,
+   "id": "pdf-119",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 119
+   },
+   "question": "Which of the following may be used to conduct phishing attacks?",
+   "options": {
+    "A": "Only printed documents",
+    "B": "Only laboratory computers",
+    "C": "Email, text messages, and social media",
+    "D": "Only university examinations"
+   },
+   "answer": "C",
+   "answer_text": "Email, text messages, and social media",
+   "explanation": "التصيّد بيجي بإيميل ورسائل نصية ومواقع تواصل اجتماعي.",
+   "flags": []
+  },
+  {
+   "n": 120,
+   "id": "pdf-120",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 120
+   },
+   "question": "What should you check before clicking an unfamiliar link?",
+   "options": {
+    "A": "The color of the message",
+    "B": "The sender and the actual destination of the link",
+    "C": "The size of the computer screen",
+    "D": "The number of emails in your inbox"
+   },
+   "answer": "B",
+   "answer_text": "The sender and the actual destination of the link",
+   "explanation": "افحص المُرسل والوجهة الحقيقية للرابط قبل الكليك.",
+   "flags": []
+  },
+  {
+   "n": 121,
+   "id": "pdf-121",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 121
+   },
+   "question": "What should you do if you receive a suspicious message requesting your password?",
+   "options": {
+    "A": "Reply with your password.",
+    "B": "Forward your password to the sender.",
+    "C": "Verify the request using an independent communication method.",
+    "D": "Click the link immediately."
+   },
+   "answer": "C",
+   "answer_text": "Verify the request using an independent communication method.",
+   "explanation": "طلبات كلمة السر: تحقق بوسيلة اتصال مستقلة.",
+   "flags": []
+  },
+  {
+   "n": 122,
+   "id": "pdf-122",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 122
+   },
+   "question": "What should you do if an MFA notification appears when you have not attempted to log in?",
+   "options": {
+    "A": "Approve it immediately.",
+    "B": "Ignore the security risk and continue working.",
+    "C": "Never approve the unexpected request.",
+    "D": "Share the notification with other users."
+   },
+   "answer": "C",
+   "answer_text": "Never approve the unexpected request.",
+   "explanation": "إشعار MFA غير متوقع → متوافقش عليه أبدًا.",
+   "flags": []
+  },
+  {
+   "n": 123,
+   "id": "pdf-123",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 123
+   },
+   "question": "What is social engineering?",
+   "options": {
+    "A": "Manipulating people into revealing information or performing actions that compromise security",
+    "B": "Designing computer networks",
+    "C": "Updating operating systems",
+    "D": "Creating password managers"
+   },
+   "answer": "A",
+   "answer_text": "Manipulating people into revealing information or performing actions that compromise security",
+   "explanation": "الهندسة الاجتماعية = التلاعب بالناس عشان يفصحوا عن معلومات أو يعملوا أفعال.",
+   "flags": []
+  },
+  {
+   "n": 124,
+   "id": "pdf-124",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 124
+   },
+   "question": "What is pretexting?",
+   "options": {
+    "A": "Following an authorized person into a restricted area",
+    "B": "Offering a free USB drive",
+    "C": "Inventing a convincing story to obtain information",
+    "D": "Updating a computer system"
+   },
+   "answer": "C",
+   "answer_text": "Inventing a convincing story to obtain information",
+   "explanation": "Pretexting = قصة ملفّقة مقنعة للحصول على معلومات.",
+   "flags": []
+  },
+  {
+   "n": 125,
+   "id": "pdf-125",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 125
+   },
+   "question": "What is baiting?",
+   "options": {
+    "A": "Offering something attractive to persuade a person to perform an unsafe action",
+    "B": "Locking a computer screen",
+    "C": "Restricting access to confidential information",
+    "D": "Reporting suspicious emails"
+   },
+   "answer": "A",
+   "answer_text": "Offering something attractive to persuade a person to perform an unsafe action",
+   "explanation": "Baiting = إغراء (زي فلاشة مجانية) يدفع الضحية لفعل غير آمن.",
+   "flags": []
+  },
+  {
+   "n": 126,
+   "id": "pdf-126",
+   "section": "s20",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 12,
+    "q": 126
+   },
+   "question": "What is tailgating?",
+   "options": {
+    "A": "Sending confidential information by email",
+    "B": "An unauthorized person following an authorized person into a restricted area",
+    "C": "Using a password manager",
+    "D": "Installing software updates"
+   },
+   "answer": "B",
+   "answer_text": "An unauthorized person following an authorized person into a restricted area",
+   "explanation": "Tailgating = شخص غير مصرّح بيدخل ورا شخص مصرّح.",
+   "flags": []
+  },
+  {
+   "n": 127,
+   "id": "pdf-127",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 127
+   },
+   "question": "Which of the following is considered sensitive information?",
+   "options": {
+    "A": "Publicly available university information",
+    "B": "General weather information",
+    "C": "Unpublished research results",
+    "D": "Public advertisements"
+   },
+   "answer": "C",
+   "answer_text": "Unpublished research results",
+   "explanation": "نتائج بحث غير منشورة = معلومات حساسة.",
+   "flags": []
+  },
+  {
+   "n": 128,
+   "id": "pdf-128",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 128
+   },
+   "question": "What is the basic principle for accessing confidential information?",
+   "options": {
+    "A": "Access all available information.",
+    "B": "Access only the information needed for your authorized task.",
+    "C": "Download all research data.",
+    "D": "Share information with anyone who requests it."
+   },
+   "answer": "B",
+   "answer_text": "Access only the information needed for your authorized task.",
+   "explanation": "مبدأ الوصول: الحد الأدنى اللازم لمهمتك المصرّح بها.",
+   "flags": []
+  },
+  {
+   "n": 129,
+   "id": "pdf-129",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 129
+   },
+   "question": "What does confidentiality mean?",
+   "options": {
+    "A": "Making all information publicly available",
+    "B": "Preventing unauthorized disclosure of information",
+    "C": "Allowing everyone to access research data",
+    "D": "Duplicating information unnecessarily"
+   },
+   "answer": "B",
+   "answer_text": "Preventing unauthorized disclosure of information",
+   "explanation": "السرية = منع الكشف غير المصرّح عن المعلومات.",
+   "flags": []
+  },
+  {
+   "n": 130,
+   "id": "pdf-130",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 130
+   },
+   "question": "What should a student avoid when working on a research project?",
+   "options": {
+    "A": "Storing information securely",
+    "B": "Restricting access to research data",
+    "C": "Uploading confidential research data to a personal cloud account without authorization",
+    "D": "Sharing information only with authorized persons"
+   },
+   "answer": "C",
+   "answer_text": "Uploading confidential research data to a personal cloud account without authorization",
+   "explanation": "تتجنب رفع بيانات بحث سرية على حساب سحابي شخصي من غير تصريح.",
+   "flags": []
+  },
+  {
+   "n": 131,
+   "id": "pdf-131",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 131
+   },
+   "question": "Which action is most appropriate when handling sensitive information?",
+   "options": {
+    "A": "Collecting unnecessary personal information",
+    "B": "Sharing documents with unauthorized persons",
+    "C": "Storing information securely and restricting access",
+    "D": "Photographing confidential documents without permission"
+   },
+   "answer": "C",
+   "answer_text": "Storing information securely and restricting access",
+   "explanation": "التخزين الآمن وتقييد الوصول هو التصرف السليم.",
+   "flags": []
+  },
+  {
+   "n": 132,
+   "id": "pdf-132",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 132
+   },
+   "question": "What are the main risks associated with removable storage devices?",
+   "options": {
+    "A": "Increased screen brightness",
+    "B": "Malware infection and data leakage",
+    "C": "Improved network performance",
+    "D": "Automatic data backup"
+   },
+   "answer": "B",
+   "answer_text": "Malware infection and data leakage",
+   "explanation": "المخاطر: إصابة ببرمجيات خبيثة وتسريب بيانات.",
+   "flags": []
+  },
+  {
+   "n": 133,
+   "id": "pdf-133",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 133
+   },
+   "question": "What should you do if you find an unknown USB drive in a university laboratory?",
+   "options": {
+    "A": "Plug it into your computer to identify its owner.",
+    "B": "Copy its contents.",
+    "C": "Do not plug it into a computer.",
+    "D": "Share it with other students."
+   },
+   "answer": "C",
+   "answer_text": "Do not plug it into a computer.",
+   "explanation": "فلاشة مجهولة → متوصّلهاش بجهاز خالص.",
+   "flags": []
+  },
+  {
+   "n": 134,
+   "id": "pdf-134",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 134
+   },
+   "question": "Which practice is recommended when using removable storage devices?",
+   "options": {
+    "A": "Use only authorized devices.",
+    "B": "Use any available USB drive.",
+    "C": "Leave USB devices unattended.",
+    "D": "Disable security software before connecting devices."
+   },
+   "answer": "A",
+   "answer_text": "Use only authorized devices.",
+   "explanation": "استخدم أجهزة تخزين مصرّح بها فقط.",
+   "flags": []
+  },
+  {
+   "n": 135,
+   "id": "pdf-135",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 135
+   },
+   "question": "What should be done if a USB device containing sensitive information is lost?",
+   "options": {
+    "A": "Wait several days to see if it is found.",
+    "B": "Report the loss immediately.",
+    "C": "Ignore the incident.",
+    "D": "Purchase another USB drive."
+   },
+   "answer": "B",
+   "answer_text": "Report the loss immediately.",
+   "explanation": "فقدان فلاشة فيها بيانات حساسة → بلّغ فورًا.",
+   "flags": []
+  },
+  {
+   "n": 136,
+   "id": "pdf-136",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 13,
+    "q": 136
+   },
+   "question": "What is one major benefit of cloud services?",
+   "options": {
+    "A": "Preventing all cyberattacks",
+    "B": "Convenient storage, collaboration, and data processing",
+    "C": "Eliminating the need for passwords",
+    "D": "Allowing unrestricted access to all information"
+   },
+   "answer": "B",
+   "answer_text": "Convenient storage, collaboration, and data processing",
+   "explanation": "ميزة السحابة: تخزين وتعاون ومعالجة بيانات بشكل مريح.",
+   "flags": []
+  },
+  {
+   "n": 137,
+   "id": "pdf-137",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 137
+   },
+   "question": "Which of the following is an example of a cloud service?",
+   "options": {
+    "A": "Cloud database",
+    "B": "Mechanical lathe",
+    "C": "Welding machine",
+    "D": "Digital multimeter"
+   },
+   "answer": "A",
+   "answer_text": "Cloud database",
+   "explanation": "قاعدة بيانات سحابية = خدمة سحابية.",
+   "flags": []
+  },
+  {
+   "n": 138,
+   "id": "pdf-138",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 138
+   },
+   "question": "What may happen if cloud services are improperly configured?",
+   "options": {
+    "A": "Sensitive information may be exposed.",
+    "B": "All data becomes automatically encrypted.",
+    "C": "Unauthorized access becomes impossible.",
+    "D": "Network security is guaranteed."
+   },
+   "answer": "A",
+   "answer_text": "Sensitive information may be exposed.",
+   "explanation": "إعداد سحابي غلط ممكن يكشف معلومات حساسة.",
+   "flags": []
+  },
+  {
+   "n": 139,
+   "id": "pdf-139",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 139
+   },
+   "question": "Which of the following is a recommended cloud security practice?",
+   "options": {
+    "A": "Sharing all files publicly",
+    "B": "Using unauthorized cloud services",
+    "C": "Checking sharing permissions",
+    "D": "Disabling MFA"
+   },
+   "answer": "C",
+   "answer_text": "Checking sharing permissions",
+   "explanation": "راجع صلاحيات المشاركة (sharing permissions).",
+   "flags": []
+  },
+  {
+   "n": 140,
+   "id": "pdf-140",
+   "section": "s22",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 140
+   },
+   "question": "What is the risk of sharing a file using \"Anyone with the link\"?",
+   "options": {
+    "A": "The file is automatically deleted.",
+    "B": "Confidential information may be unintentionally exposed.",
+    "C": "The file becomes inaccessible to everyone.",
+    "D": "The file cannot be downloaded."
+   },
+   "answer": "B",
+   "answer_text": "Confidential information may be unintentionally exposed.",
+   "explanation": "\"Anyone with the link\" ممكن يكشف معلومات بالغلط.",
+   "flags": []
+  },
+  {
+   "n": 141,
+   "id": "pdf-141",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 141
+   },
+   "question": "When should appropriate security controls be applied during research data handling?",
+   "options": {
+    "A": "Only during data collection",
+    "B": "Only during data sharing",
+    "C": "At every stage of the data-handling procedure",
+    "D": "Only after completing the research"
+   },
+   "answer": "C",
+   "answer_text": "At every stage of the data-handling procedure",
+   "explanation": "الضوابط الأمنية بتتطبق في كل مرحلة من مراحل التعامل مع البيانات.",
+   "flags": []
+  },
+  {
+   "n": 142,
+   "id": "pdf-142",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 142
+   },
+   "question": "What is the recommended procedure for handling research data?",
+   "options": {
+    "A": "Store → Collect → Share → Use",
+    "B": "Collect → Classify → Store → Access → Use → Share → Archive/Destroy",
+    "C": "Share → Collect → Delete → Store",
+    "D": "Access → Share → Collect → Destroy"
+   },
+   "answer": "B",
+   "answer_text": "Collect → Classify → Store → Access → Use → Share → Archive/Destroy",
+   "explanation": "الدورة: جمع → تصنيف → تخزين → وصول → استخدام → مشاركة → أرشفة/إتلاف.",
+   "flags": []
+  },
+  {
+   "n": 143,
+   "id": "pdf-143",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 143
+   },
+   "question": "Which classification is appropriate for published university information?",
+   "options": {
+    "A": "Highly sensitive",
+    "B": "Confidential",
+    "C": "Internal",
+    "D": "Public"
+   },
+   "answer": "D",
+   "answer_text": "Public",
+   "explanation": "المعلومات المنشورة = Public.",
+   "flags": []
+  },
+  {
+   "n": 144,
+   "id": "pdf-144",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 144
+   },
+   "question": "Which classification is appropriate for internal procedures?",
+   "options": {
+    "A": "Public",
+    "B": "Internal",
+    "C": "Confidential",
+    "D": "Highly sensitive"
+   },
+   "answer": "B",
+   "answer_text": "Internal",
+   "explanation": "الإجراءات الداخلية = Internal.",
+   "flags": []
+  },
+  {
+   "n": 145,
+   "id": "pdf-145",
+   "section": "s21",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 145
+   },
+   "question": "Research results are generally classified as:",
+   "options": {
+    "A": "Public",
+    "B": "Internal",
+    "C": "Confidential",
+    "D": "Unclassified"
+   },
+   "answer": "C",
+   "answer_text": "Confidential",
+   "explanation": "نتائج البحث = Confidential (حسب المحاضرة).",
+   "flags": []
+  },
+  {
+   "n": 146,
+   "id": "pdf-146",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 14,
+    "q": 146
+   },
+   "question": "Which type of information requires strong protection?",
+   "options": {
+    "A": "Published university information",
+    "B": "General announcements",
+    "C": "Internal procedures",
+    "D": "Personal and financial credentials"
+   },
+   "answer": "D",
+   "answer_text": "Personal and financial credentials",
+   "explanation": "البيانات الشخصية والمالية تحتاج حماية قوية.",
+   "flags": []
+  },
+  {
+   "n": 147,
+   "id": "pdf-147",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 147
+   },
+   "question": "When should a cybersecurity incident be reported?",
+   "options": {
+    "A": "As soon as possible",
+    "B": "At the end of the semester",
+    "C": "Only if financial losses occur",
+    "D": "Only after the problem becomes serious"
+   },
+   "answer": "A",
+   "answer_text": "As soon as possible",
+   "explanation": "الحادث السيبراني يتبلّغ عنه في أسرع وقت.",
+   "flags": []
+  },
+  {
+   "n": 148,
+   "id": "pdf-148",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 148
+   },
+   "question": "Which of the following is a physical security measure for server rooms?",
+   "options": {
+    "A": "Public access",
+    "B": "Unlocked equipment cabinets",
+    "C": "Restricted access",
+    "D": "Shared passwords"
+   },
+   "answer": "C",
+   "answer_text": "Restricted access",
+   "explanation": "غرف السيرفرات = وصول مقيّد.",
+   "flags": []
+  },
+  {
+   "n": 149,
+   "id": "pdf-149",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 4,
+    "q": 149
+   },
+   "question": "Which of the following is an example of a cybersecurity incident that should be reported?",
+   "options": {
+    "A": "Normal software operation",
+    "B": "Unauthorized login",
+    "C": "Successful data backup",
+    "D": "Routine computer maintenance"
+   },
+   "answer": "B",
+   "answer_text": "Unauthorized login",
+   "explanation": "تسجيل دخول غير مصرّح = حادث لازم يتبلّغ عنه.",
+   "flags": []
+  },
+  {
+   "n": 150,
+   "id": "pdf-150",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 150
+   },
+   "question": "Why is physical security important for computers and servers?",
+   "options": {
+    "A": "Physical access by unauthorized persons can compromise computer systems.",
+    "B": "It eliminates the need for authentication.",
+    "C": "It prevents all software errors.",
+    "D": "It increases internet speed."
+   },
+   "answer": "A",
+   "answer_text": "Physical access by unauthorized persons can compromise computer systems.",
+   "explanation": "الوصول المادي غير المصرّح ممكن يخترق الأنظمة.",
+   "flags": []
+  },
+  {
+   "n": 151,
+   "id": "pdf-151",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 151
+   },
+   "question": "What should you do when you encounter suspicious content?",
+   "options": {
+    "A": "Continue interacting with it.",
+    "B": "Forward it to everyone.",
+    "C": "Stop interacting with it.",
+    "D": "Download all attachments."
+   },
+   "answer": "C",
+   "answer_text": "Stop interacting with it.",
+   "explanation": "محتوى مشبوه → وقف التعامل معاه.",
+   "flags": []
+  },
+  {
+   "n": 152,
+   "id": "pdf-152",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 152
+   },
+   "question": "Which of the following is a physical security measure?",
+   "options": {
+    "A": "Security cameras",
+    "B": "Weak passwords",
+    "C": "Public cloud sharing",
+    "D": "Unknown USB devices"
+   },
+   "answer": "A",
+   "answer_text": "Security cameras",
+   "explanation": "كاميرات المراقبة إجراء أمن مادي.",
+   "flags": []
+  },
+  {
+   "n": 153,
+   "id": "pdf-153",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 153
+   },
+   "question": "What should you do with a device involved in a cybersecurity incident?",
+   "options": {
+    "A": "Immediately destroy it.",
+    "B": "Disconnect or isolate it if instructed by your organization.",
+    "C": "Give it to another student.",
+    "D": "Delete all available files."
+   },
+   "answer": "B",
+   "answer_text": "Disconnect or isolate it if instructed by your organization.",
+   "explanation": "الجهاز المتورط في حادث: افصله أو اعزله لو المؤسسة طلبت كده.",
+   "flags": []
+  },
+  {
+   "n": 154,
+   "id": "pdf-154",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 154
+   },
+   "question": "Unauthorized access to computer systems may result in:",
+   "options": {
+    "A": "Data theft and equipment damage",
+    "B": "Improved confidentiality",
+    "C": "Better data protection",
+    "D": "Reduced security risks"
+   },
+   "answer": "A",
+   "answer_text": "Data theft and equipment damage",
+   "explanation": "الوصول غير المصرّح ممكن يسبب سرقة بيانات وتلف معدات.",
+   "flags": []
+  },
+  {
+   "n": 155,
+   "id": "pdf-155",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 155
+   },
+   "question": "Who should receive reports of cybersecurity incidents?",
+   "options": {
+    "A": "Any person outside the organization",
+    "B": "The appropriate IT/security team",
+    "C": "Social media users",
+    "D": "Unauthorized visitors"
+   },
+   "answer": "B",
+   "answer_text": "The appropriate IT/security team",
+   "explanation": "تقارير الحوادث تروح لفريق IT/الأمن المختص.",
+   "flags": []
+  },
+  {
+   "n": 156,
+   "id": "pdf-156",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 15,
+    "q": 156
+   },
+   "question": "Which of the following is an example of human error in cybersecurity?",
+   "options": {
+    "A": "Sending an email to the wrong recipient",
+    "B": "Using strong authentication",
+    "C": "Reporting a suspicious email",
+    "D": "Locking a computer"
+   },
+   "answer": "A",
+   "answer_text": "Sending an email to the wrong recipient",
+   "explanation": "إرسال إيميل لمستلم غلط = خطأ بشري.",
+   "flags": []
+  },
+  {
+   "n": 157,
+   "id": "pdf-157",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 16,
+    "q": 157
+   },
+   "question": "Which of the following is a cybersecurity risk associated with AI systems?",
+   "options": {
+    "A": "Training-data leakage",
+    "B": "Improved model performance",
+    "C": "Automatic software installation",
+    "D": "Increased screen resolution"
+   },
+   "answer": "A",
+   "answer_text": "Training-data leakage",
+   "explanation": "من مخاطر أنظمة AI: تسريب بيانات التدريب.",
+   "flags": []
+  },
+  {
+   "n": 158,
+   "id": "pdf-158",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 16,
+    "q": 158
+   },
+   "question": "Which of the following is a cybersecurity risk in Data Science environments?",
+   "options": {
+    "A": "Insecure databases",
+    "B": "Proper data classification",
+    "C": "Strong access control",
+    "D": "Authorized data sharing"
+   },
+   "answer": "A",
+   "answer_text": "Insecure databases",
+   "explanation": "في بيئات علم البيانات: قواعد بيانات غير آمنة.",
+   "flags": []
+  },
+  {
+   "n": 159,
+   "id": "pdf-159",
+   "section": "s23",
+   "source": {
+    "file": "Health and Safety Questions__for Final Exam.pdf",
+    "page": 16,
+    "q": 159
+   },
+   "question": "What is a recommended method for disposing of sensitive paper documents?",
+   "options": {
+    "A": "Throwing them into ordinary waste",
+    "B": "Leaving them on a desk",
+    "C": "Cross-cut shredding where appropriate",
+    "D": "Sharing them with other users"
+   },
+   "answer": "C",
+   "answer_text": "Cross-cut shredding where appropriate",
+   "explanation": "إتلاف الورق الحساس = تقطيع cross-cut shredding.",
+   "flags": []
+  }
+ ],
+ "open": [
+  {
+   "n": "م1",
+   "id": "word-م1",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 1
+   },
+   "question": "What is the difference between a hazard and a risk?",
+   "answer_en": "A hazard is anything with the potential to cause harm. A risk is the likelihood or probability that the harm will actually occur, combined with the severity of that harm.",
+   "answer_ar": "الخطر (Hazard): أي مصدر أو موقف لديه القدرة على التسبب في ضرر أو إصابة. المخاطرة (Risk): احتمالية حدوث الضرر فعليًا، مع الأخذ في الاعتبار مدى خطورة هذا الضرر وشدته."
+  },
+  {
+   "n": "م2",
+   "id": "word-م2",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 2
+   },
+   "question": "What is the order of the Hierarchy of Controls, from most effective to least effective?",
+   "answer_en": "Elimination → Substitution → Engineering Controls → Administrative Controls → Personal Protective Equipment (PPE).",
+   "answer_ar": "الإزالة (Elimination) → الاستبدال (Substitution) → الضوابط الهندسية (Engineering Controls) → الضوابط الإدارية (Administrative Controls) → معدات الوقاية الشخصية (PPE)."
+  },
+  {
+   "n": "م3",
+   "id": "word-م3",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 3
+   },
+   "question": "Why is PPE considered the last line of defense?",
+   "answer_en": "PPE does not eliminate or reduce the hazard itself; it only protects the wearer if it is fitted properly, worn correctly, and does not fail.",
+   "answer_ar": "لأنها لا تزيل مصدر الخطر ولا تقلل من وجوده، وإنما توفر الحماية للشخص الذي يرتديها، بشرط أن تكون مناسبة له، وأن تُرتدى وتُستخدم بطريقة صحيحة، وألا تتعرض للتلف أو الفشل أثناء الاستخدام."
+  },
+  {
+   "n": "م4",
+   "id": "word-م4",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 4
+   },
+   "question": "What are the 5 basic steps of a Risk Assessment?",
+   "answer_en": "1) Identify the hazards. 2) Decide who might be harmed and how. 3) Evaluate the risks and decide on control measures. 4) Record your findings and implement them. 5) Review your assessment and update it if necessary.",
+   "answer_ar": "1) تحديد مصادر الخطر. 2) تحديد الأشخاص الذين قد يتعرضون للضرر وكيفية حدوث ذلك. 3) تقييم المخاطر وتحديد إجراءات التحكم المناسبة. 4) تسجيل نتائج التقييم وتنفيذ الإجراءات الوقائية. 5) مراجعة التقييم وتحديثه عند الضرورة."
+  },
+  {
+   "n": "م5",
+   "id": "word-م5",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 5
+   },
+   "question": "What is a \"near miss\", and why is it important to report it?",
+   "answer_en": "A near miss is an unplanned event that did not result in injury, illness, or damage, but had the potential to do so. Reporting matters because it helps identify hazards and take preventive action before a real accident occurs.",
+   "answer_ar": "هي واقعة غير مخطط لها لم ينتج عنها إصابة أو مرض أو تلف في الممتلكات، ولكن كان من الممكن أن تؤدي إلى ذلك. الإبلاغ عنها مهم لاكتشاف مصادر الخطر واتخاذ الإجراءات الوقائية قبل وقوع حادث فعلي."
+  },
+  {
+   "n": "م6",
+   "id": "word-م6",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 6
+   },
+   "question": "What are the main responsibilities of an employer regarding health and safety?",
+   "answer_en": "Provide a safe workplace and safe equipment, conduct risk assessments, provide adequate information, instruction, training and supervision, supply necessary PPE free of charge, and establish emergency procedures.",
+   "answer_ar": "توفير بيئة عمل آمنة ومعدات سليمة، إجراء تقييم للمخاطر، توفير المعلومات والتعليمات والتدريب والإشراف المناسب، توفير معدات الوقاية الشخصية اللازمة مجانًا، ووضع إجراءات وخطط للطوارئ."
+  },
+  {
+   "n": "م7",
+   "id": "word-م7",
+   "section": "s24",
+   "source": {
+    "file": "Questions .docx",
+    "q": 7
+   },
+   "question": "What are the main responsibilities of an employee regarding health and safety?",
+   "answer_en": "Take reasonable care of their own health and safety and that of others who may be affected by their actions, follow all safety training and instructions, use provided PPE properly, and promptly report any hazards, defects or incidents to a supervisor.",
+   "answer_ar": "الحرص بشكل معقول على سلامته وصحته وسلامة الآخرين الذين قد يتأثرون بتصرفاته، الالتزام بتعليمات وتدريب السلامة، استخدام معدات الوقاية الشخصية بطريقة صحيحة، والإبلاغ الفوري عن أي مخاطر أو أعطال أو حوادث للمشرف المسؤول."
+  }
+ ],
+ "top20": [
+  {
+   "point": "Hazard ≠ Risk",
+   "why": "الخطر مصدر الضرر؛ المخاطرة احتمال حدوثه × شدته",
+   "refs": "س11 · س6 · م1"
+  },
+  {
+   "point": "Risk = Likelihood × Severity",
+   "why": "المعادلة اللي بيتحسب بيها الخطر في المصفوفة",
+   "refs": "س40 · س39"
+  },
+  {
+   "point": "خطوات تقييم المخاطر الخمسة",
+   "why": "تحديد → مين هيتأذى → تقييم وضوابط → تسجيل وتنفيذ → مراجعة",
+   "refs": "م4 · س33"
+  },
+  {
+   "point": "هرمية الضوابط بالترتيب",
+   "why": "إزالة → استبدال → هندسي → إداري → PPE",
+   "refs": "س66 · م2"
+  },
+  {
+   "point": "PPE آخر خط دفاع",
+   "why": "مش بتزيل الخطر، وبتعتمد على سلوك العامل",
+   "refs": "س65 · س46 · م3"
+  },
+  {
+   "point": "أنواع المخاطر الستة",
+   "why": "فيزيائي · كيميائي · بيولوجي · أرغونومي · نفسي · كهربائي (+ سيبراني في المادة دي)",
+   "refs": "س7-10 · س18 · س22 · س35"
+  },
+  {
+   "point": "ألوان اللافتات",
+   "why": "أحمر منع · أصفر تحذير · أزرق إلزامي · أخضر آمن/مخرج",
+   "refs": "س16 · س29 · س27 · س32"
+  },
+  {
+   "point": "مسؤوليات صاحب العمل",
+   "why": "بيئة آمنة، تقييم مخاطر، تدريب، PPE مجانًا، طوارئ",
+   "refs": "س17 · م6"
+  },
+  {
+   "point": "مسؤوليات الموظف",
+   "why": "يتبع التعليمات، يستخدم PPE صح، ويبلّغ عن المخاطر",
+   "refs": "س12 · م7"
+  },
+  {
+   "point": "Near miss",
+   "why": "حادث كان ممكن يحصل — الإبلاغ عنه بيمنع الحادث الحقيقي",
+   "refs": "س15 · م5"
+  },
+  {
+   "point": "الخوذ الكهربائية",
+   "why": "Class C بدون حماية · Class E لحد 20,000 فولت",
+   "refs": "س58 · س62"
+  },
+  {
+   "point": "حماية السمع",
+   "why": "إلزامية فوق 85 dB · سدادات جوه القناة · Earmuffs برة",
+   "refs": "س81 · س82 · س78"
+  },
+  {
+   "point": "أجهزة التنفس",
+   "why": "SCBA أسطوانة · APR فلتر · SAR هواء موصّل",
+   "refs": "س69 · س71 · س72"
+  },
+  {
+   "point": "حماية القدم",
+   "why": "Steel toe للصدم · Metatarsal لأعلى القدم · EH للكهرباء",
+   "refs": "س83 · س85 · س86"
+  },
+  {
+   "point": "حماية اليد",
+   "why": "قطع · كيماوي · حراري · أحادي الاستخدام",
+   "refs": "س79 · س80 · س88"
+  },
+  {
+   "point": "CIA Triad",
+   "why": "Confidentiality · Integrity · Availability — و Authentication مش منها",
+   "refs": "س100 · س98 · س103"
+  },
+  {
+   "point": "MFA",
+   "why": "أكتر من دليل: something you know / are / have",
+   "refs": "س114 · س115 · س116"
+  },
+  {
+   "point": "علامات التصيّد",
+   "why": "إلحاح + مُرسل مشبوه + رابط غريب · وإشعار MFA غير متوقع = متوافقش",
+   "refs": "س118 · س120 · س122"
+  },
+  {
+   "point": "تصنيف البيانات",
+   "why": "Public · Internal · Confidential · Highly sensitive",
+   "refs": "س143 · س144 · س145"
+  },
+  {
+   "point": "الإبلاغ عن الحادث السيبراني",
+   "why": "فورًا · للـIT/الأمن · وافصل الجهاز لو المؤسسة طلبت",
+   "refs": "س147 · س153 · س155"
+  }
+ ],
+ "issues": [
+  {
+   "title": "سؤال بدون إجابة (PDF)",
+   "detail": "سؤال «Machine guarding is an example of:» (رقم 57) مالوش سطر إجابة في الملف خالص. مفيش إجابة مذكورة، فمتحفظهاش كإجابة من المصدر.",
+   "where": "PDF ص 6"
+  },
+  {
+   "title": "إجابة مقطوعة (PDF)",
+   "detail": "سؤال «Which of the following is NOT an example of PPE?» (رقم 50) سطر إجابته ظهر لوحده في أول صفحة 6 («Answer: c)») بعيد عن السؤال. الإجابة C منطقيًا ومطابقة للسطر المقطوع.",
+   "where": "PDF ص 5-6"
+  },
+  {
+   "title": "العدد الفعلي",
+   "detail": "الـPDF فيه 159 سؤال اختيار من متعدد، مش 133. الـWord فيه 7 أسئلة مفتوحة. الإجمالي 166.",
+   "where": "الملفان"
+  },
+  {
+   "title": "أسئلة متقاربة جدًا",
+   "detail": "42/43 (نفس فكرة الخطر السيبراني) · 99/154 (وصول غير مصرّح) · 106/139 (ممارسة أمنية موصى بها) · 89/94 (FRC). مش تكرار حرفي، بس نفس الفكرة بصياغتين.",
+   "where": "PDF"
+  },
+  {
+   "title": "محتوى ناقص",
+   "detail": "مفيش أي محتوى عن الإسعافات الأولية (first aid) ولا عن أرقام الطوارئ، رغم إنها في خطة الأقسام. ناقص في المصدرين.",
+   "where": "الملفان"
+  },
+  {
+   "title": "تعارض PDF ضد Word",
+   "detail": "لا يوجد. التعريفات والهرمية والمسؤوليات ونظام المخاطرة كلها متوافقة بين الملفين.",
+   "where": "الملفان"
+  },
+  {
+   "title": "أخطاء نصية في Word",
+   "detail": "قوس ناقص في «Personal Protective Equipment (PPE» · «لخطر» بدل «الخطر» · ترجمة PPE ناقصة في القائمة العربية لسؤال 2 · ترقيم «1. 2. 3.» متكرر جوه إجابة سؤال 4.",
+   "where": "Word"
+  },
+  {
+   "title": "ترقيم شاذ في PDF",
+   "detail": "سؤال «Research results are generally classified as:» مرقّم «16.» جوه الملف، وده ترقيم قديم متبقي من نسخة سابقة.",
+   "where": "PDF ص 14"
+  }
+ ]
+}
