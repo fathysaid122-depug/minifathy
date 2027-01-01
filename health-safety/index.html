@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصحة والسلامة — مراجعة نهائية</title>
 <meta name="description" content="ملف مراجعة الصحة والسلامة: 159 سؤال اختيار من متعدد و7 أسئلة مفتوحة، منظمة على 24 قسم.">
-<link rel="stylesheet" href="fonts.css?v=20270101b">
+<link rel="stylesheet" href="fonts.css?v=20270101c">
 <style>
 :root{
   --bg:#f5f3ee; --card:#fff; --line:#e5e1d8; --field:#eeeae3;
@@ -36,7 +36,17 @@ kbd{font-family:var(--mono);font-size:11px;line-height:1;color:var(--muted);back
 .search input::placeholder{color:var(--muted)}
 .search input:focus{border-color:var(--acc-line);background:#fff}
 .search .k{position:absolute;inset-inline-end:9px;top:50%;transform:translateY(-50%)}
-.topacts{display:flex;gap:8px;margin-inline-start:auto;align-items:center}
+.topacts{display:flex;gap:8px;margin-inline-start:auto;align-items:center;position:relative;order:2}
+.menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:6px;min-width:170px;box-shadow:0 8px 24px rgba(8,9,10,.08);z-index:60;display:flex;flex-direction:column;gap:1px}
+.menu a{padding:7px 10px;border-radius:7px;font-size:13.5px;color:var(--body);text-decoration:none}
+.menu a:hover{background:#f2efe8}
+.menu a.on{background:var(--acc-soft);color:#3b45a8;font-weight:600}
+.fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:45;width:40px;height:40px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(8,9,10,.10);cursor:pointer;
+  display:none;place-items:center;font-size:16px;color:var(--body2)}
+.fab.show{display:grid}
+@media(min-width:861px){#pagesBtn{display:none}}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;
   border:1px solid var(--line);background:#fff;color:var(--body);font-size:13px;cursor:pointer;
   white-space:nowrap;text-decoration:none}
@@ -84,6 +94,7 @@ h1{font-size:30px;line-height:1.25;font-weight:700;margin:0 0 4px;letter-spacing
 .filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 .filters .spacer{flex:1}
 .note{font-size:12px;color:var(--muted);margin:0 0 10px}
+  @media(max-width:860px){.note{display:none}}
 
 /* ---------- section head ---------- */
 .shead{display:flex;align-items:center;gap:8px;margin:22px 0 9px}
@@ -212,10 +223,8 @@ h2.vt{font-size:24px;margin:0 0 5px;font-weight:700;letter-spacing:-.2px}
   .search{flex:1 1 100%;max-width:none;order:3}
   .topacts{order:2}
   .mobnav{display:block;background:var(--bg);border-bottom:1px solid var(--line)}
-  .mobnav .pages{display:flex;gap:6px;overflow-x:auto;padding:5px 14px;-webkit-overflow-scrolling:touch}
-  .mobnav .pages .chip{height:28px;font-size:12.5px;flex:0 0 auto}
   .secstrip{position:sticky;top:var(--toph,92px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);
-    display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;height:40px;padding:0 14px}
+    display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;height:44px;padding:0 14px}
   .secstrip .chip{height:32px;font-size:12.5px;flex:0 0 auto}
   .secstrip .chip .num{font-family:var(--mono);font-size:12px;opacity:.8}
   h1{font-size:26px}
@@ -250,6 +259,10 @@ h2.vt{font-size:24px;margin:0 0 5px;font-weight:700;letter-spacing:-.2px}
 <div class="top">
   <div class="in">
     <div class="brand"><span class="dot"></span>الصحة والسلامة</div>
+    <div class="topacts">
+      <button class="chip" id="pagesBtn" aria-expanded="false" aria-controls="pagesMenu">الصفحات</button>
+      <div class="menu" id="pagesMenu" hidden></div>
+    </div>
     <div class="search">
       <input id="q" type="search" placeholder="دوّر في 166 سؤال..." aria-label="بحث في الأسئلة" autocomplete="off">
       <kbd class="k">/</kbd>
@@ -264,6 +277,7 @@ h2.vt{font-size:24px;margin:0 0 5px;font-weight:700;letter-spacing:-.2px}
   <aside id="side"></aside>
 </div>
 
-<script src="app.js?v=20270101b"></script>
+<button class="fab" id="fab" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
+<script src="app.js?v=20270101c"></script>
 </body>
 </html>
