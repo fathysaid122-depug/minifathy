@@ -12,16 +12,1366 @@
    "name": "نموذج ١ — ميوس",
    "title": "امتحان متوقّع",
    "by": "myos",
-   "state": "awaiting",
-   "note": "مستني المحتوى"
+   "state": "ready",
+   "minutes": null,
+   "intro": [
+    "**تنبيه مهم:** ده نموذج تدريبي متوقّع مبني فقط على الملفين الأصليين المرفقين في المهمة (بنك أسئلة الاختيار + ملف الأسئلة المقالية)، وملف المذاكرة اتستخدم لخريطة الموضوعات بس. التوقّع تحليل لما قد يُختبر، ومش معرفة مؤكدة بالامتحان الفعلي.",
+    "**افتراض معلن:** المصدران لا يحددان شكل الامتحان ولا توزيع درجاته ولا مدته. الشكل هنا افتراض تدريبي معقول: 30 سؤال اختيار من متعدد (درجة لكل سؤال = 30) + 5 أسئلة مقالية (6 درجات لكل سؤال = 30) = **60 درجة افتراضية**. لا توجد مدة مذكورة لأنها غير موجودة في المصدرين.",
+    "الأسئلة مرتبة من الأسهل للأصعب: 1–10 تعريفات وتمييز مباشر، 11–20 تصنيف وتطبيق، 21–30 سيناريوهات وتمييز بين مفاهيم متشابهة. كل سؤال بالإنجليزية (لغة المصدر) وتحته معناه بالعربية."
+   ],
+   "topics": [
+    {
+     "title": "مفاهيم أساسية وتشريعات",
+     "questions": [
+      1,
+      15
+     ],
+     "marks": 2,
+     "essay": "Essay 1"
+    },
+    {
+     "title": "أنواع المخاطر",
+     "questions": [
+      3,
+      17
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "تعريفات وحوادث ولافتات",
+     "questions": [
+      16,
+      30
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "المسؤوليات والسلوك الآمن",
+     "questions": [
+      9,
+      24
+     ],
+     "marks": 2,
+     "essay": "Essay 3"
+    },
+    {
+     "title": "السلامة العامة واللافتات وثقافة السلامة",
+     "questions": [
+      2,
+      19
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "تحديد المخاطر وتقييمها",
+     "questions": [
+      10,
+      25
+     ],
+     "marks": 2,
+     "essay": "Essay 1 (جزئيًا)"
+    },
+    {
+     "title": "الضوابط وهرميتها",
+     "questions": [
+      11,
+      26
+     ],
+     "marks": 2,
+     "essay": "Essay 2"
+    },
+    {
+     "title": "معدات الوقاية: الرأس والعين والوجه",
+     "questions": [
+      6,
+      21
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "معدات الوقاية: التنفس والسمع",
+     "questions": [
+      7,
+      22
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "معدات الوقاية: اليد والقدم والملابس",
+     "questions": [
+      8,
+      23
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "الأمن السيبراني: المفاهيم الأساسية",
+     "questions": [
+      4,
+      18
+     ],
+     "marks": 2,
+     "essay": "Essay 4"
+    },
+    {
+     "title": "السلوك الآمن وكلمات السر وMFA",
+     "questions": [
+      5,
+      20
+     ],
+     "marks": 2,
+     "essay": "Essay 5 (جزئيًا)"
+    },
+    {
+     "title": "التصيّد والهندسة الاجتماعية",
+     "questions": [
+      12,
+      27
+     ],
+     "marks": 2,
+     "essay": "Essay 5"
+    },
+    {
+     "title": "حماية البيانات وتصنيفها",
+     "questions": [
+      13,
+      28
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "الحوادث السيبرانية والأمن المادي",
+     "questions": [
+      14,
+      29
+     ],
+     "marks": 2,
+     "essay": "Essay 5 (الإبلاغ)"
+    }
+   ],
+   "marks": {
+    "mcq": 30,
+    "open": 30
+   },
+   "mcq": [
+    {
+     "id": "m1-q1",
+     "n": 1,
+     "question": "A loose cable lying across a walkway is best described as a hazard because it is:",
+     "question_ar": "كابل سائب على ممر المشاة يوصف بأنه خطر لأنه:",
+     "options": {
+      "A": "The cost of a future accident",
+      "B": "A source with the potential to cause harm",
+      "C": "A safety inspection report",
+      "D": "A workplace rule"
+     },
+     "answer": "B",
+     "explanation": "الخطر (hazard) مصدر أو موقف عنده قدرة على إحداث ضرر؛ الكابل نفسه هو المصدر، مش تكلفة الحادث ولا التقرير.",
+     "section": "مفاهيم أساسية وتشريعات",
+     "marks": 1
+    },
+    {
+     "id": "m1-q2",
+     "n": 2,
+     "question": "A blue safety sign in a laboratory most likely means:",
+     "question_ar": "لافتة زرقاء في معمل تعني غالبًا:",
+     "options": {
+      "A": "Prohibition — do not do this",
+      "B": "Warning — be careful",
+      "C": "A mandatory instruction you must follow",
+      "D": "A safe condition or emergency exit"
+     },
+     "answer": "C",
+     "explanation": "الأزرق = تعليمات إلزامية (mandatory). الأحمر منع، الأصفر تحذير، الأخضر حالة آمنة/مخرج.",
+     "section": "السلامة العامة واللافتات وثقافة السلامة",
+     "marks": 1
+    },
+    {
+     "id": "m1-q3",
+     "n": 3,
+     "question": "Workers breathing in solvent fumes are exposed to which type of hazard?",
+     "question_ar": "استنشاق العمال لأبخرة المذيبات تعرّض لأي نوع من المخاطر؟",
+     "options": {
+      "A": "Chemical hazard",
+      "B": "Biological hazard",
+      "C": "Ergonomic hazard",
+      "D": "Psychological hazard"
+     },
+     "answer": "A",
+     "explanation": "المذيبات والأبخرة السامة خطر كيميائي. البيولوجي فيروسات وبكتيريا، والأرغونومي وضعية/تصميم.",
+     "section": "أنواع المخاطر",
+     "marks": 1
+    },
+    {
+     "id": "m1-q4",
+     "n": 4,
+     "question": "A file that only authorized staff may open is protected mainly by which CIA principle?",
+     "question_ar": "ملف لا يفتحه إلا المصرّح لهم تحميه أساسًا أي مبدأ من مثلث CIA؟",
+     "options": {
+      "A": "Availability",
+      "B": "Integrity",
+      "C": "Authentication",
+      "D": "Confidentiality"
+     },
+     "answer": "D",
+     "explanation": "السرية (Confidentiality): المعلومة للمصرّح لهم فقط.",
+     "section": "الأمن السيبراني: المفاهيم الأساسية",
+     "marks": 1
+    },
+    {
+     "id": "m1-q5",
+     "n": 5,
+     "question": "In multi-factor authentication, a password is an example of:",
+     "question_ar": "في التحقق متعدد الخطوات، كلمة السر مثال على:",
+     "options": {
+      "A": "Something you are",
+      "B": "Something you know",
+      "C": "Something you have",
+      "D": "Something you share"
+     },
+     "answer": "B",
+     "explanation": "كلمة السر = «شيء تعرفه». «شيء أنت هو» بصمة/وجه، و«شيء تملكه» هاتف/مفتاح أمان.",
+     "section": "السلوك الآمن وكلمات السر وMFA",
+     "marks": 1
+    },
+    {
+     "id": "m1-q6",
+     "n": 6,
+     "question": "A worker wearing a Class C hard hat near live electrical parts is wrong because Class C:",
+     "question_ar": "عامل يلبس خوذة Class C قرب أجزاء كهربائية حية مخطئ لأن Class C:",
+     "options": {
+      "A": "Protects up to 20,000 volts",
+      "B": "Is only for welding",
+      "C": "Provides no electrical protection",
+      "D": "Protects only against falling objects"
+     },
+     "answer": "C",
+     "explanation": "Class C لا توفر حماية كهربائية. Class E هي المصممة لحماية كهربائية حتى 20,000 فولت.",
+     "section": "معدات الوقاية: الرأس والعين والوجه",
+     "marks": 1
+    },
+    {
+     "id": "m1-q7",
+     "n": 7,
+     "question": "An Air-Purifying Respirator (APR) protects the wearer by:",
+     "question_ar": "الكمامة المنقية للهواء APR تحمي لابسها عن طريق:",
+     "options": {
+      "A": "Filtering contaminants from the surrounding air",
+      "B": "Supplying air from a compressed-air cylinder",
+      "C": "Delivering air through a hose from outside",
+      "D": "Cooling the air before it is inhaled"
+     },
+     "answer": "A",
+     "explanation": "APR ترشّح الملوثات من الهواء المحيط. الأسطوانة المحمولة SCBA، والهواء الموصّل من الخارج SAR.",
+     "section": "معدات الوقاية: التنفس والسمع",
+     "marks": 1
+    },
+    {
+     "id": "m1-q8",
+     "n": 8,
+     "question": "For handling a strong acid, the correct glove type is:",
+     "question_ar": "للتعامل مع حمض قوي، نوع القفاز الصحيح هو:",
+     "options": {
+      "A": "Cut-resistant gloves",
+      "B": "Disposable gloves",
+      "C": "Thermal-resistant gloves",
+      "D": "Chemical-resistant gloves"
+     },
+     "answer": "D",
+     "explanation": "الأحماض القوية تحتاج قفازات مقاومة كيميائيًا. المقاومة للقطع للحواف الحادة، وأحادية الاستخدام للصحة والأغذية.",
+     "section": "معدات الوقاية: اليد والقدم والملابس",
+     "marks": 1
+    },
+    {
+     "id": "m1-q9",
+     "n": 9,
+     "question": "A student notices a damaged electrical socket in the lab. The correct action is to:",
+     "question_ar": "طالب لاحظ مقبسًا كهربائيًا تالفًا في المعمل. التصرف الصحيح:",
+     "options": {
+      "A": "Keep using it carefully",
+      "B": "Report it and avoid using it until it is made safe",
+      "C": "Cover it with paper and continue",
+      "D": "Repair it without authorization"
+     },
+     "answer": "B",
+     "explanation": "بلّغ عن المقبس التالف وتجنّب استخدامه حتى يُصلح؛ لا إصلاح بلا تصريح ولا تغطية بالورق.",
+     "section": "المسؤوليات والسلوك الآمن",
+     "marks": 1
+    },
+    {
+     "id": "m1-q10",
+     "n": 10,
+     "question": "In risk assessment, \"likelihood\" describes:",
+     "question_ar": "في تقييم المخاطر، كلمة Likelihood تصف:",
+     "options": {
+      "A": "How serious the injury could be",
+      "B": "The cost of the control measures",
+      "C": "The probability that the event will occur",
+      "D": "The number of workers exposed"
+     },
+     "answer": "C",
+     "explanation": "Likelihood = احتمال وقوع الحدث. خطورة الضرر لو وقع هي الشدة (severity).",
+     "section": "تحديد المخاطر وتقييمها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q11",
+     "n": 11,
+     "question": "A factory replaces a toxic cleaning chemical with a safer alternative. This control is:",
+     "question_ar": "مصنع يستبدل مادة تنظيف سامة ببديل أكثر أمانًا. هذا الضابط هو:",
+     "options": {
+      "A": "Substitution",
+      "B": "Elimination",
+      "C": "Administrative control",
+      "D": "PPE"
+     },
+     "answer": "A",
+     "explanation": "استبدال مادة خطرة ببديل أكثر أمانًا = Substitution. الإزالة تعني إزالة الخطر تمامًا.",
+     "section": "الضوابط وهرميتها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q12",
+     "n": 12,
+     "question": "A message saying \"Your account will be closed in 10 minutes — click now!\" shows which phishing warning sign?",
+     "question_ar": "رسالة تقول «سيُغلق حسابك خلال 10 دقائق — اضغط الآن!» تُظهر أي علامة تصيّد؟",
+     "options": {
+      "A": "A verified sender",
+      "B": "An expected routine update",
+      "C": "A properly secured website",
+      "D": "A strong sense of urgency"
+     },
+     "answer": "D",
+     "explanation": "الإلحاح الشديد علامة تصيّد كلاسيكية، مع المُرسل المشبوه والرابط الغريب.",
+     "section": "التصيّد والهندسة الاجتماعية",
+     "marks": 1
+    },
+    {
+     "id": "m1-q13",
+     "n": 13,
+     "question": "Unpublished research results should be treated as:",
+     "question_ar": "نتائج البحث غير المنشورة يجب التعامل معها على أنها:",
+     "options": {
+      "A": "Public information",
+      "B": "Sensitive / confidential information",
+      "C": "General information anyone may share",
+      "D": "Information with no protection needs"
+     },
+     "answer": "B",
+     "explanation": "نتائج البحث غير المنشورة معلومات حساسة/سرية، لا تُشارك كمعلومات عامة.",
+     "section": "حماية البيانات وتصنيفها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q14",
+     "n": 14,
+     "question": "Which of the following must be reported as a cybersecurity incident?",
+     "question_ar": "أي مما يلي يجب الإبلاغ عنه كحادث سيبراني؟",
+     "options": {
+      "A": "A successful data backup",
+      "B": "Routine computer maintenance",
+      "C": "An unauthorized login to a system",
+      "D": "Normal software operation"
+     },
+     "answer": "C",
+     "explanation": "تسجيل الدخول غير المصرّح حادث سيبراني يجب الإبلاغ عنه. النسخ الاحتياطي والصيانة الروتينية ليست حوادث.",
+     "section": "الحوادث السيبرانية والأمن المادي",
+     "marks": 1
+    },
+    {
+     "id": "m1-q15",
+     "n": 15,
+     "question": "Two hazards could cause the same injury, but one is far more likely to happen. The more likely one has the higher risk because risk combines:",
+     "question_ar": "خطران قد يسببان نفس الإصابة، لكن أحدهما أكثر احتمالًا بكثير. مخاطرة الأكثر احتمالًا أعلى لأن المخاطرة تجمع بين:",
+     "options": {
+      "A": "Likelihood and severity",
+      "B": "Cost and time",
+      "C": "Training and experience",
+      "D": "Temperature and humidity"
+     },
+     "answer": "A",
+     "explanation": "Risk = Likelihood × Severity؛ بنفس الشدة، الأعلى احتمالًا أعلى مخاطرة.",
+     "section": "مفاهيم أساسية وتشريعات",
+     "marks": 1
+    },
+    {
+     "id": "m1-q16",
+     "n": 16,
+     "question": "A red circle with a diagonal line on a sign communicates:",
+     "question_ar": "دائرة حمراء بخط مائل على لافتة تعني:",
+     "options": {
+      "A": "A mandatory action",
+      "B": "A safe condition",
+      "C": "A warning to be careful",
+      "D": "Prohibition or danger"
+     },
+     "answer": "D",
+     "explanation": "الأحمر = منع أو خطر (prohibition/danger).",
+     "section": "تعريفات وحوادث ولافتات",
+     "marks": 1
+    },
+    {
+     "id": "m1-q17",
+     "n": 17,
+     "question": "A hospital worker exposed to viruses and bacteria faces a:",
+     "question_ar": "عامل في مستشفى معرّض لفيروسات وبكتيريا يواجه:",
+     "options": {
+      "A": "Chemical hazard",
+      "B": "Biological hazard",
+      "C": "Physical hazard",
+      "D": "Electrical hazard"
+     },
+     "answer": "B",
+     "explanation": "الفيروسات والبكتيريا مخاطر بيولوجية.",
+     "section": "أنواع المخاطر",
+     "marks": 1
+    },
+    {
+     "id": "m1-q18",
+     "n": 18,
+     "question": "Which item does NOT belong to the CIA Triad?",
+     "question_ar": "أي عنصر لا ينتمي إلى مثلث CIA؟",
+     "options": {
+      "A": "Confidentiality",
+      "B": "Integrity",
+      "C": "Authentication",
+      "D": "Availability"
+     },
+     "answer": "C",
+     "explanation": "CIA = سرية + سلامة + إتاحة فقط. Authentication (التحقق من الهوية) ليست من الثلاثة.",
+     "section": "الأمن السيبراني: المفاهيم الأساسية",
+     "marks": 1
+    },
+    {
+     "id": "m1-q19",
+     "n": 19,
+     "question": "Which behavior best shows a good safety culture?",
+     "question_ar": "أي سلوك يُظهر ثقافة سلامة جيدة؟",
+     "options": {
+      "A": "Reporting hazards promptly",
+      "B": "Hiding a minor accident",
+      "C": "Ignoring a warning sign \"just this once\"",
+      "D": "Removing PPE to work faster"
+     },
+     "answer": "A",
+     "explanation": "ثقافة السلامة تعني السلامة جزءًا من كل قرار وتصرف، والإبلاغ الفوري عن المخاطر دليلها العملي.",
+     "section": "السلامة العامة واللافتات وثقافة السلامة",
+     "marks": 1
+    },
+    {
+     "id": "m1-q20",
+     "n": 20,
+     "question": "You leave your workstation for a break. Before leaving you should:",
+     "question_ar": "تترك محطة عملك لاستراحة. قبل المغادرة يجب أن:",
+     "options": {
+      "A": "Leave it unlocked for your colleague",
+      "B": "Share your login details",
+      "C": "Disable the security software",
+      "D": "Lock the screen"
+     },
+     "answer": "D",
+     "explanation": "اقفل الشاشة عند ترك محطة العمل؛ لا مشاركة لبيانات الدخول ولا تعطيل لبرامج الحماية.",
+     "section": "السلوك الآمن وكلمات السر وMFA",
+     "marks": 1
+    },
+    {
+     "id": "m1-q21",
+     "n": 21,
+     "question": "A worker wears only a face shield while grinding, with no eye protection underneath. This is insufficient mainly because a face shield:",
+     "question_ar": "عامل يلبس واقي وجه فقط أثناء الجلخ دون حماية عين تحته. هذا غير كافٍ أساسًا لأن واقي الوجه:",
+     "options": {
+      "A": "Is too heavy to wear",
+      "B": "Does not provide a tight seal around the eyes",
+      "C": "Is made of polycarbonate",
+      "D": "Is used only in laboratories"
+     },
+     "answer": "B",
+     "explanation": "واقي الوجه حماية ثانوية لأنه غير محكم حول العينين، فلا يغني عن حماية العين الأساسية.",
+     "section": "معدات الوقاية: الرأس والعين والوجه",
+     "marks": 1
+    },
+    {
+     "id": "m1-q22",
+     "n": 22,
+     "question": "Hearing protection becomes required when noise levels exceed:",
+     "question_ar": "تصبح حماية السمع إلزامية عندما تتجاوز مستويات الضوضاء:",
+     "options": {
+      "A": "65 dB",
+      "B": "75 dB",
+      "C": "85 dB",
+      "D": "95 dB"
+     },
+     "answer": "C",
+     "explanation": "حماية السمع إلزامية فوق 85 dB.",
+     "section": "معدات الوقاية: التنفس والسمع",
+     "marks": 1
+    },
+    {
+     "id": "m1-q23",
+     "n": 23,
+     "question": "A heavy box could fall on a worker's toes. The footwear feature designed for this is:",
+     "question_ar": "صندوق ثقيل قد يسقط على أصابع قدم عامل. خاصية الحذاء المصممة لهذا هي:",
+     "options": {
+      "A": "Steel toe cap — protection against impact and compression",
+      "B": "Metatarsal guard — protection of the upper foot",
+      "C": "EH sole — protection against electric shock",
+      "D": "PVC boot — chemical resistance"
+     },
+     "answer": "A",
+     "explanation": "كاب الحديد (steel toe) للصدم والضغط على الأصابع. واقي مشط القدم لأعلى القدم، وEH للصدمة الكهربائية، وPVC للمقاومة الكيميائية.",
+     "section": "معدات الوقاية: اليد والقدم والملابس",
+     "marks": 1
+    },
+    {
+     "id": "m1-q24",
+     "n": 24,
+     "question": "Which duty belongs to the employee rather than the employer?",
+     "question_ar": "أي واجب يخص الموظف لا صاحب العمل؟",
+     "options": {
+      "A": "Supplying necessary PPE free of charge",
+      "B": "Conducting risk assessments",
+      "C": "Establishing emergency procedures",
+      "D": "Reporting unsafe practices to a supervisor"
+     },
+     "answer": "D",
+     "explanation": "الإبلاغ عن الممارسات غير الآمنة للمشرف واجب الموظف. توفير PPE مجانًا وتقييم المخاطر وخطط الطوارئ واجبات صاحب العمل.",
+     "section": "المسؤوليات والسلوك الآمن",
+     "marks": 1
+    },
+    {
+     "id": "m1-q25",
+     "n": 25,
+     "question": "A hazard is rated high likelihood and high severity. The correct response is:",
+     "question_ar": "خطر قُيّم باحتمال عالٍ وشدة عالية. الاستجابة الصحيحة:",
+     "options": {
+      "A": "No action until an accident happens",
+      "B": "Immediate or urgent risk control",
+      "C": "Removing the safety signs",
+      "D": "Lowering the level of supervision"
+     },
+     "answer": "B",
+     "explanation": "احتمال عالٍ + شدة عالية = تحكم فوري أو عاجل في المخاطرة.",
+     "section": "تحديد المخاطر وتقييمها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q26",
+     "n": 26,
+     "question": "A ventilation system that captures chemical contaminants at the source is an example of:",
+     "question_ar": "نظام تهوية يلتقط الملوثات الكيميائية من مصدرها مثال على:",
+     "options": {
+      "A": "PPE",
+      "B": "Substitution",
+      "C": "Engineering control",
+      "D": "Administrative control"
+     },
+     "answer": "C",
+     "explanation": "التهوية التي تلتقط الملوثات ضابط هندسي لأنه يعدّل البيئة/المعدات. الضابط الإداري يعدّل سلوك الناس (تدوير، راحات).",
+     "section": "الضوابط وهرميتها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q27",
+     "n": 27,
+     "question": "A caller invents a convincing story about being from IT support to obtain a password. This is:",
+     "question_ar": "متصل يخترع قصة مقنعة بأنه من دعم تقنية المعلومات للحصول على كلمة سر. هذا هو:",
+     "options": {
+      "A": "Pretexting",
+      "B": "Baiting",
+      "C": "Tailgating",
+      "D": "Phishing by email"
+     },
+     "answer": "A",
+     "explanation": "Pretexting = قصة ملفّقة مقنعة للحصول على معلومة. Baiting إغراء بشيء جذاب، وTailgating دخول خلف شخص مصرّح.",
+     "section": "التصيّد والهندسة الاجتماعية",
+     "marks": 1
+    },
+    {
+     "id": "m1-q28",
+     "n": 28,
+     "question": "Sharing a confidential file with the setting \"Anyone with the link\" is risky because:",
+     "question_ar": "مشاركة ملف سري بإعداد «أي شخص لديه الرابط» خطرة لأن:",
+     "options": {
+      "A": "The file is automatically deleted",
+      "B": "Nobody will be able to open it",
+      "C": "It cannot be downloaded",
+      "D": "Confidential information may be unintentionally exposed"
+     },
+     "answer": "D",
+     "explanation": "«أي شخص لديه الرابط» قد يعرّض المعلومات السرية للكشف دون قصد؛ راجع صلاحيات المشاركة دائمًا.",
+     "section": "حماية البيانات وتصنيفها",
+     "marks": 1
+    },
+    {
+     "id": "m1-q29",
+     "n": 29,
+     "question": "A computer is involved in a cybersecurity incident. What should be done with it?",
+     "question_ar": "جهاز كمبيوتر متورط في حادث سيبراني. ماذا يُفعل به؟",
+     "options": {
+      "A": "Destroy it immediately",
+      "B": "Disconnect or isolate it if instructed by your organization",
+      "C": "Give it to another student to check",
+      "D": "Delete all its files at once"
+     },
+     "answer": "B",
+     "explanation": "افصل الجهاز أو اعزله إذا طلبت المؤسسة ذلك؛ لا تدمير ولا حذف فوري للملفات.",
+     "section": "الحوادث السيبرانية والأمن المادي",
+     "marks": 1
+    },
+    {
+     "id": "m1-q30",
+     "n": 30,
+     "question": "A box falls from a shelf and injures a worker's shoulder. Unlike a near miss, this event is an accident because:",
+     "question_ar": "صندوق سقط من رف وأصاب كتف عامل. بخلاف الواقعة التي كادت تقع، هذا الحدث حادث لأنه:",
+     "options": {
+      "A": "It was planned in advance",
+      "B": "Nobody was present",
+      "C": "It is an unplanned event that resulted in injury",
+      "D": "It was recorded in a report"
+     },
+     "answer": "C",
+     "explanation": "الحادث حدث غير مخطط نتج عنه إصابة أو تلف أو خسارة. الـnear miss نفس الحدث دون إصابة أو تلف لكن كان يمكن أن يحدث.",
+     "section": "تعريفات وحوادث ولافتات",
+     "marks": 1
+    }
+   ],
+   "open": [
+    {
+     "id": "m1-e1",
+     "n": 1,
+     "question": "Explain the difference between a hazard and a risk, giving one workplace example of each.",
+     "question_ar": "اشرح الفرق بين الخطر والمخاطرة، مع مثال واحد من مكان العمل لكل منهما.",
+     "answer_ar": "الخطر (Hazard) أي مصدر أو موقف لديه القدرة على التسبب في ضرر أو إصابة — مثال: كابل كهربائي تالف أو أرضية مبللة. المخاطرة (Risk) احتمالية حدوث الضرر فعليًا مع الأخذ في الاعتبار شدة هذا الضرر — مثال: احتمال أن يتعثر عامل بالكابل ويصاب إصابة خطيرة. الخطر يصف المصدر، والمخاطرة تقدّر احتمال الضرر وشدته معًا (Risk = Likelihood × Severity).",
+     "grading": "تعريف الخطر كمصدر ضرر محتمل (1.5) · تعريف المخاطرة بالاحتمال والشدة معًا (2) · مثال صحيح للخطر (1) · مثال صحيح للمخاطرة يوضح الاحتمال/الشدة (1.5).",
+     "marks": 6
+    },
+    {
+     "id": "m1-e2",
+     "n": 2,
+     "question": "State the Hierarchy of Controls in order from most to least effective, and explain why PPE is the last line of defense.",
+     "question_ar": "اذكر هرمية الضوابط مرتبة من الأكثر فاعلية إلى الأقل، واشرح لماذا معدات الوقاية الشخصية هي آخر خط دفاع.",
+     "answer_ar": "الترتيب من الأكثر فاعلية إلى الأقل: 1) الإزالة (Elimination) — إزالة مصدر الخطر تمامًا. 2) الاستبدال (Substitution) — بديل أكثر أمانًا. 3) الضوابط الهندسية (Engineering) — تعديل المعدات أو البيئة كالتهوية والحواجز. 4) الضوابط الإدارية (Administrative) — تعديل سلوك الناس كالتدوير والراحات والتدريب. 5) معدات الوقاية الشخصية (PPE). وPPE آخر خط دفاع لأنها لا تزيل مصدر الخطر ولا تقلل وجوده؛ تحمي لابسها فقط، وبشرط أن تكون ملائمة له، وأن تُرتدى وتُستخدم بطريقة صحيحة، وألا تتلف أو تفشل أثناء الاستخدام — أي أن فاعليتها تعتمد على سلوك الإنسان.",
+     "grading": "الترتيب الخماسي صحيحًا كاملًا (2.5) · PPE لا تزيل الخطر (1.5) · تحمي اللابس فقط (1) · شروط الملاءمة والاستخدام الصحيح وعدم الفشل/الاعتماد على السلوك (1).",
+     "marks": 6
+    },
+    {
+     "id": "m1-e3",
+     "n": 3,
+     "question": "Compare the main health-and-safety responsibilities of an employer with those of an employee.",
+     "question_ar": "قارن بين مسؤوليات صاحب العمل الرئيسية في الصحة والسلامة ومسؤوليات الموظف.",
+     "answer_ar": "صاحب العمل: توفير بيئة عمل آمنة ومعدات سليمة وآمنة، إجراء تقييم للمخاطر وتحديد مصادر الخطر، توفير المعلومات والتعليمات والتدريب والإشراف المناسب، توفير معدات الوقاية الشخصية اللازمة مجانًا، ووضع إجراءات وخطط للطوارئ. الموظف: الحرص المعقول على صحته وسلامته وسلامة الآخرين المتأثرين بتصرفاته، الالتزام بتعليمات وإجراءات السلامة والتدريب المقدم، استخدام معدات الوقاية المتاحة بطريقة صحيحة، والإبلاغ الفوري عن أي مخاطر أو أعطال أو حوادث للمشرف المسؤول. الفرق الجوهري: صاحب العمل يوفّر النظام والبيئة والوسائل، والموظف يلتزم بها ويبلّغ عما يراه.",
+     "grading": "ثلاث مسؤوليات صحيحة على الأقل لصاحب العمل (2.5) · ثلاث مسؤوليات صحيحة على الأقل للموظف (2.5) · إبراز الفرق بين التوفير/النظام والالتزام/الإبلاغ (1).",
+     "marks": 6
+    },
+    {
+     "id": "m1-e4",
+     "n": 4,
+     "question": "Explain the three principles of the CIA Triad. Why is authentication not one of them?",
+     "question_ar": "اشرح مبادئ مثلث CIA الثلاثة. ولماذا التحقق من الهوية ليس واحدًا منها؟",
+     "answer_ar": "السرية (Confidentiality): المعلومة متاحة للمصرّح لهم فقط، ومنع الكشف غير المصرّح عنها. السلامة (Integrity): المعلومة دقيقة ولا تُعدّل بشكل غير سليم. الإتاحة (Availability): المستخدمون المصرّح لهم يستطيعون الوصول إلى المعلومة والأنظمة وقت الحاجة. أما Authentication فهي التحقق من الهوية (إثبات أنك أنت)، وهي وسيلة/إجراء يدعم الحماية لكنها ليست أحد مبادئ مثلث CIA الثلاثة في المصدر.",
+     "grading": "تعريف صحيح لكل مبدأ من الثلاثة (1.5 لكل مبدأ = 4.5) · توضيح أن Authentication تحقق من الهوية وليست من الثلاثة (1.5).",
+     "marks": 6
+    },
+    {
+     "id": "m1-e5",
+     "n": 5,
+     "question": "A student receives an urgent message asking for their password through a link, and at the same time an MFA approval request they did not start. Explain the warning signs and the correct response.",
+     "question_ar": "طالب يستقبل رسالة عاجلة تطلب كلمة سره عبر رابط، وفي نفس الوقت طلب موافقة MFA لم يبدأه. اشرح علامات التحذير والتصرف الصحيح.",
+     "answer_ar": "علامات التحذير: إلحاح شديد في الرسالة، طلب كلمة السر عبر رابط (التصيّد خداع للحصول على معلومات أو دفع الضحية لفعل غير آمن، ويصل بالإيميل والرسائل النصية ومواقع التواصل)، وطلب موافقة MFA لم يبدأه الطالب. التصرف الصحيح: لا يضغط الرابط قبل فحص المُرسل والوجهة الحقيقية للرابط، ولا يرسل كلمة سره أبدًا، ويتحقق من الطلب بوسيلة اتصال مستقلة، ولا يوافق أبدًا على طلب MFA غير المتوقع، ويوقف التعامل مع المحتوى المشبوه ويبلّغ فريق IT/الأمن المختص في أسرع وقت.",
+     "grading": "ذكر الإلحاح وطلب كلمة السر/الرابط كعلامتي تصيّد (1.5) · فحص المُرسل ووجهة الرابط (1) · عدم إرسال كلمة السر والتحقق بوسيلة مستقلة (1.5) · رفض موافقة MFA غير المتوقعة (1) · إيقاف التعامل والإبلاغ لفريق IT/الأمن (1).",
+     "marks": 6
+    }
+   ]
   },
   {
    "id": "myos-2",
    "name": "نموذج ٢ — ميوس",
    "title": "امتحان متوقّع",
    "by": "myos",
-   "state": "awaiting",
-   "note": "مستني المحتوى"
+   "state": "ready",
+   "minutes": null,
+   "intro": [
+    "**تنبيه مهم:** ده نموذج تدريبي متوقّع مستقل عن نموذج ١، مبني فقط على الملفين الأصليين المرفقين في المهمة (بنك أسئلة الاختيار + ملف الأسئلة المقالية)، وملف المذاكرة اتستخدم لخريطة الموضوعات بس. التوقّع تحليل لما قد يُختبر، ومش معرفة مؤكدة بالامتحان الفعلي.",
+    "**افتراض معلن:** المصدران لا يحددان شكل الامتحان ولا توزيع درجاته ولا مدته. الشكل هنا افتراض تدريبي معقول وموازن لنموذج ١: 30 سؤال اختيار من متعدد (درجة لكل سؤال = 30) + 5 أسئلة مقالية (6 درجات لكل سؤال = 30) = **60 درجة افتراضية**. لا توجد مدة مذكورة لأنها غير موجودة في المصدرين.",
+    "الأسئلة مرتبة من الأسهل للأصعب: 1–10 تعريفات وتمييز مباشر، 11–20 تصنيف وتطبيق، 21–30 سيناريوهات وحساب وتمييز بين مفاهيم متشابهة. كل سؤال بالإنجليزية (لغة المصدر) وتحته معناه بالعربية."
+   ],
+   "topics": [
+    {
+     "title": "مفاهيم أساسية وتشريعات",
+     "questions": [
+      1,
+      16
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "أنواع المخاطر",
+     "questions": [
+      2,
+      17
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "تعريفات وحوادث ولافتات",
+     "questions": [
+      3,
+      18
+     ],
+     "marks": 2,
+     "essay": "Essay 2"
+    },
+    {
+     "title": "المسؤوليات والسلوك الآمن",
+     "questions": [
+      4,
+      19
+     ],
+     "marks": 2,
+     "essay": "Essay 1 (تطبيق)"
+    },
+    {
+     "title": "السلامة العامة واللافتات وثقافة السلامة",
+     "questions": [
+      5,
+      20
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "تحديد المخاطر وتقييمها",
+     "questions": [
+      6,
+      21
+     ],
+     "marks": 2,
+     "essay": "Essay 1"
+    },
+    {
+     "title": "الضوابط وهرميتها",
+     "questions": [
+      7,
+      22
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "معدات الوقاية: الرأس والعين والوجه",
+     "questions": [
+      8,
+      23
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "معدات الوقاية: التنفس والسمع",
+     "questions": [
+      9,
+      24
+     ],
+     "marks": 2,
+     "essay": "Essay 3"
+    },
+    {
+     "title": "معدات الوقاية: اليد والقدم والملابس",
+     "questions": [
+      10,
+      25
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "الأمن السيبراني: المفاهيم الأساسية",
+     "questions": [
+      11,
+      26
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "السلوك الآمن وكلمات السر وMFA",
+     "questions": [
+      12,
+      27
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "التصيّد والهندسة الاجتماعية",
+     "questions": [
+      13,
+      28
+     ],
+     "marks": 2,
+     "essay": "—"
+    },
+    {
+     "title": "حماية البيانات وتصنيفها",
+     "questions": [
+      14,
+      29
+     ],
+     "marks": 2,
+     "essay": "Essay 4"
+    },
+    {
+     "title": "الحوادث السيبرانية والأمن المادي",
+     "questions": [
+      15,
+      30
+     ],
+     "marks": 2,
+     "essay": "Essay 5"
+    }
+   ],
+   "marks": {
+    "mcq": 30,
+    "open": 30
+   },
+   "mcq": [
+    {
+     "id": "m2-q1",
+     "n": 1,
+     "question": "In occupational health and safety, \"health\" refers to:",
+     "question_ar": "في الصحة والسلامة المهنية، كلمة «الصحة» تشير إلى:",
+     "options": {
+      "A": "Physical, mental, and social well-being",
+      "B": "Only the absence of physical injuries",
+      "C": "Only physical fitness",
+      "D": "The ability to work long hours"
+     },
+     "answer": "A",
+     "explanation": "الصحة في OHS رفاه بدني ونفسي واجتماعي، مش مجرد غياب الإصابة.",
+     "section": "مفاهيم أساسية وتشريعات",
+     "marks": 1
+    },
+    {
+     "id": "m2-q2",
+     "n": 2,
+     "question": "Sitting with incorrect posture for long periods at a poorly designed workstation creates a/an:",
+     "question_ar": "الجلوس بوضعية خاطئة لفترات طويلة على محطة عمل سيئة التصميم يخلق:",
+     "options": {
+      "A": "Chemical hazard",
+      "B": "Biological hazard",
+      "C": "Ergonomic hazard",
+      "D": "Electrical hazard"
+     },
+     "answer": "C",
+     "explanation": "الوضعية الخاطئة وتصميم محطة العمل السيئ خطر أرغونومي.",
+     "section": "أنواع المخاطر",
+     "marks": 1
+    },
+    {
+     "id": "m2-q3",
+     "n": 3,
+     "question": "A supervisor's role in workplace health and safety includes:",
+     "question_ar": "دور المشرف في الصحة والسلامة المهنية يشمل:",
+     "options": {
+      "A": "Setting salaries",
+      "B": "Monitoring compliance and conducting inspections",
+      "C": "Approving annual leave",
+      "D": "Managing customer relations"
+     },
+     "answer": "B",
+     "explanation": "المشرف يراقب الالتزام ويجري التفتيش.",
+     "section": "تعريفات وحوادث ولافتات",
+     "marks": 1
+    },
+    {
+     "id": "m2-q4",
+     "n": 4,
+     "question": "Excessive work-related stress is classified as a:",
+     "question_ar": "الضغط النفسي الزائد المرتبط بالعمل يُصنّف على أنه:",
+     "options": {
+      "A": "Physical hazard",
+      "B": "Chemical hazard",
+      "C": "Electrical hazard",
+      "D": "Psychological hazard"
+     },
+     "answer": "D",
+     "explanation": "الضغط النفسي الزائد خطر نفسي (psychological).",
+     "section": "المسؤوليات والسلوك الآمن",
+     "marks": 1
+    },
+    {
+     "id": "m2-q5",
+     "n": 5,
+     "question": "A green safety sign most likely indicates:",
+     "question_ar": "لافتة خضراء تشير غالبًا إلى:",
+     "options": {
+      "A": "A safe condition or emergency escape information",
+      "B": "Prohibition",
+      "C": "A mandatory action",
+      "D": "A warning"
+     },
+     "answer": "A",
+     "explanation": "الأخضر = حالة آمنة أو معلومات مخرج طوارئ. الأحمر منع، الأصفر تحذير، الأزرق إلزامي.",
+     "section": "السلامة العامة واللافتات وثقافة السلامة",
+     "marks": 1
+    },
+    {
+     "id": "m2-q6",
+     "n": 6,
+     "question": "A team is about to assess a new laboratory. The first step of the risk assessment is to:",
+     "question_ar": "فريق على وشك تقييم معمل جديد. الخطوة الأولى في تقييم المخاطر هي:",
+     "options": {
+      "A": "Select PPE for everyone",
+      "B": "Purchase new equipment",
+      "C": "Identify the hazards",
+      "D": "Investigate a past accident"
+     },
+     "answer": "C",
+     "explanation": "أول خطوة في تقييم المخاطر دائمًا تحديد المخاطر (identify the hazards)، قبل اختيار PPE أو شراء معدات.",
+     "section": "تحديد المخاطر وتقييمها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q7",
+     "n": 7,
+     "question": "Which control removes the hazard completely and is therefore the most effective?",
+     "question_ar": "أي ضابط يزيل الخطر تمامًا ولذلك هو الأكثر فاعلية؟",
+     "options": {
+      "A": "PPE",
+      "B": "Administrative control",
+      "C": "Engineering control",
+      "D": "Elimination"
+     },
+     "answer": "D",
+     "explanation": "الإزالة (Elimination) تشيل الخطر نفسه، فهي الأعلى فاعلية في الهرمية وPPE الأقل.",
+     "section": "الضوابط وهرميتها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q8",
+     "n": 8,
+     "question": "A hard hat rated for electrical hazards up to 20,000 volts belongs to:",
+     "question_ar": "خوذة مصنّفة لمخاطر كهربائية حتى 20,000 فولت تنتمي إلى:",
+     "options": {
+      "A": "Class E",
+      "B": "Class C",
+      "C": "Class G",
+      "D": "Class I"
+     },
+     "answer": "A",
+     "explanation": "Class E مصممة لحماية كهربائية حتى 20,000 فولت. Class C بلا حماية كهربائية.",
+     "section": "معدات الوقاية: الرأس والعين والوجه",
+     "marks": 1
+    },
+    {
+     "id": "m2-q9",
+     "n": 9,
+     "question": "Firefighters entering a smoke-filled building typically breathe using:",
+     "question_ar": "رجال الإطفاء الداخلون مبنى مليئًا بالدخان يتنفسون عادة باستخدام:",
+     "options": {
+      "A": "Disposable dust masks",
+      "B": "N95 respirators",
+      "C": "SCBA with compressed-air cylinders",
+      "D": "Half-mask respirators"
+     },
+     "answer": "C",
+     "explanation": "رجال الإطفاء يستخدمون SCBA: هواء من أسطوانات هواء مضغوط محمولة. N95 حماية تنفس في الرعاية الصحية.",
+     "section": "معدات الوقاية: التنفس والسمع",
+     "marks": 1
+    },
+    {
+     "id": "m2-q10",
+     "n": 10,
+     "question": "Flame-Resistant Clothing (FRC) protects its wearer mainly because it:",
+     "question_ar": "الملابس المقاومة للهب FRC تحمي لابسها أساسًا لأنها:",
+     "options": {
+      "A": "Resists chemical splashes",
+      "B": "Self-extinguishes when exposed to fire",
+      "C": "Keeps the worker cool",
+      "D": "Blocks radiation"
+     },
+     "answer": "B",
+     "explanation": "FRC تطفي نفسها عند التعرض للنار، وتُستخدم في النفط والغاز واللحام. المريول الرصاصي للإشعاع.",
+     "section": "معدات الوقاية: اليد والقدم والملابس",
+     "marks": 1
+    },
+    {
+     "id": "m2-q11",
+     "n": 11,
+     "question": "Authorized users being able to access a system when they need it is which CIA principle?",
+     "question_ar": "قدرة المستخدمين المصرّح لهم على الوصول للنظام وقت الحاجة أي مبدأ من CIA؟",
+     "options": {
+      "A": "Confidentiality",
+      "B": "Integrity",
+      "C": "Authentication",
+      "D": "Availability"
+     },
+     "answer": "D",
+     "explanation": "الإتاحة (Availability): وصول المصرّح لهم للمعلومة والأنظمة وقت الحاجة.",
+     "section": "الأمن السيبراني: المفاهيم الأساسية",
+     "marks": 1
+    },
+    {
+     "id": "m2-q12",
+     "n": 12,
+     "question": "Multi-Factor Authentication (MFA) means verifying identity with:",
+     "question_ar": "التحقق متعدد الخطوات MFA يعني إثبات الهوية بـ:",
+     "options": {
+      "A": "A username only",
+      "B": "More than one form of evidence",
+      "C": "A shared password",
+      "D": "No authentication at all"
+     },
+     "answer": "B",
+     "explanation": "MFA = أكثر من دليل واحد للتحقق من الهوية: شيء تعرفه، شيء تملكه، شيء أنت هو.",
+     "section": "السلوك الآمن وكلمات السر وMFA",
+     "marks": 1
+    },
+    {
+     "id": "m2-q13",
+     "n": 13,
+     "question": "Leaving an attractive free USB drive where someone will plug it in is an example of:",
+     "question_ar": "ترك فلاشة مجانية جذابة حيث سيوصلها شخص بجهازه مثال على:",
+     "options": {
+      "A": "Tailgating",
+      "B": "Pretexting",
+      "C": "Baiting",
+      "D": "Data classification"
+     },
+     "answer": "C",
+     "explanation": "Baiting = إغراء بشيء جذاب (فلاشة مجانية) لدفع الضحية لفعل غير آمن. والفلاشة المجهولة لا تُوصل بجهاز أبدًا.",
+     "section": "التصيّد والهندسة الاجتماعية",
+     "marks": 1
+    },
+    {
+     "id": "m2-q14",
+     "n": 14,
+     "question": "The basic principle for accessing confidential information is to access:",
+     "question_ar": "المبدأ الأساسي للوصول إلى المعلومات السرية هو الوصول إلى:",
+     "options": {
+      "A": "All available information",
+      "B": "Only the information needed for your authorized task",
+      "C": "Any information a colleague requests",
+      "D": "All research data in the department"
+     },
+     "answer": "B",
+     "explanation": "مبدأ الوصول: الحد الأدنى اللازم لمهمتك المصرّح بها فقط.",
+     "section": "حماية البيانات وتصنيفها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q15",
+     "n": 15,
+     "question": "A cybersecurity incident should be reported:",
+     "question_ar": "الحادث السيبراني يجب الإبلاغ عنه:",
+     "options": {
+      "A": "At the end of the semester",
+      "B": "Only if money was lost",
+      "C": "As soon as possible, to the appropriate IT/security team",
+      "D": "Only after it becomes serious"
+     },
+     "answer": "C",
+     "explanation": "الحادث السيبراني يُبلّغ عنه في أسرع وقت ولفريق IT/الأمن المختص، مش آخر الترم ولا عند الخسارة فقط.",
+     "section": "الحوادث السيبرانية والأمن المادي",
+     "marks": 1
+    },
+    {
+     "id": "m2-q16",
+     "n": 16,
+     "question": "According to the ILO, work-related accidents and diseases kill approximately how many people each year?",
+     "question_ar": "وفقًا لمنظمة العمل الدولية ILO، حوادث وأمراض العمل تقتل سنويًا تقريبًا:",
+     "options": {
+      "A": "About 100,000 people",
+      "B": "About 1 million people",
+      "C": "About 2.78 million people",
+      "D": "About 10 million people"
+     },
+     "answer": "C",
+     "explanation": "ILO: حوالي 2.78 مليون وفاة سنويًا من حوادث وأمراض العمل.",
+     "section": "مفاهيم أساسية وتشريعات",
+     "marks": 1
+    },
+    {
+     "id": "m2-q17",
+     "n": 17,
+     "question": "During a lab inspection, which finding is an electrical hazard?",
+     "question_ar": "أثناء تفتيش معمل، أي ملاحظة تُعد خطرًا كهربائيًا؟",
+     "options": {
+      "A": "Poor sitting posture",
+      "B": "Excessive workload",
+      "C": "Loud conversation",
+      "D": "A damaged electrical cable"
+     },
+     "answer": "D",
+     "explanation": "الكابل الكهربائي التالف خطر كهربائي. الوضعية أرغونومية، وعبء العمل الزائد نفسي.",
+     "section": "أنواع المخاطر",
+     "marks": 1
+    },
+    {
+     "id": "m2-q18",
+     "n": 18,
+     "question": "Which pair of duties is expected of every employee?",
+     "question_ar": "أي زوج من الواجبات متوقّع من كل موظف؟",
+     "options": {
+      "A": "Write safety policies",
+      "B": "Follow safety procedures and report hazards",
+      "C": "Issue fines for violations",
+      "D": "Enforce regulations on others"
+     },
+     "answer": "B",
+     "explanation": "الموظف يتبع إجراءات السلامة ويبلّغ عن المخاطر؛ كتابة السياسات وفرض الغرامات ليست واجبه.",
+     "section": "تعريفات وحوادث ولافتات",
+     "marks": 1
+    },
+    {
+     "id": "m2-q19",
+     "n": 19,
+     "question": "Organizations investigate workplace incidents mainly in order to:",
+     "question_ar": "المنظمات تحقق في حوادث مكان العمل أساسًا من أجل:",
+     "options": {
+      "A": "Punish every employee involved",
+      "B": "Eliminate safety training",
+      "C": "Identify causes and prevent similar incidents from happening again",
+      "D": "Avoid reporting incidents"
+     },
+     "answer": "C",
+     "explanation": "التحقيق في الحوادث لمعرفة الأسباب ومنع تكرار حوادث مشابهة، مش للعقاب.",
+     "section": "المسؤوليات والسلوك الآمن",
+     "marks": 1
+    },
+    {
+     "id": "m2-q20",
+     "n": 20,
+     "question": "Who is responsible for workplace safety?",
+     "question_ar": "من المسؤول عن سلامة مكان العمل؟",
+     "options": {
+      "A": "Only the safety officer",
+      "B": "Only the manager",
+      "C": "Only the employees",
+      "D": "Everyone, with responsibilities appropriate to their role"
+     },
+     "answer": "D",
+     "explanation": "السلامة مسؤولية الجميع بحسب دور كل واحد، لا طرف واحد فقط.",
+     "section": "السلامة العامة واللافتات وثقافة السلامة",
+     "marks": 1
+    },
+    {
+     "id": "m2-q21",
+     "n": 21,
+     "question": "In a risk matrix, a hazard is scored Likelihood = 4 and Severity = 5. Its risk score and treatment should be:",
+     "question_ar": "في مصفوفة مخاطر، خطر درجته الاحتمال = 4 والشدة = 5. درجة مخاطره ومعالجته:",
+     "options": {
+      "A": "9 — low priority, no action",
+      "B": "20 — high score, evaluate and prioritize it for control",
+      "C": "1 — ignore it",
+      "D": "45 — record it only"
+     },
+     "answer": "B",
+     "explanation": "Risk = Likelihood × Severity = 4 × 5 = 20، درجة عالية تُقيّم وتُرتّب أولويتها للتحكم عبر مصفوفة المخاطر. (الدرجتان 4 و5 معطاتان في السؤال نفسه؛ المصدر لا يحدد سلمًا رقميًا ثابتًا.)",
+     "section": "تحديد المخاطر وتقييمها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q22",
+     "n": 22,
+     "question": "Job rotation and scheduled rest breaks are examples of:",
+     "question_ar": "تدوير العمل وفترات الراحة المجدولة أمثلة على:",
+     "options": {
+      "A": "Elimination",
+      "B": "Substitution",
+      "C": "Administrative controls",
+      "D": "PPE"
+     },
+     "answer": "C",
+     "explanation": "التدوير والراحات ضوابط إدارية لأنها تعدّل سلوك الناس وتنظيم العمل، لا المعدات.",
+     "section": "الضوابط وهرميتها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q23",
+     "n": 23,
+     "question": "A worker must work at a height above 6 feet. The essential PPE is:",
+     "question_ar": "عامل يجب أن يعمل على ارتفاع فوق 6 أقدام. معدات الوقاية الأساسية هي:",
+     "options": {
+      "A": "A harness and lanyard",
+      "B": "Safety glasses",
+      "C": "Gloves",
+      "D": "A face shield"
+     },
+     "answer": "A",
+     "explanation": "العمل فوق 6 أقدام يحتاج حزام أمان وحبل (harness and lanyard)، وحماية السقوط تُصنّف PPE.",
+     "section": "معدات الوقاية: الرأس والعين والوجه",
+     "marks": 1
+    },
+    {
+     "id": "m2-q24",
+     "n": 24,
+     "question": "An atmosphere is oxygen-deficient and highly toxic. The suitable respirator type is:",
+     "question_ar": "جو ناقص الأكسجين وشديد السمية. نوع الكمامة المناسب هو:",
+     "options": {
+      "A": "A disposable dust mask",
+      "B": "An Air-Purifying Respirator (APR)",
+      "C": "A Supplied-Air Respirator (SAR)",
+      "D": "An N95 respirator"
+     },
+     "answer": "C",
+     "explanation": "SAR (هواء موصّل من مصدر خارجي) للبيئات ناقصة الأكسجين أو شديدة السمية. APR ترشّح الهواء المحيط فقط فلا تصلح هنا.",
+     "section": "معدات الوقاية: التنفس والسمع",
+     "marks": 1
+    },
+    {
+     "id": "m2-q25",
+     "n": 25,
+     "question": "A falling tool could strike the top (instep) of a worker's foot. The protection designed for that area is:",
+     "question_ar": "أداة ساقطة قد تصيب أعلى قدم عامل (مشط القدم). الحماية المصممة لتلك المنطقة هي:",
+     "options": {
+      "A": "A steel toe cap",
+      "B": "A metatarsal guard",
+      "C": "An EH boot",
+      "D": "A PVC boot"
+     },
+     "answer": "B",
+     "explanation": "واقي مشط القدم (metatarsal guard) يحمي أعلى القدم. كاب الحديد للأصابع ضد الصدم والضغط، وEH ضد الصدمة الكهربائية، وPVC للمقاومة الكيميائية.",
+     "section": "معدات الوقاية: اليد والقدم والملابس",
+     "marks": 1
+    },
+    {
+     "id": "m2-q26",
+     "n": 26,
+     "question": "A grade record was changed without authorization, so it may no longer be accurate. The CIA principle violated is:",
+     "question_ar": "سجل درجات غُيّر دون تصريح فربما لم يعد دقيقًا. مبدأ CIA المنتهك هو:",
+     "options": {
+      "A": "Availability",
+      "B": "Confidentiality",
+      "C": "Integrity",
+      "D": "Authentication"
+     },
+     "answer": "C",
+     "explanation": "السلامة (Integrity): المعلومة دقيقة وغير معدّلة بشكل غير سليم. السرية تخص من يراها، والإتاحة تخص الوصول وقت الحاجة.",
+     "section": "الأمن السيبراني: المفاهيم الأساسية",
+     "marks": 1
+    },
+    {
+     "id": "m2-q27",
+     "n": 27,
+     "question": "Entering sensitive information while connected to public Wi-Fi is risky mainly because:",
+     "question_ar": "إدخال معلومات حساسة أثناء الاتصال بشبكة Wi-Fi عامة خطر أساسًا لأن:",
+     "options": {
+      "A": "It always blocks internet access",
+      "B": "It may expose sensitive information during transmission",
+      "C": "It automatically deletes passwords",
+      "D": "It prevents software updates"
+     },
+     "answer": "B",
+     "explanation": "Wi-Fi العام قد يكشف المعلومات الحساسة أثناء النقل.",
+     "section": "السلوك الآمن وكلمات السر وMFA",
+     "marks": 1
+    },
+    {
+     "id": "m2-q28",
+     "n": 28,
+     "question": "An unauthorized person slips through a secure door directly behind an authorized employee. This is:",
+     "question_ar": "شخص غير مصرّح ينسل عبر باب مؤمّن مباشرة خلف موظف مصرّح. هذا هو:",
+     "options": {
+      "A": "Pretexting",
+      "B": "Baiting",
+      "C": "Phishing",
+      "D": "Tailgating"
+     },
+     "answer": "D",
+     "explanation": "Tailgating = دخول غير مصرّح خلف شخص مصرّح إلى منطقة مقيدة.",
+     "section": "التصيّد والهندسة الاجتماعية",
+     "marks": 1
+    },
+    {
+     "id": "m2-q29",
+     "n": 29,
+     "question": "Which sequence correctly orders the handling of research data?",
+     "question_ar": "أي تسلسل يرتب التعامل مع بيانات البحث ترتيبًا صحيحًا؟",
+     "options": {
+      "A": "Share → Collect → Delete → Store",
+      "B": "Store → Collect → Share → Use",
+      "C": "Collect → Classify → Store → Access → Use → Share → Archive/Destroy",
+      "D": "Access → Share → Collect → Destroy"
+     },
+     "answer": "C",
+     "explanation": "دورة بيانات البحث: جمع ← تصنيف ← تخزين ← وصول ← استخدام ← مشاركة ← أرشفة/إتلاف، وضوابط الأمن في كل مرحلة.",
+     "section": "حماية البيانات وتصنيفها",
+     "marks": 1
+    },
+    {
+     "id": "m2-q30",
+     "n": 30,
+     "question": "Which is a cybersecurity risk specifically associated with AI systems?",
+     "question_ar": "أي مما يلي خطر سيبراني مرتبط تحديدًا بأنظمة الذكاء الاصطناعي؟",
+     "options": {
+      "A": "Training-data leakage",
+      "B": "Improved model performance",
+      "C": "Automatic software installation",
+      "D": "Increased screen resolution"
+     },
+     "answer": "A",
+     "explanation": "من مخاطر أنظمة AI تسريب بيانات التدريب (training-data leakage). قواعد البيانات غير الآمنة خطر مذكور لبيئات علم البيانات.",
+     "section": "الحوادث السيبرانية والأمن المادي",
+     "marks": 1
+    }
+   ],
+   "open": [
+    {
+     "id": "m2-e1",
+     "n": 1,
+     "question": "List the five basic steps of a risk assessment in order, and apply the first two steps to a computer laboratory with a damaged electrical socket.",
+     "question_ar": "اذكر خطوات تقييم المخاطر الخمس الأساسية مرتبة، وطبّق أول خطوتين على معمل كمبيوتر فيه مقبس كهربائي تالف.",
+     "answer_ar": "1) تحديد مصادر الخطر. 2) تحديد الأشخاص الذين قد يتعرضون للضرر وكيفية حدوث ذلك. 3) تقييم المخاطر وتحديد إجراءات ووسائل التحكم المناسبة. 4) تسجيل نتائج التقييم وتنفيذ الإجراءات الوقائية. 5) مراجعة تقييم المخاطر وتحديثه عند الضرورة. التطبيق: الخطوة الأولى في المعمل تحديد المقبس الكهربائي التالف كمصدر خطر كهربائي؛ والخطوة الثانية تحديد من قد يتضرر — الطلاب والعاملون الذين يستخدمون المقبس أو يقتربون منه — وكيف: بالصدمة الكهربائية عند لمسه أو استخدامه. والتصرف الفوري المرافق: الإبلاغ عنه وتجنّب استخدامه حتى يُصلح ويصبح آمنًا.",
+     "grading": "الخطوات الخمس مرتبة صحيحة (0.6 لكل خطوة = 3) · تطبيق الخطوة الأولى على المقبس كمصدر خطر (1) · تطبيق الخطوة الثانية: من يتضرر وكيف (1.5) · الإبلاغ وتجنّب الاستخدام حتى الإصلاح (0.5).",
+     "marks": 6
+    },
+    {
+     "id": "m2-e2",
+     "n": 2,
+     "question": "What is a \"near miss\"? How does it differ from an accident, and why must it be reported?",
+     "question_ar": "ما الواقعة التي كادت تقع؟ وكيف تختلف عن الحادث، ولماذا يجب الإبلاغ عنها؟",
+     "answer_ar": "الـnear miss واقعة غير مخطط لها لم ينتج عنها إصابة أو مرض أو تلف في الممتلكات، لكن كان من الممكن أن تؤدي إلى ذلك. الفرق عن الحادث أن الحادث حدث غير مخطط نتج عنه فعلًا إصابة أو تلف أو خسارة، بينما الـnear miss لم ينتج عنه ضرر. والإبلاغ عنها مهم لأنه يساعد على اكتشاف مصادر الخطر واتخاذ الإجراءات الوقائية قبل وقوع حادث فعلي، فهي إنذار مجاني بمكان الخطر.",
+     "grading": "تعريف الـnear miss كاملًا (غير مخطط + بلا إصابة/مرض/تلف + كان يمكن أن يحدث) (2.5) · الفرق عن الحادث بوقوع الضرر فعلًا (1.5) · أهمية الإبلاغ: اكتشاف الخطر وإجراءات وقائية قبل الحادث (2).",
+     "marks": 6
+    },
+    {
+     "id": "m2-e3",
+     "n": 3,
+     "question": "Compare APR, SAR, and SCBA respirators: how each supplies air and where each is used. Add two checks required before using a respirator.",
+     "question_ar": "قارن بين كمامات APR وSAR وSCBA: كيف يوفر كل منها الهواء وأين يُستخدم. وأضف فحصين لازمين قبل استخدام الكمامة.",
+     "answer_ar": "APR (كمامة منقية للهواء): ترشّح الملوثات من الهواء المحيط باللابس. SAR (كمامة بهواء موصّل): يصلها هواء من مصدر خارجي، وتُستخدم في البيئات ناقصة الأكسجين أو شديدة السمية. SCBA (جهاز تنفس مكتفٍ ذاتيًا): هواء من أسطوانات هواء مضغوط محمولة، ويستخدمه رجال الإطفاء. وقبل استخدام أي كمامة: اختبار الملاءمة (fit test) للتأكد من إحكامها على الوجه، وفحصها بحثًا عن التلف والاهتراء قبل كل استخدام وبعده؛ كما تُختار الكمامة بحسب نوع الخطر الموجود.",
+     "grading": "آلية كل جهاز ومكان استخدامه (1.25 لكل جهاز = 3.75) · اختبار الملاءمة قبل الاستخدام (0.75) · فحص التلف قبل/بعد الاستخدام (0.75) · الاختيار بحسب نوع الخطر (0.75).",
+     "marks": 6
+    },
+    {
+     "id": "m2-e4",
+     "n": 4,
+     "question": "Explain the four data-classification levels with one example of each, and state the basic principle governing access to confidential information.",
+     "question_ar": "اشرح مستويات تصنيف البيانات الأربعة مع مثال لكل مستوى، واذكر المبدأ الأساسي الحاكم للوصول إلى المعلومات السرية.",
+     "answer_ar": "Public: معلومات منشورة متاحة للعامة، كمعلومات الجامعة المنشورة. Internal: إجراءات داخلية تخص المؤسسة. Confidential: معلومات سرية كنتائج البحث (وغير المنشورة منها حساسة). Highly sensitive: الأشد حساسية وتحتاج حماية قوية، كبيانات الاعتماد الشخصية والمالية. والمبدأ الأساسي للوصول: الوصول فقط إلى المعلومات اللازمة لمهمتك المصرّح بها — الحد الأدنى اللازم — مع تخزين آمن وتقييد الوصول وعدم مشاركة المعلومات مع غير المصرّح لهم.",
+     "grading": "المستويات الأربعة بأسمائها (2) · مثال صحيح لكل مستوى (0.5 لكل مثال = 2) · مبدأ الحد الأدنى اللازم للمهمة المصرّح بها (1.5) · تخزين آمن/تقييد وصول أو عدم مشاركة غير المصرّح (0.5).",
+     "marks": 6
+    },
+    {
+     "id": "m2-e5",
+     "n": 5,
+     "question": "You notice an unauthorized login on a lab computer and suspicious content on its screen. Explain what you should do, and name two physical-security measures that protect computers and servers.",
+     "question_ar": "لاحظت تسجيل دخول غير مصرّح على جهاز معمل ومحتوى مشبوهًا على شاشته. اشرح ما يجب أن تفعله، واذكر إجراءين للأمن المادي يحميان أجهزة الكمبيوتر والسيرفرات.",
+     "answer_ar": "تسجيل الدخول غير المصرّح حادث سيبراني يجب الإبلاغ عنه. التصرف: أوقف التعامل مع المحتوى المشبوه فورًا، وبلّغ فريق IT/الأمن المختص في أسرع وقت، وافصل الجهاز أو اعزله إذا طلبت المؤسسة ذلك؛ ولا تحذف ملفاته ولا تسلّمه لطالب آخر. فالوصول غير المصرّح قد يؤدي إلى سرقة بيانات وتلف معدات وتشغيل معدات دون تصريح. ومن إجراءات الأمن المادي: تقييد الوصول إلى غرف السيرفرات، وكاميرات المراقبة؛ لأن الوصول المادي غير المصرّح قد يخترق أنظمة الكمبيوتر. (وتُتلف المستندات الورقية الحساسة بالتقطيع cross-cut عند الاقتضاء.)",
+     "grading": "إيقاف التعامل مع المحتوى المشبوه (1) · الإبلاغ الفوري لفريق IT/الأمن (1.5) · فصل/عزل الجهاز إذا طُلب وعدم حذف الملفات (1) · إجراءا أمن مادي صحيحان (1.25 لكل إجراء = 2.5).",
+     "marks": 6
+    }
+   ]
   },
   {
    "id": "instinct",
