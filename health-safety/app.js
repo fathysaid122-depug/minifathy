@@ -582,7 +582,11 @@ function viewExam(){
             :'<button class="btn pri" id="submitExam">سلّم</button><button class="btn" id="abortExam">إلغاء</button>')+
      '</div>';
   h+='<p class="vsub">'+esc(m.name||m.title)+(m.minutes?(' · '+m.minutes+' دقيقة'):'')+' · '+tm+' درجة</p>';
-  if(m.intro&&m.intro.length)h+='<div class="card" style="margin:0 0 12px"><p style="font-size:13px">'+esc(m.intro[0])+'</p>'+(m.intro[1]?('<p style="font-size:13px" class="muted">'+esc(m.intro[1])+'</p>'):'')+'</div>';
+  if(m.intro&&m.intro.length){
+    h+='<details class="card" style="margin:0 0 12px"><summary style="cursor:pointer;font-size:13.5px;font-weight:600">تنبيه النموذج والافتراض المعلن</summary>';
+    m.intro.forEach(function(x){h+='<p style="font-size:13px;margin-top:7px">'+esc(x)+'</p>';});
+    h+='</details>';
+  }
   if(st.done){
     var sc=scoreModel(m);
     h+='<div class="card"><h3>النتيجة</h3><div class="score">'+
