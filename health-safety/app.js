@@ -94,7 +94,7 @@ function viewReview(){
     h+='<div class="index">';
     Q.sections.forEach(function(s){
       if(s.id==='s24')return;
-      h+='<a href="#sec-'+s.id+'"><span>'+esc(s.title)+'</span><span class="n">'+s.count+'</span></a>';
+      h+='<a href="#sec-'+s.id+'"><span class="n">'+s.count+'</span><span class="t">'+esc(s.title)+'</span></a>';
     });
     h+='</div>';
   }
