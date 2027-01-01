@@ -1,184 +1,412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الصحة والسلامة — مراجعة</title>
-<meta name="description" content="مراجعة الصحة والسلامة: 159 سؤال اختيار من متعدد و7 أسئلة مفتوحة على 24 قسم، ونموذجا امتحان متوقّع، وقائمة مصطلحات.">
-<link rel="stylesheet" href="fonts.css?v=20270101n">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الصحة والسلامة — مراجعة وحل</title>
+<meta name="description" content="مراجعة الصحة والسلامة: 159 سؤال اختيار من متعدد و7 أسئلة مقالية، بترتيب أهمية بثلاث طبقات، وفلترة بالقسم والنوع، ووضع حل بالتصحيح والشرح.">
+<meta name="theme-color" content="#f6f4ef">
 <style>
 :root{
-  --bg:#f5f3ee; --ink:#1a1a1a; --grey:#5f646d; --rule:#e3ded2;
+  --bg:#f6f4ef; --card:#fffdf8; --ink:#17171a; --grey:#5f646d; --rule:#e4dfd4;
   --acc:#1f6b4f; --acc-soft:#eaf1ec;
-  --ar:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --t1:#a4342a; --t1-soft:#fbeceb; --t2:#a2650f; --t2-soft:#fbf1e2; --t3:#66707c; --t3-soft:#eef0f2;
+  --ok:#1d6b3f; --ok-soft:#e8f2ec; --bad:#a4342a; --bad-soft:#fbeceb;
+  --r:12px;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:var(--ar);font-size:16.5px;line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-  background-color:#f5f3ee;
-  background-image:
-    radial-gradient(circle at 50% -8%, rgba(31,107,79,.055), rgba(31,107,79,0) 55%),
-    radial-gradient(rgba(26,26,26,.055) 1px, rgba(26,26,26,0) 1px),
-    linear-gradient(180deg,#f7f5f0 0%,#f5f3ee 45%,#f1eee6 100%);
-  background-size:100% 520px, 22px 22px, 100% 100%;
-  background-repeat:no-repeat, repeat, no-repeat;
-  background-attachment:scroll, fixed, fixed}
-a{color:inherit}
-button{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:system-ui,-apple-system,"SF Arabic","Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+select,input{font:inherit;color:inherit}
 
-/* header */
-header.site{border-bottom:1px solid var(--rule);background:rgba(245,243,238,.82);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
-header.site .in{max-width:860px;margin:0 auto;padding:16px 28px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:16px;letter-spacing:-.2px}
-nav.pages{display:flex;gap:18px;font-size:15px}
-nav.pages a{color:var(--grey);text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
-nav.pages a:hover{color:var(--ink)}
-nav.pages a.on{color:var(--ink);border-bottom-color:var(--acc)}
-.search{margin-inline-start:auto}
-.search input{width:220px;height:34px;border:0;border-bottom:1px solid var(--rule);background:transparent;
-  font:inherit;font-size:14.5px;color:var(--ink);outline:none;padding:0 2px}
-.search input::placeholder{color:var(--grey)}
-.search input:focus{border-bottom-color:var(--ink)}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(246,244,239,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);padding:9px 14px 8px}
+.hrow{display:flex;align-items:center;gap:10px}
+.ttl{font-weight:700;font-size:15.5px;letter-spacing:-.2px}
+.ttl span{color:var(--grey);font-weight:400;font-size:12.5px}
+.sc{margin-inline-start:auto;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.sc b{font-weight:600}
+.sc .g{color:var(--ok)} .sc .b{color:var(--bad)}
+.pbar{height:3px;background:var(--rule);border-radius:3px;margin-top:7px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.hrow2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.seg{display:flex;background:#eae6dc;border-radius:9px;padding:2px;gap:2px}
+.seg button{padding:5px 14px;border-radius:7px;font-size:14px;color:var(--grey)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.lnk{margin-inline-start:auto;font-size:13px;color:var(--grey);text-decoration:underline;text-underline-offset:3px}
 
-/* document */
-main{max-width:860px;margin:0 auto;padding:40px 28px 120px}
-h1{font-size:34px;line-height:1.3;font-weight:700;margin:0 0 8px;letter-spacing:-.4px}
-.lede{color:var(--grey);font-size:16px;margin:0 0 30px;max-width:640px}
-h2{font-size:21px;margin:44px 0 6px;font-weight:700;letter-spacing:-.2px}
-h2 .n{font-family:var(--mono);font-size:13px;color:var(--grey);font-weight:400;margin-inline-end:8px}
-h2 .c{font-size:13px;color:var(--grey);font-weight:400;font-family:var(--mono)}
-.meta{color:var(--grey);font-size:13.5px;margin:0 0 18px}
+/* ---------- filters ---------- */
+.filters{padding:9px 14px 10px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:5px 11px;border-radius:20px;border:1px solid var(--rule);background:var(--card);
+  font-size:13.5px;color:var(--grey);white-space:nowrap}
+.chip b{font-weight:600;font-size:12px;color:var(--grey);margin-inline-start:3px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on b{color:rgba(255,255,255,.72)}
+.chip.t1.on{background:var(--t1);border-color:var(--t1)}
+.chip.t2.on{background:var(--t2);border-color:var(--t2)}
+.chip.t3.on{background:var(--t3);border-color:var(--t3)}
+.row2{display:flex;gap:6px;margin-top:7px;align-items:center}
+.row2 select{flex:1 1 0;min-width:0;padding:6px 8px;border-radius:9px;border:1px solid var(--rule);
+  background:var(--card);font-size:13.5px;color:var(--ink);appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);
+  background-position:calc(0% + 12px) 52%,calc(0% + 17px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-inline-start:26px}
+.row2 .tg{flex:0 0 auto;padding:6px 10px;border-radius:9px;border:1px solid var(--rule);background:var(--card);
+  font-size:13px;color:var(--grey);white-space:nowrap}
+.row2 .tg.on{background:var(--acc-soft);border-color:#bcd6c7;color:var(--acc);font-weight:600}
+.searchwrap{margin-top:7px}
+#search{width:100%;padding:7px 11px;border-radius:9px;border:1px solid var(--rule);background:var(--card);font-size:14px}
+#search::placeholder{color:#9a9a9a}
 
-/* section index */
-.index{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;margin:0 0 8px;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 24px;font-size:14.5px}
-.index a{color:var(--grey);text-decoration:none;display:flex;justify-content:flex-start;gap:7px;padding:2px 0;
-  min-width:0}
-.index a span.t{white-space:normal;line-height:1.5}
-.index a span.sn{font-family:var(--mono);font-size:12px;color:#8a8d93;flex:0 0 auto;min-width:16px}
-.index a:hover{color:var(--ink)}
-.index a span.c{font-family:var(--mono);font-size:12.5px;color:#8a8d93;font-weight:400;white-space:nowrap}
-.index-m{display:none}
-.index-m summary{cursor:pointer;font-size:14.5px;color:var(--grey);padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.index-m summary::-webkit-details-marker{display:none}
-.index-m[open] summary{border-bottom:0}
-.index-in{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0 10px;border-bottom:1px solid var(--rule)}
-.index-in a{color:var(--grey);text-decoration:none;display:flex;gap:8px;font-size:14.5px;padding:3px 0}
-.index-in a span.t{white-space:normal;line-height:1.5}
-.index-in a span.sn{font-family:var(--mono);font-size:12px;color:#8a8d93;flex:0 0 auto;min-width:16px}
-.index-in a span.c{font-family:var(--mono);font-size:12.5px;color:#8a8d93;font-weight:400;white-space:nowrap}
+/* ---------- main ---------- */
+main{max-width:780px;margin:0 auto;padding:14px 14px 90px}
+.note{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:14px;color:var(--grey)}
+.note summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:14.5px;list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note summary::before{content:"؟ ";color:var(--acc);font-weight:700}
+.note p{margin:9px 0 0}
+.note b{color:var(--ink);font-weight:600}
+.note .t1c{color:var(--t1);font-weight:600}
+.note .t2c{color:var(--t2);font-weight:600}
+.note .t3c{color:var(--t3);font-weight:600}
+.reset{display:inline-block;margin-top:10px;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px}
 
-/* question */
-.q{padding:18px 0;border-top:1px solid var(--rule)}
-.q:first-of-type{border-top:0}
-.qn{font-family:var(--mono);font-size:12.5px;color:var(--grey);margin:0 0 4px}
-.qn .run{color:var(--grey)}
-.qn .src{color:#8a8d93}
-.qt{font-weight:700;font-size:17px;line-height:1.6;margin:0 0 4px}
-.qt[dir=ltr]{text-align:left}
-.qar{color:var(--grey);font-size:15.5px;margin:0 0 10px}
-ol.opts{list-style:none;margin:8px 0 0;padding:0}
-ol.opts li{padding:5px 0 5px 0;color:var(--ink);font-size:16px;line-height:1.7}
-ol.opts li .l{font-family:var(--mono);font-size:13.5px;color:var(--grey);margin-inline-end:8px}
-ol.opts li .t{display:inline}
-ol.opts li .t[dir=ltr]{unicode-bidi:isolate}
-ol.opts li.ok{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-inline-start:-12px}
-ol.opts li.ok .l{color:var(--acc)}
-ol.opts li.ok .t{font-weight:600}
-.why{margin:10px 0 0;color:var(--grey);font-size:15px;line-height:1.9}
-.why b{color:var(--ink);font-weight:600}
-.flag{color:var(--grey);font-size:13px;font-style:normal}
+/* ---------- card ---------- */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:13px 14px;margin-bottom:11px}
+.chead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--grey);margin-bottom:7px}
+.num{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;font-size:13px}
+.sec{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tier{margin-inline-start:auto;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.tier.t1{background:var(--t1-soft);color:var(--t1)}
+.tier.t2{background:var(--t2-soft);color:var(--t2)}
+.tier.t3{background:var(--t3-soft);color:var(--t3)}
+.q{font-size:16.5px;font-weight:600;line-height:1.5;margin:0 0 10px;direction:ltr;text-align:left}
+.q .ar{margin-top:5px;font-size:14px;font-weight:400;color:var(--grey);direction:rtl;text-align:right}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:right;padding:8px 10px;border-radius:9px;
+  border:1px solid var(--rule);background:#fbfaf6;font-size:14.5px;line-height:1.55}
+.opt b{flex:0 0 18px;color:var(--grey);font-weight:600;font-size:13px;padding-top:1px}
+.opt span{direction:ltr;text-align:left;flex:1}
+.opt.ok{background:var(--ok-soft);border-color:#b9d9c6}
+.opt.ok b{color:var(--ok)}
+.opt .tick{color:var(--ok);font-weight:700;margin-inline-start:auto;padding-inline-start:8px}
+.opt.bad{background:var(--bad-soft);border-color:#e6c2bf}
+.opt.bad b{color:var(--bad)}
+.opt.dim{opacity:.5}
+.opt:not([disabled]):active{background:#f0ece2}
+.ex{margin:10px 0 0;font-size:14.5px;line-height:1.7;color:#2c2c30;background:#f4f1e8;border-radius:9px;padding:9px 11px}
+.ex::before{content:"ليه: ";color:var(--acc);font-weight:600}
+.why{margin:8px 0 0;font-size:12.5px;color:var(--grey);line-height:1.6}
+.why .mk{color:var(--acc);font-weight:600}
+.flag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;background:#f3eee2;color:#7a6a3f;margin-inline-start:6px}
 
-/* open questions */
-.open-q{padding:18px 0;border-top:1px solid var(--rule)}
-.open-q .qt{font-size:16.5px}
-.ans{margin:8px 0 0;font-size:15.5px;line-height:1.9}
-.ans .lbl{color:var(--grey);font-size:13px;font-family:var(--mono);margin-inline-end:6px}
-
-/* terms */
-.term{padding:14px 0;border-top:1px solid var(--rule)}
-.term:first-of-type{border-top:0}
-.term dt{font-weight:700;font-size:16.5px;margin:0}
-.term dd{margin:2px 0 0;color:var(--ink);font-size:15.5px;line-height:1.85}
-.term .ar{color:var(--grey);font-size:15px;margin-top:2px}
-.term .ref{color:#8a8d93;font-size:12.5px;font-family:var(--mono);margin-top:3px}
-
-/* exam */
-.models{border-top:1px solid var(--rule)}
-.model{padding:18px 0;border-bottom:1px solid var(--rule);display:flex;align-items:flex-start;gap:16px}
-.model .txt{flex:1;min-width:0}
-.model .nm{font-weight:700;font-size:17px;margin:0 0 2px}
-.model .sub{color:var(--grey);font-size:14.5px;margin:0}
-.model .note{color:var(--grey);font-size:13.5px;margin:6px 0 0}
-.model .res{color:var(--acc);font-size:14px;margin:6px 0 0;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:8px;
-  border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:15px;cursor:pointer;text-decoration:none;
-  white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn.ghost:hover{border-color:var(--ink)}
-.examhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 0 14px;border-bottom:1px solid var(--rule);margin-bottom:6px}
-.examhead .t{font-family:var(--mono);font-size:15px;font-weight:500}
-.examhead .prog{color:var(--grey);font-size:14px}
-.examhead .sp{flex:1}
-.score{display:flex;gap:34px;flex-wrap:wrap;margin:14px 0 8px}
-.score div b{display:block;font-family:var(--mono);font-size:28px;font-weight:500}
-.score div span{color:var(--grey);font-size:13.5px}
-.wrong{margin:8px 0 0}
-.wrong p{margin:0 0 12px;font-size:15.5px;line-height:1.85}
-.wrong .y{color:var(--grey)}
-.wrong .c{color:var(--acc);font-weight:600}
-.grade{margin:10px 0 0;display:flex;gap:8px;align-items:center;color:var(--grey);font-size:14px;flex-wrap:wrap}
-.grade button{width:34px;height:34px;border-radius:7px;border:1px solid var(--rule);background:transparent;
-  font-family:var(--mono);font-size:14px;cursor:pointer}
-.grade button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
-.empty{color:var(--grey);font-size:15.5px;padding:18px 0}
-.fab{position:fixed;inset-inline-start:20px;bottom:20px;width:40px;height:40px;border-radius:50%;background:var(--bg);
-  border:1px solid var(--rule);color:var(--grey);cursor:pointer;display:none;place-items:center;font-size:16px}
-.fab.show{display:grid}
-
-@media(max-width:700px){
-  body{font-size:16px}
-  header.site .in{padding:9px 12px;gap:8px;flex-wrap:nowrap;align-items:center}
-  .brand{font-size:12.5px;white-space:nowrap;flex:0 0 auto}
-  nav.pages{font-size:12px;gap:8px;flex:0 0 auto}
-  nav.pages a{padding-bottom:1px;border-bottom-width:2px}
-  .search{margin-inline-start:0;flex:1 1 auto;min-width:52px}
-  .search input{width:100%;height:26px;font-size:12.5px;padding:0}
-  main{padding:24px 18px 100px}
-  h1{font-size:27px}
-  .lede{font-size:15px;margin-bottom:22px}
-  h2{font-size:19px;margin-top:34px}
-  .index{display:none}
-  .index-m{display:block}
-  .qt{font-size:16px}
-  ol.opts li{font-size:15.5px}
-  .why{font-size:14.5px}
-  .model{flex-wrap:wrap}
-  .model .btn{width:100%}
-  .score{gap:22px}
-  .score div b{font-size:24px}
+/* quiz */
+.qbox{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:15px 15px 13px}
+.qmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grey);margin-bottom:10px}
+.nav{display:flex;gap:8px;margin-top:14px;align-items:center}
+.nav button{flex:1;padding:11px;border-radius:10px;background:#eae6dc;font-size:14.5px;font-weight:600;color:var(--ink)}
+.nav button:disabled{opacity:.4}
+.nav button.pri{background:var(--acc);color:#fff}
+.pos{font-size:12.5px;color:var(--grey);font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+.fb{margin-top:11px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.fb.good{background:var(--ok-soft);border:1px solid #b9d9c6}
+.fb.bad{background:var(--bad-soft);border:1px solid #e6c2bf}
+.fb .h{font-weight:700;margin-bottom:4px}
+.fb.good .h{color:var(--ok)} .fb.bad .h{color:var(--bad)}
+.reveal{width:100%;padding:11px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;margin-top:4px}
+.ans{margin-top:11px;background:#f4f1e8;border-radius:10px;padding:11px 12px;font-size:14.5px;line-height:1.75}
+.ans .en{display:block;direction:ltr;text-align:left;margin-top:8px;color:#3a3a3e;font-size:13.5px;line-height:1.6}
+.empty{text-align:center;color:var(--grey);padding:48px 20px;font-size:14.5px;line-height:1.9}
+.stars{font-size:12px;color:var(--grey);margin-top:6px}
+@media(min-width:720px){
+  .q{font-size:17.5px}
+  main{padding:20px 20px 90px}
+  header,.filters{padding-inline:20px}
 }
 </style>
 </head>
 <body>
-
-<header class="site">
-  <div class="in">
-    <div class="brand">الصحة والسلامة</div>
-    <nav class="pages" id="nav">
-      <a href="#/" data-p="">المراجعة</a>
-      <a href="#/exam" data-p="exam">الاختبار</a>
-      <a href="#/terms" data-p="terms">المصطلحات</a>
-    </nav>
-    <div class="search"><input id="q" type="search" placeholder="دوّر في الأسئلة" aria-label="بحث في الأسئلة" autocomplete="off"></div>
+<header>
+  <div class="hrow">
+    <span class="ttl">الصحة والسلامة <span>· مراجعة</span></span>
+    <span class="sc" id="sc"></span>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="hrow2">
+    <div class="seg" id="seg">
+      <button data-mode="solve" class="on">حل</button>
+      <button data-mode="browse">تصفح</button>
+    </div>
+    <button class="lnk" id="aboutBtn">الترتيب إزاي؟</button>
   </div>
 </header>
 
-<main id="main" aria-live="polite"></main>
-<button class="fab" id="fab" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
+<div class="filters">
+  <div class="chips" id="tierRow"></div>
+  <div class="row2">
+    <select id="secSel" aria-label="القسم"></select>
+    <select id="typeSel" aria-label="النوع"></select>
+    <button class="tg" id="wrongBtn">أخطائي</button>
+    <button class="tg" id="confBtn">خلاف</button>
+  </div>
+  <div class="searchwrap"><input id="search" type="search" placeholder="دوّر في السؤال أو الشرح…" autocomplete="off"></div>
+</div>
 
-<script src="app.js?v=20270101n"></script>
+<main>
+  <details class="note" id="note">
+    <summary>الترتيب إزاي اتحدد؟ (مبدئي)</summary>
+    <div id="noteBody"></div>
+  </details>
+  <div id="main"></div>
+</main>
+
+<script>
+const DATA = {"meta":{"mcq":159,"open":7,"total":166,"generated":"2027-01-01","tiers":{"1":56,"3":36,"2":74},"minutes":{"1":28,"3":16,"2":34}},"sections":[{"id":"s1","title":"مفاهيم أساسية وتعريفات","count":8},{"id":"s2","title":"خلفية وتشريعات: ILO · OSHA · رانا بلازا","count":3},{"id":"s3","title":"أنواع المخاطر","count":10},{"id":"s4","title":"تحديد المخاطر وتقييمها","count":10},{"id":"s5","title":"هرمية الضوابط","count":7},{"id":"s6","title":"PPE — المبدأ والحدود","count":4},{"id":"s7","title":"PPE — حماية الرأس","count":2},{"id":"s8","title":"PPE — حماية العين والوجه","count":4},{"id":"s9","title":"PPE — حماية التنفس","count":9},{"id":"s10","title":"PPE — حماية السمع","count":3},{"id":"s11","title":"PPE — حماية اليدين","count":4},{"id":"s12","title":"PPE — حماية القدمين","count":4},{"id":"s13","title":"PPE — الملابس الواقية","count":6},{"id":"s13b","title":"PPE — السقوط والرؤية العالية","count":3},{"id":"s14","title":"المسؤوليات: صاحب العمل · الموظف · المشرف · الطالب","count":4},{"id":"s15","title":"الحوادث والإبلاغ والطوارئ","count":5},{"id":"s16","title":"اللافتات وألوان السلامة","count":5},{"id":"s17","title":"ثقافة السلامة والتدريب","count":3},{"id":"s18","title":"الأمن السيبراني — مفاهيم و CIA Triad","count":10},{"id":"s19","title":"السلوك الآمن وكلمات المرور و MFA","count":12},{"id":"s20","title":"التصيّد والهندسة الاجتماعية","count":10},{"id":"s21","title":"حماية البيانات وتصنيفها","count":11},{"id":"s22","title":"السحابة والوسائط القابلة للإزالة","count":8},{"id":"s23","title":"الحوادث السيبرانية والأمن المادي والاستجابة","count":14},{"id":"s24","title":"أسئلة مفتوحة (Word)","count":7}],"mcq":[{"n":1,"sl":null,"sec":"s1","q":"Workplace Health & Safety (WHS) is primarily about:","o":["Increasing company profits","Preventing injuries, illnesses, and accidents","Improving customer satisfaction","Reducing working hours"],"a":1,"e":"WHS هدفه منع الإصابة والمرض والحوادث، مش زيادة الأرباح ولا تقليل الساعات.","t":1,"r":"تعريف المادة كلها — بيتبني عليه س5 وس6، وبيتكرر في س24","m":"agree","mm":0.5},{"n":2,"sl":null,"sec":"s2","q":"The Rana Plaza factory collapse (2013) highlighted:","o":["Overproduction issues","Neglect of workplace safety standards","Global trade competition","Lack of worker training"],"a":1,"e":"انهيار مصنع رانا بلازا ٢٠١٣ كشف إهمال معايير السلامة في مكان العمل.","t":3,"r":"معلومة تاريخية عن رنا بلازا — مش مفهوم بيتكرر","m":"","mm":0.5},{"n":3,"sl":null,"sec":"s2","q":"According to the ILO, how many people die annually from work-related accidents and diseases?","o":["About 100,000","About 1 million","About 2.78 million","About 10 million"],"a":2,"e":"ILO: حوالي ٢.٧٨ مليون وفاة سنويًا من حوادث وأمراض العمل.","t":3,"r":"رقم إحصائي من ILO — صعب الحفظ وقليل الفايدة · فخ: رقم لازم يتحفظ","m":"","mm":0.5},{"n":4,"sl":null,"sec":"s2","q":"OSHA is an agency in:","o":["United Kingdom","United States","Egypt","European Union"],"a":1,"e":"OSHA هي جهة السلامة المهنية في الولايات المتحدة.","t":2,"r":"OSHA جهة أمريكية — بيتسأل عنها كتعريف مؤسسي","m":"","mm":0.4},{"n":5,"sl":null,"sec":"s1","q":"What does “health” in occupational health and safety primarily refer to?","o":["Only the absence of physical injuries","Only physical fitness","Physical, mental, and social well-being","The ability to work long hours"],"a":2,"e":"الصحة في OHS = بدنية ونفسية واجتماعية، مش مجرد غياب الإصابة.","t":1,"r":"تعريف «الصحة» — نص سؤال مقالي (م1 بيسأل hazard vs risk)","m":"agree","mm":0.5},{"n":6,"sl":null,"sec":"s1","q":"What is meant by “risk” in occupational safety?","o":["The number of employees in a workplace","The combination of the likelihood of harm and its severity","The cost of safety equipment","The number of safety signs"],"a":1,"e":"الخطر (risk) = احتمال الضرر × شدته.","t":1,"r":"تعريف «الخطر» — أساس كل أسئلة تقييم المخاطر","m":"agree","mm":0.5},{"n":7,"sl":null,"sec":"s3","q":"Which of the following is an electrical hazard?","o":["Poor sitting posture","Excessive workload","Damaged electrical cable","Loud conversation"],"a":2,"e":"الكابل الكهربائي التالف خطر كهربائي.","t":2,"r":"مثال على خطر كهربائي — نوع من أنواع المخاطر","m":"deck","mm":0.4},{"n":8,"sl":null,"sec":"s3","q":"Which of the following is a physical hazard?","o":["Bullying","Noise","Viruses","Solvents"],"a":1,"e":"الضوضاء خطر فيزيائي.","t":2,"r":"مثال على خطر فيزيائي — نوع من أنواع المخاطر","m":"deck","mm":0.3},{"n":9,"sl":null,"sec":"s3","q":"Which is an example of a chemical hazard?","o":["Slips and trips","Exposure to solvents and toxic fumes","Stress from workload","Poor workstation design"],"a":1,"e":"المذيبات والأبخرة السامة خطر كيميائي.","t":1,"r":"مثال على خطر كيميائي — الفكرة راجعة في س35","m":"agree","mm":0.4},{"n":10,"sl":null,"sec":"s3","q":"Biological hazards include:","o":["Heavy lifting","Viruses and bacteria","Radiation exposure","Poor posture"],"a":1,"e":"الفيروسات والبكتيريا خطر بيولوجي.","t":2,"r":"الخطر البيولوجي — نوع رابع لازم تفرقه","m":"deck","mm":0.4},{"n":11,"sl":null,"sec":"s1","q":"What is a hazard?","o":["A source or situation with the potential to cause harm","The cost of an accident","A safety inspection report","A workplace rule"],"a":0,"e":"الخطر (hazard) = مصدر أو موقف عنده قدرة على إحداث ضرر.","t":1,"r":"تعريف «hazard» — النص التاني لسؤال م1 المقالي","m":"agree","mm":0.4},{"n":12,"sl":null,"sec":"s14","q":"Employees are required to:","o":["Write safety policies","Enforce regulations on others","Follow safety procedures and report hazards","Issue fines for violations"],"a":2,"e":"الموظف بيتبع إجراءات السلامة ويبلّغ عن المخاطر.","t":1,"r":"واجبات الموظف — عليها سؤال مقالي (م7)","m":"agree","mm":0.4},{"n":13,"sl":null,"sec":"s14","q":"A supervisor’s role in WHS includes:","o":["Monitoring compliance and conducting inspections","Setting salaries","Managing customer relations","Approving annual leave"],"a":0,"e":"المشرف بيراقب الالتزام ويعمل تفتيش.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. دور المشرف — بين واجبات الموظف وصاحب العمل","m":"linux","mm":0.4},{"n":14,"sl":null,"sec":"s1","q":"An accident is generally defined as:","o":["A planned workplace activity","An unplanned event that results in injury, damage, or loss","A routine safety inspection","A training session"],"a":1,"e":"الحادث = حدث غير مخطط نتج عنه إصابة أو تلف أو خسارة.","t":1,"r":"تعريف «الحادث» — بيفرّق بين hazard و risk و accident","m":"agree","mm":0.5},{"n":15,"sl":null,"sec":"s15","q":"Why should near misses be reported?","o":["They always result in financial losses","They can help identify hazards before a serious accident occurs","They eliminate the need for safety training","They replace emergency procedures"],"a":1,"e":"الـnear miss يتبلّغ عنه عشان نلحق الخطر قبل ما يحصل حادث.","t":1,"r":"الإبلاغ عن near miss — عليها سؤال مقالي (م5)","m":"agree","mm":0.5},{"n":16,"sl":null,"sec":"s16","q":"Which color is commonly associated with prohibition or danger in safety signs?","o":["Red","Green","Blue","White"],"a":0,"e":"الأحمر = منع أو خطر.","t":2,"r":"اللون الأحمر = منع/خطر — مجموعة ألوان اللافتات","m":"deck","mm":0.4},{"n":17,"sl":null,"sec":"s14","q":"Which of the following is NOT a responsibility of employers under WHS?","o":["Provide PPE","Identify hazards","Maintain safe systems of work","Report unsafe practices to supervisors"],"a":3,"e":"الإبلاغ عن الممارسات غير الآمنة مسؤولية الموظف، مش صاحب العمل.","t":1,"r":"استثناء (NOT) في واجبات صاحب العمل — فخ اتجاهي · فخ: صيغة NOT/استثناء","m":"agree","mm":0.5},{"n":18,"sl":null,"sec":"s3","q":"Which of the following is a psychological hazard?","o":["Sharp metal edge","Excessive work-related stress","Damaged power socket","Wet laboratory floor"],"a":1,"e":"الضغط النفسي الزائد خطر نفسي.","t":2,"r":"الخطر النفسي — نوع خامس في أنواع المخاطر","m":"deck","mm":0.4},{"n":19,"sl":null,"sec":"s15","q":"Which action should be taken when a student notices a damaged electrical socket?","o":["Continue using it carefully","Cover it with paper","Report it and avoid using it until it is made safe","Repair it without authorization"],"a":2,"e":"مقبس تالف → بلّغ عنه وامتنع عن استخدامه لحد ما يتصلح.","t":1,"r":"الإبلاغ عن الخطر — الفكرة مكررة 3 مرات (س23، 28، 37)","m":"agree","mm":0.5},{"n":20,"sl":null,"sec":"s15","q":"Why should organizations investigate workplace incidents?","o":["To identify causes and prevent similar incidents from happening again","To punish every employee involved","To eliminate safety training","To avoid reporting incidents"],"a":0,"e":"التحقيق في الحوادث لمعرفة الأسباب ومنع التكرار.","t":1,"r":"التحقيق في الحوادث — الغرض منه، مش الخطوة","m":"agree","mm":0.5},{"n":21,"sl":null,"sec":"s17","q":"A “safety culture” means:","o":["Having policies on paper only","Employees ignoring safety risks","Allowing workers to decide their own rules","Integrating safety into every decision and action"],"a":3,"e":"ثقافة السلامة = السلامة جزء من كل قرار وكل تصرف.","t":2,"r":"تعريف ثقافة السلامة — بيرتبط بس28 وس30","m":"","mm":0.5},{"n":22,"sl":null,"sec":"s3","q":"Which of the following is an example of an ergonomic hazard?","o":["Incorrect sitting posture for long periods","Exposed electrical wire","Chemical spill","Malware infection"],"a":0,"e":"الجلسة الغلط لفترة طويلة خطر أرغونومي.","t":2,"r":"الخطر الإرغونومي — نفس الفكرة في س38","m":"deck","mm":0.4},{"n":23,"sl":null,"sec":"s14","q":"Which of the following is an important responsibility of students in a computer laboratory?","o":["Ignoring damaged equipment","Reporting unsafe conditions","Repairing electrical equipment without authorization","Disabling safety systems"],"a":1,"e":"الطالب في معمل الكمبيوتر مسؤوليته يبلّغ عن الأوضاع غير الآمنة.","t":3,"r":"واجب الطالب — تكرار لفكرة س19","m":"","mm":0.5},{"n":24,"sl":null,"sec":"s1","q":"Which statement best describes occupational health and safety?","o":["It deals only with physical injuries","It is concerned only with industrial factories","It involves identifying hazards, assessing risks, implementing controls, and protecting people's health and safety","It is required only after an accident occurs"],"a":2,"e":"OHS = تحديد مخاطر + تقييم + ضوابط + حماية صحة الناس.","t":3,"r":"وصف شامل للسلامة المهنية — تكرار لس1 بصيغة تانية","m":"","mm":0.6},{"n":25,"sl":null,"sec":"s16","q":"What is the purpose of safety signs?","o":["To decorate the workplace","To communicate hazards, warnings, instructions, or emergency information","To increase workplace productivity","To replace safety training completely"],"a":1,"e":"اللافتات بتنقل تحذيرات وتعليمات ومعلومات طوارئ.","t":2,"r":"غرض لافتات السلامة — بيجمع أسئلة الألوان","m":"","mm":0.5},{"n":26,"sl":null,"sec":"s1","q":"Who has responsibility for workplace safety?","o":["Only the safety officer","Only the manager","Only the employees","Everyone has responsibilities appropriate to their role"],"a":3,"e":"السلامة مسؤولية الكل بحسب دور كل واحد، مش طرف واحد.","t":1,"r":"مين المسؤول عن السلامة — الجواب «الكل»، مفهوم أساسي","m":"agree","mm":0.5},{"n":27,"sl":null,"sec":"s16","q":"Which color is commonly associated with mandatory safety instructions?","o":["Green","Blue","Yellow","Red"],"a":1,"e":"الأزرق = تعليمات إلزامية.","t":2,"r":"اللون الأزرق = إلزامي — مجموعة الألوان","m":"deck","mm":0.4},{"n":28,"sl":null,"sec":"s17","q":"Which behavior demonstrates good safety culture?","o":["Reporting hazards promptly","Ignoring warning signs","Removing protective equipment","Hiding accidents"],"a":0,"e":"الإبلاغ الفوري عن المخاطر سلوك بيعكس ثقافة سلامة سليمة.","t":3,"r":"سلوك يدل على ثقافة سلامة — تكرار لفكرة س19","m":"","mm":0.4},{"n":29,"sl":null,"sec":"s16","q":"Which color is commonly associated with warning signs?","o":["Yellow","Blue","Green","Black"],"a":0,"e":"الأصفر = تحذير.","t":2,"r":"اللون الأصفر = تحذير — مجموعة الألوان","m":"deck","mm":0.3},{"n":30,"sl":null,"sec":"s1","q":"Why is personal responsibility important in occupational safety?","o":["Safety depends only on management","Individual actions can prevent or contribute to accidents","It eliminates the need for safety procedures","It makes safety training unnecessary"],"a":1,"e":"تصرف الفرد ممكن يمنع الحادث أو يساهم فيه.","t":3,"r":"المسؤولية الشخصية — فكرة عامة مفيش عليها تكرار","m":"","mm":0.5},{"n":31,"sl":null,"sec":"s4","q":"What is the main purpose of hazard identification?","o":["To increase workplace costs","To identify potential sources of harm","To eliminate all workplace activities","To reduce the number of employees"],"a":1,"e":"تحديد المخاطر = معرفة مصادر الضرر المحتملة.","t":1,"r":"أول خطوة = تحديد المخاطر — الفكرة راجعة في س33","m":"agree","mm":0.5},{"n":32,"sl":null,"sec":"s16","q":"Green safety signs are commonly used to indicate:","o":["Prohibition","Warning","Safe conditions or emergency escape information","Mandatory actions"],"a":2,"e":"الأخضر = حالة آمنة أو معلومات مخرج الطوارئ.","t":2,"r":"اللون الأخضر = آمن/طوارئ — مجموعة الألوان","m":"deck","mm":0.4},{"n":33,"sl":null,"sec":"s4","q":"What is the first step in a typical risk assessment process?","o":["Selecting personal protective equipment","Identifying hazards","Investigating an accident","Purchasing new equipment"],"a":1,"e":"أول خطوة في تقييم المخاطر = تحديد المخاطر.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. أول خطوة في تقييم المخاطر — نفس فكرة س31","m":"linux","mm":0.5},{"n":34,"sl":null,"sec":"s17","q":"What is the primary objective of safety training?","o":["To teach workers how to ignore hazards","To develop knowledge and skills for working safely","To eliminate the need for supervision","To increase workplace noise"],"a":1,"e":"هدف التدريب على السلامة = بناء معرفة ومهارات العمل الآمن.","t":2,"r":"هدف التدريب على السلامة — مرتبط بثقافة السلامة","m":"","mm":0.5},{"n":35,"sl":null,"sec":"s3","q":"Which of the following is an example of a chemical hazard?","o":["Poor sitting posture","Exposure to cleaning solvents","Excessive computer screen time","Weak password"],"a":1,"e":"منظفات كيميائية = خطر كيميائي.","t":3,"r":"مثال كيميائي — تكرار حرفي لفكرة س9","m":"deck","mm":0.4},{"n":36,"sl":null,"sec":"s15","q":"Why should emergency exits remain unobstructed?","o":["To improve the appearance of the workplace","To allow rapid and safe evacuation during emergencies","To provide additional storage space","To reduce ventilation"],"a":1,"e":"مخارج الطوارئ لازم تفضل فاضية عشان الإخلاء السريع.","t":2,"r":"مخارج الطوارئ مفتوحة — تطبيق مباشر","m":"","mm":0.5},{"n":37,"sl":null,"sec":"s15","q":"Which of the following best demonstrates safe behavior in a technology workplace?","o":["Eating beside electronic equipment","Blocking emergency exits with equipment","Reporting hazards and following established procedures","Using damaged electrical cables"],"a":2,"e":"السلوك الآمن = تبلّغ عن المخاطر وتتبع الإجراءات.","t":3,"r":"سلوك آمن — تكرار لفكرة س19","m":"","mm":0.5},{"n":38,"sl":null,"sec":"s3","q":"Which hazard may result from poor workstation design?","o":["Ergonomic hazard","Biological hazard","Chemical hazard","Radiation hazard"],"a":0,"e":"تصميم محطة العمل السيئ ينتج خطر أرغونومي.","t":2,"r":"تصميم مكان العمل — الإرغونوميا بصيغة تانية","m":"","mm":0.4},{"n":39,"sl":null,"sec":"s4","q":"What two main factors are commonly used to determine risk?","o":["Cost and time","Likelihood and severity","Temperature and humidity","Training and experience"],"a":1,"e":"الخطر يُحدد بعاملين: الاحتمال والشدّة.","t":1,"r":"المخاطرة = الاحتمال × الشدة — بيتكرر في س40","m":"agree","mm":0.4},{"n":40,"sl":null,"sec":"s4","q":"In a simple risk assessment matrix, risk is often calculated as:","o":["Risk = Likelihood × Severity","Risk = Cost × Time","Risk = Training ÷ Employees","Risk = Equipment − Maintenance"],"a":0,"e":"Risk = Likelihood × Severity.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. حساب المخاطرة في مصفوفة — تكرار لس39 بالحساب","m":"linux","mm":0.4},{"n":41,"sl":null,"sec":"s4","q":"If a hazard has a high likelihood and high severity, it generally requires:","o":["No action","Immediate or urgent risk control","Removal of all safety signs","A lower level of supervision"],"a":1,"e":"احتمال عالي + شدة عالية = تدخل فوري أو عاجل.","t":2,"r":"احتمال عالي + شدة عالية = خطر مرتفع — تطبيق المصفوفة","m":"","mm":0.5},{"n":42,"sl":null,"sec":"s3","q":"Which of the following is an example of a cybersecurity hazard?","o":["Unpatched computer system","Properly adjusted chair","Clear emergency exit","Adequate lighting"],"a":0,"e":"نظام كمبيوتر غير محدّث = خطر سيبراني.","t":1,"r":"مثال على خطر سيبراني — الفكرة راجعة في س43 · الفكرة متكررة: نفس فكرة س43","m":"agree","mm":0.4},{"n":43,"sl":null,"sec":"s3","q":"Which of the following is an example of a cybersecurity-related workplace hazard?","o":["An unsecured computer containing sensitive information","A properly adjusted office chair","A clearly marked emergency exit","Adequate laboratory lighting"],"a":0,"e":"جهاز غير مؤمّن فيه بيانات حساسة = خطر سيبراني.","t":3,"r":"خطر سيبراني مرتبط بالعمل — تكرار لس42 · الفكرة متكررة: نفس فكرة س42","m":"","mm":0.5},{"n":44,"sl":null,"sec":"s4","q":"What is the main purpose of risk evaluation?","o":["To determine whether risks require control measures","To eliminate all workplace documentation","To increase the number of hazards","To replace safety training"],"a":0,"e":"تقييم المخاطر بيحدد إذا كانت تحتاج ضوابط ولا لأ.","t":2,"r":"غرض تقييم المخاطر — بيفرّق بين التقييم والحكم","m":"","mm":0.5},{"n":45,"sl":null,"sec":"s4","q":"What does likelihood describe in risk assessment?","o":["How serious the injury could be","The probability that an event will occur","The cost of repairing equipment","The number of workers in a laboratory"],"a":1,"e":"Likelihood = احتمال وقوع الحدث.","t":1,"r":"تعريف likelihood — نص المصفوفة","m":"agree","mm":0.5},{"n":46,"sl":null,"sec":"s6","q":"What is the main role of PPE in workplace safety?","o":["To completely eliminate hazards","To act as the first line of defense","To minimize injury or exposure when other controls fail","To replace engineering controls"],"a":2,"e":"دور PPE تقليل الإصابة أو التعرض لما الضوابط التانية تفشل.","t":1,"r":"دور PPE في التحكم — آخر خط دفاع","m":"agree","mm":0.5},{"n":47,"sl":null,"sec":"s4","q":"What does severity describe?","o":["The probability of an incident","The number of safety signs","The seriousness of the potential harm","The time required for training"],"a":2,"e":"Severity = مدى خطورة الضرر المحتمل.","t":1,"r":"تعريف severity — النص التاني للمصفوفة","m":"agree","mm":0.4},{"n":48,"sl":null,"sec":"s4","q":"Which technique involves physically inspecting a workplace to identify hazards?","o":["Workplace inspection","Password encryption","Data backup","Software installation"],"a":0,"e":"فحص مكان العمل = معاينة فعلية لتحديد المخاطر.","t":2,"r":"الفحص الميداني — تقنية لتحديد المخاطر","m":"","mm":0.4},{"n":49,"sl":null,"sec":"s4","q":"What is a risk matrix used for?","o":["Designing computer networks","Evaluating and prioritizing risks","Measuring employee attendance","Recording computer specifications"],"a":1,"e":"مصفوفة المخاطر تُستخدم لتقييم المخاطر وترتيب أولوياتها.","t":1,"r":"مصفوفة المخاطر — الأداة اللي بتجمع 39 و45 و47","m":"agree","mm":0.5},{"n":50,"sl":null,"sec":"s6","q":"Which of the following is NOT an example of PPE?","o":["Hard hat","Safety boots","Local exhaust ventilation","Gloves"],"a":2,"e":"التهوية الموضعية ضابط هندسي مش PPE (الإجابة جايّة من سطر «Answer: c)» المقطوع في أول صفحة ٦).","t":2,"r":"استثناء (NOT PPE) — فخ، وإجابته مقطوعة في المصدر · فخ: صيغة NOT/استثناء","m":"","mm":0.4},{"n":51,"sl":null,"sec":"s5","q":"Job rotation and rest breaks are examples of:","o":["Substitution","Administrative controls","Elimination","PPE"],"a":1,"e":"دوران العمل وفترات الراحة ضوابط إدارية.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. تدوير العمل = ضابط إداري — تصنيف داخل الهرمية","m":"linux","mm":0.4},{"n":52,"sl":null,"sec":"s5","q":"Replacing a toxic chemical with a safer alternative is an example of:","o":["Elimination","Substitution","Engineering control","PPE"],"a":1,"e":"استبدال مادة سامة ببديل أأمن = Substitution.","t":1,"r":"الاستبدال — مستوى في الهرمية وأعلى من PPE","m":"agree","mm":0.4},{"n":53,"sl":null,"sec":"s6","q":"Which of the following statements about PPE is TRUE?","o":["PPE eliminates hazards completely.","PPE effectiveness relies on worker behavior.","PPE is more effective than engineering controls.","PPE requires no maintenance."],"a":1,"e":"فاعلية PPE بتعتمد على التزام العامل باستخدامها صح.","t":1,"r":"حدود PPE — الفكرة راجعة في س65","m":"agree","mm":0.5},{"n":54,"sl":null,"sec":"s6","q":"Which factor does NOT affect the effectiveness of PPE?","o":["Proper fit","Consistent use","Correct selection","Type of hazard elimination"],"a":3,"e":"إزالة الخطر مش من عوامل فاعلية PPE — دي ضابط في الهرمية.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. استثناء (NOT) في عوامل فاعلية PPE — فخ اتجاهي · فخ: صيغة NOT/استثناء","m":"linux","mm":0.4},{"n":55,"sl":null,"sec":"s5","q":"Which of the following is the MOST effective level of the Hierarchy of Controls?","o":["PPE","Administrative controls","Engineering controls","Elimination"],"a":3,"e":"الإزالة (Elimination) أعلى مستوى في هرمية الضوابط.","t":1,"r":"أعلى مستوى فعالية = الإزالة — سؤال الهرمية الأساسي","m":"agree","mm":0.4},{"n":56,"sl":null,"sec":"s5","q":"Ventilation systems used to capture contaminants are an example of:","o":["PPE","Substitution","Engineering control","Administrative control"],"a":2,"e":"التهوية لسحب الملوثات = ضابط هندسي.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. التهوية = ضابط هندسي — تصنيف","m":"linux","mm":0.4},{"n":57,"sl":null,"sec":"s5","q":"Machine guarding is an example of:","o":["Administrative control","PPE","Engineering control","Substitution"],"a":-1,"e":"الإجابة مش موجودة في المصدر. التصنيف المنطقي هندسيًا هو Engineering control (C) — دي ملاحظة من التلخيص مش إجابة مذكورة.","t":2,"r":"حاجز الماكينة = ضابط هندسي — المصدر مالوش إجابة، خد المفهوم بس","m":"","mm":0.5},{"n":58,"sl":null,"sec":"s7","q":"Which class of hard hats provides no electrical protection?","o":["Class G","Class E","Class C","Class II"],"a":2,"e":"Class C خوذة موصلة للكهرباء، مفيش فيها حماية كهربائية.","t":3,"r":"فئة خوذة بدون حماية كهربائية — تفصيلة فنية · فخ: كود/فئة لازم تتحفظ","m":"deck","mm":0.4},{"n":59,"sl":null,"sec":"s13b","q":"Which PPE item is essential when working at heights above 6 feet?","o":["Safety glasses","Hard hat","Harness and lanyard","Gloves"],"a":2,"e":"العمل على ارتفاع فوق 6 أقدام يحتاج حزام أمان وحبل (harness and lanyard).","t":2,"r":"العمل على ارتفاع — الحماية من السقوط","m":"","mm":0.4},{"n":60,"sl":null,"sec":"s13b","q":"Fall protection such as harnesses and lanyards belongs to:","o":["Administrative control","PPE","Substitution","Engineering control"],"a":1,"e":"حماية السقوط (harness وlanyard) بتتصنف PPE.","t":2,"r":"الحماية من السقوط = مستوى PPE — تصنيف","m":"","mm":0.4},{"n":61,"sl":null,"sec":"s13b","q":"High-visibility clothing is mainly used to:","o":["Prevent slips and trips","Reduce exposure to chemicals","Ensure workers are easily seen by operators and vehicles","Replace substitution measures"],"a":2,"e":"الملابس الفسفورية بتخلي العامل مرئي للسائقين والمعدات.","t":2,"r":"الملابس العاكسة — الغرض منها","m":"","mm":0.5},{"n":62,"sl":null,"sec":"s7","q":"A hard hat rated to protect against electrical hazards up to 20,000 volts belongs to which class?","o":["Class G","Class E","Class C","Class I"],"a":1,"e":"Class E مصممة لحماية كهربائية لحد 20,000 فولت.","t":3,"r":"تصنيف خوذة كهربائية — تفصيلة فنية · فخ: كود/فئة لازم تتحفظ","m":"deck","mm":0.4},{"n":63,"sl":null,"sec":"s8","q":"The primary purpose of laser safety goggles is to:","o":["Enhance vision under laser light","Protect eyes from harmful laser radiation","Reflect visible light only","Allow users to see laser beams clearly"],"a":1,"e":"نظارات الليزر بتحمي العين من إشعاع الليزر.","t":3,"r":"نظارة الليزر — تفصيلة PPE","m":"","mm":0.5},{"n":64,"sl":null,"sec":"s8","q":"Why can’t ordinary sunglasses replace laser safety goggles?","o":["They are not stylish enough","They cannot block laser radiation effectively","They are heavier","They block only UV rays"],"a":1,"e":"النظارة الشمسية مش بتحجب إشعاع الليزر بفاعلية.","t":2,"r":"ليه النظارة العادية مش بديل — فكرة «حدود PPE»","m":"","mm":0.5},{"n":65,"sl":null,"sec":"s5","q":"Why is PPE considered the least effective control in the hierarchy?","o":["It is too expensive","It relies on human behavior and does not remove the hazard","It cannot be applied in most workplaces","It is illegal in most industries"],"a":1,"e":"PPE أقل فاعلية لأنها بتعتمد على سلوك الإنسان ومش بتزيل الخطر.","t":1,"r":"فريق لينكس: من العشرين اللي لازم تتحفظ حرفيًا. ليه PPE أضعف ضابط — تكرار لفكرة س53","m":"linux","mm":0.5},{"n":66,"sl":null,"sec":"s5","q":"Which of the following represents the correct order of the Hierarchy of Controls (top to bottom)?","o":["Elimination → Substitution → Engineering → Administrative → PPE","PPE → Administrative → Substitution → Elimination → Engineering","Engineering → Administrative → Substitution → Elimination → PPE","Substitution → Elimination → Administrative → PPE → Engineering"],"a":0,"e":"الترتيب: إزالة → استبدال → هندسي → إداري → PPE.","t":1,"r":"ترتيب الهرمية كامل — عليه سؤال مقالي (م2)","m":"agree","mm":0.6},{"n":67,"sl":null,"sec":"s8","q":"Why are face shields considered secondary protection?","o":["They are lightweight and easy to wear.","They do not provide a tight seal around the eyes.","They are only used in laboratories.","They are made of polycarbonate."],"a":1,"e":"واقي الوجه حماية ثانوية لأنه مش محكم حول العين.","t":3,"r":"واقي الوجه حماية ثانوية — تفصيلة","m":"","mm":0.5},{"n":68,"sl":null,"sec":"s8","q":"Welding helmets primarily protect against:","o":["Impact from falling tools","Heat and molten metal","Ultraviolet and infrared radiation","Dust particles"],"a":2,"e":"خوذة اللحام بتحمي من الأشعة فوق البنفسجية وتحت الحمراء.","t":3,"r":"خوذة اللحام — تفصيلة","m":"","mm":0.4},{"n":69,"sl":null,"sec":"s9","q":"Self-Contained Breathing Apparatus (SCBA) provides air from:","o":["The surrounding environment","Compressed air cylinders","Air lines connected to a pump","Natural ventilation systems"],"a":1,"e":"SCBA بيوفر هواء من أسطوانات هواء مضغوط.","t":3,"r":"SCBA — مصدر هواء مستقل","m":"deck","mm":0.5},{"n":70,"sl":null,"sec":"s9","q":"Respiratory protection is primarily designed to protect workers from:","o":["Falling objects","High temperatures","Inhalation of hazardous substances","Radiation exposure"],"a":2,"e":"حماية التنفس هدفها منع استنشاق المواد الخطرة.","t":2,"r":"غرض حماية التنفس — المبدأ قبل الأنواع","m":"","mm":0.4},{"n":71,"sl":null,"sec":"s9","q":"Air-Purifying Respirators (APR) work by:","o":["Supplying air from a tank","Filtering contaminants from surrounding air","Cooling the inhaled air","Compressing outside air"],"a":1,"e":"APR بيرشح الملوثات من الهواء المحيط.","t":2,"r":"APR — بينقّي الهوا مش بيوفّره","m":"deck","mm":0.4},{"n":72,"sl":null,"sec":"s9","q":"Supplied-Air Respirators (SAR) are best used:","o":["In well-ventilated areas","In oxygen-deficient or highly toxic atmospheres","For short-duration tasks only","When filters are unavailable"],"a":1,"e":"SAR للبيئات ناقصة الأكسجين أو شديدة السمية.","t":2,"r":"SAR — للبيئات اللي فيها أكسجين ناقص","m":"deck","mm":0.5},{"n":73,"sl":null,"sec":"s9","q":"Which of the following is an example of respiratory protection used in healthcare?","o":["Welding mask","N95 respirator","Full-face SCBA","Earmuff"],"a":1,"e":"N95 هي حماية التنفس المستخدمة في الرعاية الصحية.","t":3,"r":"مثال على حماية تنفس — تصنيف · فخ: رقم لازم يتحفظ","m":"","mm":0.4},{"n":74,"sl":null,"sec":"s9","q":"Firefighters typically use which type of respiratory protection?","o":["Half-mask respirators","SCBA (Self-Contained Breathing Apparatus)","Disposable dust masks","N95 respirators"],"a":1,"e":"رجال الإطفاء بيستخدموا SCBA.","t":3,"r":"رجال الإطفاء = SCBA — تطبيق","m":"","mm":0.4},{"n":75,"sl":null,"sec":"s9","q":"Before using a respirator, it must be:","o":["Sterilized with alcohol only","Painted for identification","Fit-tested for proper seal","Stored for 24 hours"],"a":2,"e":"لازم اختبار ملاءمة (fit test) للتأكد من الإحكام قبل الاستخدام.","t":2,"r":"اختبار الملاءمة قبل الاستخدام — شرط سلامة","m":"","mm":0.4},{"n":76,"sl":null,"sec":"s9","q":"One important maintenance step before and after each use of a respirator is:","o":["Inspecting for wear and tear","Repainting the mask","Cooling it in water","Using it without filters"],"a":0,"e":"فحص التلف قبل وبعد كل استخدام خطوة صيانة أساسية.","t":3,"r":"صيانة الماسك — إجراء","m":"","mm":0.5},{"n":77,"sl":null,"sec":"s9","q":"Respirators must be selected based on:","o":["The wearer’s comfort only","The type of hazard present","The color of the respirator","The price of the equipment"],"a":1,"e":"اختيار الكمامة حسب نوع الخطر الموجود.","t":2,"r":"اختيار الماسك حسب الخطر مش حسب الراحة","m":"","mm":0.4},{"n":78,"sl":null,"sec":"s10","q":"Which device covers the entire outer ear to block noise?","o":["safety goggles","Earmuffs","Hard hat","Face shields"],"a":1,"e":"Earmuffs بتغطي الأذن الخارجية كلها.","t":3,"r":"واقي الأذن المحيط — تفصيلة","m":"deck","mm":0.4},{"n":79,"sl":null,"sec":"s11","q":"Which glove type is best suited for handling sharp metal edges?","o":["Latex gloves","Cut-resistant gloves","Chemical-resistant gloves","Disposable gloves"],"a":1,"e":"الحواف المعدنية الحادة = قفازات مقاومة للقطع.","t":1,"r":"قفاز مقاوم للقطع — الفكرة راجعة في س87","m":"agree","mm":0.4},{"n":80,"sl":null,"sec":"s11","q":"Which type of gloves should be used when handling strong acids?","o":["Cut-resistant gloves","Thermal-resistant gloves","Chemical-resistant gloves","Electrical-insulating gloves"],"a":2,"e":"الأحماض القوية = قفازات مقاومة كيميائيًا.","t":2,"r":"قفاز كيماوي — نوع لمادة معينة","m":"deck","mm":0.5},{"n":81,"sl":null,"sec":"s10","q":"Hearing protection is required when noise levels exceed:","o":["65 dB","75 dB","85 dB","95 dB"],"a":2,"e":"حماية السمع إلزامية لما الضوضاء تعدّي 85 dB.","t":2,"r":"حد الضوضاء 85 dB — رقم بيتسأل · فخ: رقم لازم يتحفظ","m":"deck","mm":0.4},{"n":82,"sl":null,"sec":"s10","q":"Earplugs protect hearing by:","o":["Covering the entire ear","Being inserted into the ear canal","Blocking sound electronically","Filtering only high-frequency sounds"],"a":1,"e":"سدادات الأذن بتتحط جوه قناة الأذن.","t":3,"r":"إزاي السدادة بتعزل الصوت — تفصيلة","m":"deck","mm":0.4},{"n":83,"sl":null,"sec":"s12","q":"Steel toe caps in safety shoes protect against:","o":["Chemical exposure","Impact and compression injuries","Electrical shock","Slipping hazards"],"a":1,"e":"كاب الحديد بيحمي من الصدم والضغط.","t":2,"r":"مقدمة الحديد — أشهر حماية للقدم","m":"deck","mm":0.4},{"n":84,"sl":null,"sec":"s12","q":"Which type of footwear is used for chemical resistance?","o":["Leather boots","PVC or neoprene boots","Foundry boots","Composite toe shoes"],"a":1,"e":"PVC أو neoprene للمقاومة الكيميائية.","t":2,"r":"حذاء كيماوي — نوع متخصص","m":"","mm":0.4},{"n":85,"sl":null,"sec":"s12","q":"Metatarsal guards provide protection to the:","o":["Toes","Ankles","Upper part of the foot (instep)","Calves"],"a":2,"e":"واقي مشط القدم بيحمي أعلى القدم (instep).","t":3,"r":"واقي مشط القدم — تفصيلة","m":"deck","mm":0.4},{"n":86,"sl":null,"sec":"s12","q":"Which type of footwear is designed to reduce the risk of electric shock?","o":["Foundry boots","Electrical Hazard (EH) boots","Chemical-resistant boots","Metatarsal guards"],"a":1,"e":"أحذية EH بتقلل خطر الصدمة الكهربائية.","t":3,"r":"حذاء مضاد للكهرباء الساكنة — تفصيلة","m":"deck","mm":0.4},{"n":87,"sl":null,"sec":"s11","q":"Gloves made of Kevlar or steel mesh are typically used for:","o":["Welding","Electrical work","Protection against sharp objects","Cold storage"],"a":2,"e":"الكيفلار والشبك المعدني لحماية من الأجسام الحادة.","t":3,"r":"كفلار/شبكة حديد — تكرار لفكرة س79","m":"","mm":0.4},{"n":88,"sl":null,"sec":"s11","q":"Which of the following gloves is commonly used in healthcare and food processing?","o":["Thermal-resistant gloves","Disposable gloves","Leather gloves","Cut-resistant gloves"],"a":1,"e":"القفازات أحادية الاستخدام في الصحة والأغذية.","t":3,"r":"قفاز طبي — تطبيق","m":"deck","mm":0.5},{"n":89,"sl":null,"sec":"s13","q":"Flame-Resistant Clothing (FRC) is primarily designed to:","o":["Resist chemical splashes","Self-extinguish when exposed to fire","Keep workers cool","Provide radiation protection"],"a":1,"e":"FRC بتطفي نفسها لما تتعرض للنار.","t":1,"r":"FRC — الفكرة راجعة في س94 · الفكرة متكررة: نفس فكرة س94","m":"agree","mm":0.4},{"n":90,"sl":null,"sec":"s13","q":"Lead aprons are worn to protect against:","o":["Biological agents","Radiation","Extreme heat","Sharp objects"],"a":1,"e":"المريول الرصاصي بيحمي من الإشعاع.","t":1,"r":"مرطل الرصاص — الفكرة راجعة في س93","m":"agree","mm":0.4},{"n":91,"sl":null,"sec":"s13","q":"Which protective clothing type is commonly used in laboratories?","o":["Foundry suits","Lab coats and gowns","Chemical-resistant suits","Aluminized clothing"],"a":1,"e":"في المعامل: بالطو lab coat وجاون.","t":3,"r":"بالطو المختبر — تفصيلة","m":"","mm":0.4},{"n":92,"sl":null,"sec":"s13","q":"Chemical-resistant suits are often made of:","o":["Tyvek, PVC, or neoprene","Cotton","Leather","Kevlar"],"a":0,"e":"البدلات المقاومة للكيماويات: Tyvek أو PVC أو neoprene.","t":3,"r":"مادة البدلة الكيماوية — تفصيلة","m":"","mm":0.4},{"n":93,"sl":null,"sec":"s13","q":"Which specialized protective garment is used in radiation-prone environments?","o":["Kevlar gloves","Tyvek suits","Lead aprons","Aluminized suits"],"a":2,"e":"المريول الرصاصي للبيئات اللي فيها إشعاع.","t":3,"r":"بدلة الإشعاع — تكرار لفكرة س90","m":"","mm":0.4},{"n":94,"sl":null,"sec":"s13","q":"Flame-Resistant Clothing (FRC) is mainly used in:","o":["Food processing","Oil, gas, and welding industries","Cold storage","Laboratories"],"a":1,"e":"FRC في النفط والغاز واللحام.","t":3,"r":"استخدام FRC — تكرار لفكرة س89 · الفكرة متكررة: نفس فكرة س89","m":"","mm":0.4},{"n":95,"sl":null,"sec":"s18","q":"What does cybersecurity primarily protect?","o":["Only people and buildings","Information, computer systems, networks, and digital services","Only laboratory equipment","Only financial resources"],"a":1,"e":"الأمن السيبراني بيحمي المعلومات والأنظمة والشبكات والخدمات الرقمية.","t":1,"r":"إيه اللي بيحميه الأمن السيبراني — تعريف الباب","m":"agree","mm":0.5},{"n":96,"sl":null,"sec":"s18","q":"Which of the following is a possible consequence of a cybersecurity incident?","o":["Improved research performance","Reduced need for data protection","Exposure of personal information","Automatic software updates"],"a":2,"e":"من نتائج الحادث السيبراني كشف معلومات شخصية.","t":2,"r":"نتيجة الحادث السيبراني — مرتبط بأركان CIA","m":"","mm":0.5},{"n":97,"sl":null,"sec":"s18","q":"What is the relationship between cybersecurity and occupational safety?","o":["They are completely unrelated.","Cybersecurity replaces occupational safety.","Both contribute to protecting people, equipment, and information.","Occupational safety focuses only on computers."],"a":2,"e":"الاثنان بيساهموا في حماية الناس والمعدات والمعلومات.","t":2,"r":"العلاقة بين الأمن السيبراني والسلامة المهنية — سؤال ربط","m":"","mm":0.6},{"n":98,"sl":null,"sec":"s18","q":"What does Availability mean in the CIA Triad?","o":["Information is accessible only to managers.","Information cannot be modified.","Authorized users can access information and systems when required.","Information is always publicly available."],"a":2,"e":"Availability = وصول المستخدمين المصرّح لهم للمعلومة وقت الحاجة.","t":1,"r":"Availability — ركن في CIA","m":"agree","mm":0.5},{"n":99,"sl":null,"sec":"s18","q":"Unauthorized access to a computer system may result in:","o":["Unauthorized operation of equipment","Improved system availability","Automatic data backup","Better password protection"],"a":0,"e":"الوصول غير المصرّح بيه ممكن يشغّل معدات من غير تصريح.","t":2,"r":"نتيجة الوصول غير المصرح — تعارض مع س154 · الفكرة متكررة: نفس فكرة س154","m":"","mm":0.5},{"n":100,"sl":null,"sec":"s18","q":"Which of the following is NOT one of the CIA Triad principles?","o":["Confidentiality","Integrity","Availability","Authentication"],"a":3,"e":"CIA = سرية + سلامة + إتاحة. Authentication مش من الثلاثة.","t":1,"r":"استثناء (NOT) في CIA — فخ وبيأكد الأركان التلاتة · فخ: صيغة NOT/استثناء","m":"agree","mm":0.4},{"n":101,"sl":null,"sec":"s18","q":"Which cybersecurity problem may cause the shutdown of critical systems?","o":["Data classification","Malware","Password management","Software updates"],"a":1,"e":"البرمجيات الخبيثة ممكن توقف أنظمة حرجة.","t":2,"r":"إيقاف البنية التحتية — تطبيق Availability","m":"","mm":0.4},{"n":102,"sl":null,"sec":"s18","q":"What is the main purpose of the Confidentiality principle?","o":["Ensuring that information is accessible only to authorized persons","Ensuring that information is always available","Preventing all software updates","Increasing network speed"],"a":0,"e":"السرية = المعلومة متاحة للمصرّح لهم بس.","t":1,"r":"Confidentiality — الفكرة راجعة في س129","m":"agree","mm":0.5},{"n":103,"sl":null,"sec":"s18","q":"The Integrity principle ensures that information:","o":["Is available to everyone","Remains accurate and is not improperly modified","Is deleted regularly","Is stored only on personal computers"],"a":1,"e":"السلامة (Integrity) = المعلومة دقيقة ومش متعدلة بشكل غير سليم.","t":1,"r":"Integrity — الركن التالت في CIA","m":"agree","mm":0.5},{"n":104,"sl":null,"sec":"s18","q":"Who is responsible for cybersecurity awareness in the workplace?","o":["Only the IT department","Only managers","Every employee and student","Only external security companies"],"a":2,"e":"الوعي السيبراني مسؤولية كل موظف وطالب.","t":2,"r":"مين مسؤول عن التوعية — زي س26 في السلامة","m":"","mm":0.4},{"n":105,"sl":null,"sec":"s19","q":"Which action represents unsafe cybersecurity behavior?","o":["Locking the computer when leaving","Sharing a password with another person","Updating software","Reporting suspicious activity"],"a":1,"e":"مشاركة كلمة السر مع شخص تاني سلوك غير آمن.","t":2,"r":"سلوك سيبراني غير آمن — صيغة معكوسة","m":"","mm":0.5},{"n":106,"sl":null,"sec":"s19","q":"Which of the following is a recommended cybersecurity practice?","o":["Installing unauthorized software","Opening all email attachments","Using authorized storage services","Sharing confidential documents publicly"],"a":2,"e":"استخدام خدمات تخزين مصرّح بها ممارسة موصى بها.","t":1,"r":"ممارسة موصى بها — الفكرة راجعة في س139 · الفكرة متكررة: نفس فكرة س139","m":"agree","mm":0.5},{"n":107,"sl":null,"sec":"s19","q":"What should users do when leaving their computer workstation?","o":["Leave it unlocked.","Share their login details.","Lock the screen.","Disable security software."],"a":2,"e":"عند ترك الجهاز: اقفل الشاشة (lock the screen).","t":2,"r":"قفل الشاشة — إجراء أساسي","m":"","mm":0.4},{"n":108,"sl":null,"sec":"s19","q":"Why should operating systems and applications be updated regularly?","o":["To increase exposure to malware","To maintain security and install security updates","To remove authentication requirements","To allow unauthorized access"],"a":1,"e":"التحديثات بتحافظ على الأمان وبتثبت تصحيحات أمنية.","t":2,"r":"التحديثات — السبب مش الخطوة","m":"","mm":0.5},{"n":109,"sl":null,"sec":"s19","q":"What should users do when dealing with software from unknown websites?","o":["Download it immediately.","Disable security controls.","Avoid downloading software from unknown websites.","Share the website with colleagues."],"a":2,"e":"متحمّلش برامج من مواقع مجهولة.","t":2,"r":"برمجيات مجهولة المصدر — قاعدة عدم الثقة","m":"","mm":0.5},{"n":110,"sl":null,"sec":"s19","q":"Why can public Wi-Fi be risky?","o":["It always prevents internet access.","It may expose sensitive information during transmission.","It automatically deletes passwords.","It prevents software updates."],"a":1,"e":"شبكة Wi-Fi عامة ممكن تكشف بيانات حساسة أثناء النقل.","t":2,"r":"واي فاي عام — مخاطر الشبكة","m":"","mm":0.5},{"n":111,"sl":null,"sec":"s19","q":"Which password is considered the strongest according to the lecture?","o":["123456","The user's date of birth","A long, unique, and difficult-to-guess password","The user's telephone number"],"a":2,"e":"أقوى كلمة سر: طويلة وفريدة وصعبة التخمين.","t":1,"r":"أقوى كلمة مرور — معيار الطول والتنوع","m":"agree","mm":0.5},{"n":112,"sl":null,"sec":"s19","q":"Which of the following should be avoided when creating a password?","o":["Using a unique password","Using a long password","Using publicly available personal information","Keeping the password private"],"a":2,"e":"تتجنب المعلومات الشخصية المتاحة للعامة في كلمة السر.","t":2,"r":"اللي يتجنبه في الباسورد — مكمّل لس111","m":"","mm":0.5},{"n":113,"sl":null,"sec":"s19","q":"What is the main purpose of a password manager?","o":["To share passwords publicly","To securely store and generate unique passwords","To disable authentication","To replace all security policies"],"a":1,"e":"مدير كلمات السر بيخزن ويولّد كلمات فريدة بأمان.","t":2,"r":"مدير كلمات المرور — الحل العملي","m":"","mm":0.5},{"n":114,"sl":null,"sec":"s19","q":"What does Multi-Factor Authentication (MFA) require?","o":["Using only a username","Using more than one form of evidence to verify identity","Sharing a password with another user","Logging in without authentication"],"a":1,"e":"MFA = أكتر من دليل واحد للتحقق من الهوية.","t":1,"r":"MFA — تعريف عوامل التحقق","m":"agree","mm":0.5},{"n":115,"sl":null,"sec":"s19","q":"Which of the following is an example of \"Something you know\"?","o":["Fingerprint","Smartphone","Password","Security key"],"a":2,"e":"\"Something you know\" = كلمة السر.","t":2,"r":"something you know — تصنيف عامل","m":"deck","mm":0.4},{"n":116,"sl":null,"sec":"s19","q":"Which authentication method represents \"Something you are\"?","o":["Password","PIN","Smartphone","Facial recognition"],"a":3,"e":"\"Something you are\" = بصمة الوجه.","t":2,"r":"something you are — تصنيف عامل","m":"deck","mm":0.4},{"n":117,"sl":null,"sec":"s20","q":"What is phishing?","o":["A method of updating software","An attempt to deceive someone into providing information or performing an unsafe action","A method of protecting confidential information","A technique for creating strong passwords"],"a":1,"e":"التصيّد = محاولة خداع للحصول على معلومات أو دفع الضحية لفعل غير آمن.","t":1,"r":"تعريف التصيد — أساس باب الهندسة الاجتماعية","m":"agree","mm":0.5},{"n":118,"sl":null,"sec":"s20","q":"Which of the following is a common warning sign of phishing?","o":["A message creating a strong sense of urgency","A message from a verified source that you expected","A routine software update from an authorized system","A properly secured organizational website"],"a":0,"e":"من علامات التصيّد: إلحاح شديد في الرسالة.","t":1,"r":"علامات التصيد — الجزء العملي اللي بيتسأل","m":"agree","mm":0.5},{"n":119,"sl":null,"sec":"s20","q":"Which of the following may be used to conduct phishing attacks?","o":["Only printed documents","Only laboratory computers","Email, text messages, and social media","Only university examinations"],"a":2,"e":"التصيّد بيجي بإيميل ورسائل نصية ومواقع تواصل اجتماعي.","t":2,"r":"أدوات التصيد — البريد والروابط والمكالمات","m":"","mm":0.5},{"n":120,"sl":null,"sec":"s20","q":"What should you check before clicking an unfamiliar link?","o":["The color of the message","The sender and the actual destination of the link","The size of the computer screen","The number of emails in your inbox"],"a":1,"e":"افحص المُرسل والوجهة الحقيقية للرابط قبل الكليك.","t":2,"r":"فحص الرابط قبل الضغط — إجراء","m":"deck","mm":0.5},{"n":121,"sl":null,"sec":"s20","q":"What should you do if you receive a suspicious message requesting your password?","o":["Reply with your password.","Forward your password to the sender.","Verify the request using an independent communication method.","Click the link immediately."],"a":2,"e":"طلبات كلمة السر: تحقق بوسيلة اتصال مستقلة.","t":2,"r":"رسالة مشبوهة بتطلب بيانات — إجراء","m":"","mm":0.5},{"n":122,"sl":null,"sec":"s20","q":"What should you do if an MFA notification appears when you have not attempted to log in?","o":["Approve it immediately.","Ignore the security risk and continue working.","Never approve the unexpected request.","Share the notification with other users."],"a":2,"e":"إشعار MFA غير متوقع → متوافقش عليه أبدًا.","t":1,"r":"إشعار MFA من غير محاولة دخول — فخ عملي مهم · فخ: صيغة NOT/استثناء","m":"agree","mm":0.5},{"n":123,"sl":null,"sec":"s20","q":"What is social engineering?","o":["Manipulating people into revealing information or performing actions that compromise security","Designing computer networks","Updating operating systems","Creating password managers"],"a":0,"e":"الهندسة الاجتماعية = التلاعب بالناس عشان يفصحوا عن معلومات أو يعملوا أفعال.","t":1,"r":"تعريف الهندسة الاجتماعية — المفهوم الأم","m":"agree","mm":0.5},{"n":124,"sl":null,"sec":"s20","q":"What is pretexting?","o":["Following an authorized person into a restricted area","Offering a free USB drive","Inventing a convincing story to obtain information","Updating a computer system"],"a":2,"e":"Pretexting = قصة ملفّقة مقنعة للحصول على معلومات.","t":2,"r":"pretexting — نوع","m":"","mm":0.5},{"n":125,"sl":null,"sec":"s20","q":"What is baiting?","o":["Offering something attractive to persuade a person to perform an unsafe action","Locking a computer screen","Restricting access to confidential information","Reporting suspicious emails"],"a":0,"e":"Baiting = إغراء (زي فلاشة مجانية) يدفع الضحية لفعل غير آمن.","t":2,"r":"baiting — نوع","m":"","mm":0.5},{"n":126,"sl":null,"sec":"s20","q":"What is tailgating?","o":["Sending confidential information by email","An unauthorized person following an authorized person into a restricted area","Using a password manager","Installing software updates"],"a":1,"e":"Tailgating = شخص غير مصرّح بيدخل ورا شخص مصرّح.","t":2,"r":"tailgating — نوع","m":"","mm":0.5},{"n":127,"sl":null,"sec":"s21","q":"Which of the following is considered sensitive information?","o":["Publicly available university information","General weather information","Unpublished research results","Public advertisements"],"a":2,"e":"نتائج بحث غير منشورة = معلومات حساسة.","t":1,"r":"إيه اللي يعتبر بيانات حساسة — أساس التصنيف","m":"agree","mm":0.5},{"n":128,"sl":null,"sec":"s21","q":"What is the basic principle for accessing confidential information?","o":["Access all available information.","Access only the information needed for your authorized task.","Download all research data.","Share information with anyone who requests it."],"a":1,"e":"مبدأ الوصول: الحد الأدنى اللازم لمهمتك المصرّح بها.","t":1,"r":"أقل صلاحية — مبدأ الوصول الأساسي","m":"agree","mm":0.5},{"n":129,"sl":null,"sec":"s21","q":"What does confidentiality mean?","o":["Making all information publicly available","Preventing unauthorized disclosure of information","Allowing everyone to access research data","Duplicating information unnecessarily"],"a":1,"e":"السرية = منع الكشف غير المصرّح عن المعلومات.","t":2,"r":"معنى السرية — تكرار لفكرة س102","m":"","mm":0.5},{"n":130,"sl":null,"sec":"s21","q":"What should a student avoid when working on a research project?","o":["Storing information securely","Restricting access to research data","Uploading confidential research data to a personal cloud account without authorization","Sharing information only with authorized persons"],"a":2,"e":"تتجنب رفع بيانات بحث سرية على حساب سحابي شخصي من غير تصريح.","t":2,"r":"اللي يتجنبه الطالب في البحث — تطبيق","m":"","mm":0.6},{"n":131,"sl":null,"sec":"s21","q":"Which action is most appropriate when handling sensitive information?","o":["Collecting unnecessary personal information","Sharing documents with unauthorized persons","Storing information securely and restricting access","Photographing confidential documents without permission"],"a":2,"e":"التخزين الآمن وتقييد الوصول هو التصرف السليم.","t":2,"r":"التعامل مع بيانات حساسة — تطبيق","m":"","mm":0.6},{"n":132,"sl":null,"sec":"s21","q":"What are the main risks associated with removable storage devices?","o":["Increased screen brightness","Malware infection and data leakage","Improved network performance","Automatic data backup"],"a":1,"e":"المخاطر: إصابة ببرمجيات خبيثة وتسريب بيانات.","t":2,"r":"مخاطر الوسائط القابلة للإزالة — أساس الباب","m":"","mm":0.5},{"n":133,"sl":null,"sec":"s22","q":"What should you do if you find an unknown USB drive in a university laboratory?","o":["Plug it into your computer to identify its owner.","Copy its contents.","Do not plug it into a computer.","Share it with other students."],"a":2,"e":"فلاشة مجهولة → متوصّلهاش بجهاز خالص.","t":2,"r":"USB مجهول — أشهر سيناريو","m":"","mm":0.5},{"n":134,"sl":null,"sec":"s22","q":"Which practice is recommended when using removable storage devices?","o":["Use only authorized devices.","Use any available USB drive.","Leave USB devices unattended.","Disable security software before connecting devices."],"a":0,"e":"استخدم أجهزة تخزين مصرّح بها فقط.","t":2,"r":"ممارسة موصى بها للوسائط","m":"","mm":0.5},{"n":135,"sl":null,"sec":"s22","q":"What should be done if a USB device containing sensitive information is lost?","o":["Wait several days to see if it is found.","Report the loss immediately.","Ignore the incident.","Purchase another USB drive."],"a":1,"e":"فقدان فلاشة فيها بيانات حساسة → بلّغ فورًا.","t":2,"r":"USB فيه بيانات حساسة — إجراء","m":"","mm":0.5},{"n":136,"sl":null,"sec":"s22","q":"What is one major benefit of cloud services?","o":["Preventing all cyberattacks","Convenient storage, collaboration, and data processing","Eliminating the need for passwords","Allowing unrestricted access to all information"],"a":1,"e":"ميزة السحابة: تخزين وتعاون ومعالجة بيانات بشكل مريح.","t":3,"r":"فايدة السحابة — معلومة عامة","m":"","mm":0.5},{"n":137,"sl":null,"sec":"s22","q":"Which of the following is an example of a cloud service?","o":["Cloud database","Mechanical lathe","Welding machine","Digital multimeter"],"a":0,"e":"قاعدة بيانات سحابية = خدمة سحابية.","t":3,"r":"مثال على خدمة سحابية — تصنيف","m":"","mm":0.4},{"n":138,"sl":null,"sec":"s22","q":"What may happen if cloud services are improperly configured?","o":["Sensitive information may be exposed.","All data becomes automatically encrypted.","Unauthorized access becomes impossible.","Network security is guaranteed."],"a":0,"e":"إعداد سحابي غلط ممكن يكشف معلومات حساسة.","t":2,"r":"إعداد سحابي خاطئ — الخطر الأساسي","m":"","mm":0.5},{"n":139,"sl":null,"sec":"s22","q":"Which of the following is a recommended cloud security practice?","o":["Sharing all files publicly","Using unauthorized cloud services","Checking sharing permissions","Disabling MFA"],"a":2,"e":"راجع صلاحيات المشاركة (sharing permissions).","t":3,"r":"ممارسة سحابية آمنة — تكرار لفكرة س106 · الفكرة متكررة: نفس فكرة س106","m":"","mm":0.5},{"n":140,"sl":null,"sec":"s22","q":"What is the risk of sharing a file using \"Anyone with the link\"?","o":["The file is automatically deleted.","Confidential information may be unintentionally exposed.","The file becomes inaccessible to everyone.","The file cannot be downloaded."],"a":1,"e":"\"Anyone with the link\" ممكن يكشف معلومات بالغلط.","t":2,"r":"مشاركة «أي حد عنده الرابط» — خطر عملي","m":"","mm":0.5},{"n":141,"sl":null,"sec":"s21","q":"When should appropriate security controls be applied during research data handling?","o":["Only during data collection","Only during data sharing","At every stage of the data-handling procedure","Only after completing the research"],"a":2,"e":"الضوابط الأمنية بتتطبق في كل مرحلة من مراحل التعامل مع البيانات.","t":2,"r":"إمتى تطبّق الضوابط — دورة حياة البيانات","m":"","mm":0.5},{"n":142,"sl":null,"sec":"s21","q":"What is the recommended procedure for handling research data?","o":["Store → Collect → Share → Use","Collect → Classify → Store → Access → Use → Share → Archive/Destroy","Share → Collect → Delete → Store","Access → Share → Collect → Destroy"],"a":1,"e":"الدورة: جمع → تصنيف → تخزين → وصول → استخدام → مشاركة → أرشفة/إتلاف.","t":2,"r":"إجراء التعامل مع بيانات البحث","m":"","mm":0.5},{"n":143,"sl":null,"sec":"s21","q":"Which classification is appropriate for published university information?","o":["Highly sensitive","Confidential","Internal","Public"],"a":3,"e":"المعلومات المنشورة = Public.","t":2,"r":"تصنيف المنشور = عام","m":"deck","mm":0.4},{"n":144,"sl":null,"sec":"s21","q":"Which classification is appropriate for internal procedures?","o":["Public","Internal","Confidential","Highly sensitive"],"a":1,"e":"الإجراءات الداخلية = Internal.","t":3,"r":"الإجراءات الداخلية — تصنيف","m":"deck","mm":0.4},{"n":145,"sl":null,"sec":"s21","q":"Research results are generally classified as:","o":["Public","Internal","Confidential","Unclassified"],"a":2,"e":"نتائج البحث = Confidential (حسب المحاضرة).","t":3,"r":"تصنيف نتائج البحث — رقمه في الملف 16.","m":"deck","mm":0.4},{"n":146,"sl":null,"sec":"s23","q":"Which type of information requires strong protection?","o":["Published university information","General announcements","Internal procedures","Personal and financial credentials"],"a":3,"e":"البيانات الشخصية والمالية تحتاج حماية قوية.","t":2,"r":"إيه اللي يحتاج حماية قوية — تصنيف","m":"","mm":0.5},{"n":147,"sl":null,"sec":"s23","q":"When should a cybersecurity incident be reported?","o":["As soon as possible","At the end of the semester","Only if financial losses occur","Only after the problem becomes serious"],"a":0,"e":"الحادث السيبراني يتبلّغ عنه في أسرع وقت.","t":1,"r":"إمتى تبلّغ عن حادث — الإبلاغ أساس الاستجابة","m":"agree","mm":0.5},{"n":148,"sl":null,"sec":"s23","q":"Which of the following is a physical security measure for server rooms?","o":["Public access","Unlocked equipment cabinets","Restricted access","Shared passwords"],"a":2,"e":"غرف السيرفرات = وصول مقيّد.","t":2,"r":"إجراء أمن مادي — مثال","m":"","mm":0.4},{"n":149,"sl":null,"sec":"s23","q":"Which of the following is an example of a cybersecurity incident that should be reported?","o":["Normal software operation","Unauthorized login","Successful data backup","Routine computer maintenance"],"a":1,"e":"تسجيل دخول غير مصرّح = حادث لازم يتبلّغ عنه.","t":2,"r":"مثال على حادث سيبراني — تعريف الحادث","m":"","mm":0.5},{"n":150,"sl":null,"sec":"s23","q":"Why is physical security important for computers and servers?","o":["Physical access by unauthorized persons can compromise computer systems.","It eliminates the need for authentication.","It prevents all software errors.","It increases internet speed."],"a":0,"e":"الوصول المادي غير المصرّح ممكن يخترق الأنظمة.","t":2,"r":"ليه الأمن المادي مهم — الربط","m":"","mm":0.5},{"n":151,"sl":null,"sec":"s23","q":"What should you do when you encounter suspicious content?","o":["Continue interacting with it.","Forward it to everyone.","Stop interacting with it.","Download all attachments."],"a":2,"e":"محتوى مشبوه → وقف التعامل معاه.","t":2,"r":"محتوى مشبوه — إجراء","m":"","mm":0.4},{"n":152,"sl":null,"sec":"s23","q":"Which of the following is a physical security measure?","o":["Security cameras","Weak passwords","Public cloud sharing","Unknown USB devices"],"a":0,"e":"كاميرات المراقبة إجراء أمن مادي.","t":3,"r":"إجراء أمن مادي تاني — تكرار لفكرة 148","m":"","mm":0.4},{"n":153,"sl":null,"sec":"s23","q":"What should you do with a device involved in a cybersecurity incident?","o":["Immediately destroy it.","Disconnect or isolate it if instructed by your organization.","Give it to another student.","Delete all available files."],"a":1,"e":"الجهاز المتورط في حادث: افصله أو اعزله لو المؤسسة طلبت كده.","t":2,"r":"الجهاز بعد الحادث — إجراء (متلمسوش)","m":"deck","mm":0.5},{"n":154,"sl":null,"sec":"s23","q":"Unauthorized access to computer systems may result in:","o":["Data theft and equipment damage","Improved confidentiality","Better data protection","Reduced security risks"],"a":0,"e":"الوصول غير المصرّح ممكن يسبب سرقة بيانات وتلف معدات.","t":2,"r":"نتيجة الوصول غير المصرح — تعارض مع س99 · الفكرة متكررة: نفس فكرة س99","m":"","mm":0.5},{"n":155,"sl":null,"sec":"s23","q":"Who should receive reports of cybersecurity incidents?","o":["Any person outside the organization","The appropriate IT/security team","Social media users","Unauthorized visitors"],"a":1,"e":"تقارير الحوادث تروح لفريق IT/الأمن المختص.","t":2,"r":"مين يستقبل البلاغ — إجراء","m":"deck","mm":0.5},{"n":156,"sl":null,"sec":"s23","q":"Which of the following is an example of human error in cybersecurity?","o":["Sending an email to the wrong recipient","Using strong authentication","Reporting a suspicious email","Locking a computer"],"a":0,"e":"إرسال إيميل لمستلم غلط = خطأ بشري.","t":1,"r":"الخطأ البشري — أشهر سبب للحوادث","m":"agree","mm":0.5},{"n":157,"sl":null,"sec":"s23","q":"Which of the following is a cybersecurity risk associated with AI systems?","o":["Training-data leakage","Improved model performance","Automatic software installation","Increased screen resolution"],"a":0,"e":"من مخاطر أنظمة AI: تسريب بيانات التدريب.","t":3,"r":"مخاطر AI — سؤالين بس في الملف","m":"","mm":0.5},{"n":158,"sl":null,"sec":"s23","q":"Which of the following is a cybersecurity risk in Data Science environments?","o":["Insecure databases","Proper data classification","Strong access control","Authorized data sharing"],"a":0,"e":"في بيئات علم البيانات: قواعد بيانات غير آمنة.","t":3,"r":"مخاطر علوم البيانات — سؤالين في الملف","m":"","mm":0.5},{"n":159,"sl":null,"sec":"s23","q":"What is a recommended method for disposing of sensitive paper documents?","o":["Throwing them into ordinary waste","Leaving them on a desk","Cross-cut shredding where appropriate","Sharing them with other users"],"a":2,"e":"إتلاف الورق الحساس = تقطيع cross-cut shredding.","t":2,"r":"التخلص من المستندات — التقطيع","m":"","mm":0.5}],"open":[{"n":"م1","ord":1,"sec":"s24","q":"What is the difference between a hazard and a risk?","ar":"الخطر (Hazard): أي مصدر أو موقف لديه القدرة على التسبب في ضرر أو إصابة. المخاطرة (Risk): احتمالية حدوث الضرر فعليًا، مع الأخذ في الاعتبار مدى خطورة هذا الضرر وشدته.","en":"A hazard is anything with the potential to cause harm. A risk is the likelihood or probability that the harm will actually occur, combined with the severity of that harm.","t":1,"r":"نفس فكرة س6 وس11 (Hazard ≠ Risk) — وبيتبني عليها سؤال اختيار كمان","m":"agree","mm":0.6},{"n":"م2","ord":2,"sec":"s24","q":"What is the order of the Hierarchy of Controls, from most effective to least effective?","ar":"الإزالة (Elimination) → الاستبدال (Substitution) → الضوابط الهندسية (Engineering Controls) → الضوابط الإدارية (Administrative Controls) → معدات الوقاية الشخصية (PPE).","en":"Elimination → Substitution → Engineering Controls → Administrative Controls → Personal Protective Equipment (PPE).","t":1,"r":"ترتيب هرمية الضوابط — نفس فكرة س66","m":"agree","mm":0.6},{"n":"م3","ord":3,"sec":"s24","q":"Why is PPE considered the last line of defense?","ar":"لأنها لا تزيل مصدر الخطر ولا تقلل من وجوده، وإنما توفر الحماية للشخص الذي يرتديها، بشرط أن تكون مناسبة له، وأن تُرتدى وتُستخدم بطريقة صحيحة، وألا تتعرض للتلف أو الفشل أثناء الاستخدام.","en":"PPE does not eliminate or reduce the hazard itself; it only protects the wearer if it is fitted properly, worn correctly, and does not fail.","t":1,"r":"ليه PPE آخر خط دفاع — نفس فكرة س65 وس46","m":"agree","mm":0.6},{"n":"م4","ord":4,"sec":"s24","q":"What are the 5 basic steps of a Risk Assessment?","ar":"1) تحديد مصادر الخطر. 2) تحديد الأشخاص الذين قد يتعرضون للضرر وكيفية حدوث ذلك. 3) تقييم المخاطر وتحديد إجراءات التحكم المناسبة. 4) تسجيل نتائج التقييم وتنفيذ الإجراءات الوقائية. 5) مراجعة التقييم وتحديثه عند الضرورة.","en":"1) Identify the hazards. 2) Decide who might be harmed and how. 3) Evaluate the risks and decide on control measures. 4) Record your findings and implement them. 5) Review your assessment and update it if necessary.","t":1,"r":"خطوات تقييم المخاطر الخمسة — نفس فكرة س33","m":"agree","mm":0.7},{"n":"م5","ord":5,"sec":"s24","q":"What is a \"near miss\", and why is it important to report it?","ar":"هي واقعة غير مخطط لها لم ينتج عنها إصابة أو مرض أو تلف في الممتلكات، ولكن كان من الممكن أن تؤدي إلى ذلك. الإبلاغ عنها مهم لاكتشاف مصادر الخطر واتخاذ الإجراءات الوقائية قبل وقوع حادث فعلي.","en":"A near miss is an unplanned event that did not result in injury, illness, or damage, but had the potential to do so. Reporting matters because it helps identify hazards and take preventive action before a real accident occurs.","t":1,"r":"Near miss وليه الإبلاغ عنه مهم — نفس فكرة س15","m":"agree","mm":0.7},{"n":"م6","ord":6,"sec":"s24","q":"What are the main responsibilities of an employer regarding health and safety?","ar":"توفير بيئة عمل آمنة ومعدات سليمة، إجراء تقييم للمخاطر، توفير المعلومات والتعليمات والتدريب والإشراف المناسب، توفير معدات الوقاية الشخصية اللازمة مجانًا، ووضع إجراءات وخطط للطوارئ.","en":"Provide a safe workplace and safe equipment, conduct risk assessments, provide adequate information, instruction, training and supervision, supply necessary PPE free of charge, and establish emergency procedures.","t":1,"r":"مسؤوليات صاحب العمل — نفس فكرة س17","m":"agree","mm":0.7},{"n":"م7","ord":7,"sec":"s24","q":"What are the main responsibilities of an employee regarding health and safety?","ar":"الحرص بشكل معقول على سلامته وصحته وسلامة الآخرين الذين قد يتأثرون بتصرفاته، الالتزام بتعليمات وتدريب السلامة، استخدام معدات الوقاية الشخصية بطريقة صحيحة، والإبلاغ الفوري عن أي مخاطر أو أعطال أو حوادث للمشرف المسؤول.","en":"Take reasonable care of their own health and safety and that of others who may be affected by their actions, follow all safety training and instructions, use provided PPE properly, and promptly report any hazards, defects or incidents to a supervisor.","t":1,"r":"مسؤوليات الموظف — نفس فكرة س12","m":"agree","mm":0.8}]};
+const SEC = {}; DATA.sections.forEach(s => SEC[s.id] = s.title);
+const TIER = {1:'لازم تعرفها',2:'مهم',3:'تمام تعرفها'};
+const ALL = DATA.mcq.concat(DATA.open);
+const P_KEY = 'hs_safety_v1';
+let P = {r:{}, w:{}, seen:{}};
+try { const s = JSON.parse(localStorage.getItem(P_KEY) || 'null'); if (s) P = Object.assign(P, s); } catch(e){}
+const save = () => { try { localStorage.setItem(P_KEY, JSON.stringify(P)); } catch(e){} };
+
+const S = {mode:'solve', t:0, sec:'all', type:'all', wrong:false, conf:false, q:'', i:0};
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const isOpen = x => String(x.n).startsWith('م');
+
+/* ---------- counts ---------- */
+function tierCount(t){
+  if (!t) return ALL.length;
+  return ALL.filter(x => x.t === t).length;
+}
+function renderTiers(){
+  const opts = [[0,'الكل'],[1,TIER[1]],[2,TIER[2]],[3,TIER[3]]];
+  document.getElementById('tierRow').innerHTML = opts.map(([v,label]) =>
+    `<button class="chip t${v} ${S.t===v?'on':''}" data-t="${v}">${label}<b>${tierCount(v)}</b></button>`
+  ).join('');
+}
+function renderType(){
+  const n1 = DATA.mcq.length, n2 = DATA.open.length;
+  document.getElementById('typeSel').innerHTML =
+    `<option value="all">كل الأنواع</option>
+     <option value="mcq">اختيار من متعدد (${n1})</option>
+     <option value="open">مقالي (${n2})</option>
+     <option value="tf">صح وغلط (0)</option>`;
+  document.getElementById('typeSel').value = S.type;
+}
+function renderSec(){
+  const used = DATA.sections.filter(s => s.count > 0);
+  document.getElementById('secSel').innerHTML = `<option value="all">كل الأقسام</option>` +
+    used.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('');
+  document.getElementById('secSel').value = S.sec;
+}
+function renderProgress(){
+  const done = ALL.filter(x => P.r[x.n] || P.w[x.n] || P.seen[x.n]).length;
+  const right = Object.keys(P.r).length, wrong = Object.keys(P.w).length;
+  document.getElementById('sc').innerHTML =
+    `<b>${done}</b>/${ALL.length} · <span class="g">صح ${right}</span> · <span class="b">غلط ${wrong}</span>`;
+  document.getElementById('pfill').style.width = (100*done/ALL.length).toFixed(1)+'%';
+}
+
+/* ---------- pool ---------- */
+function pool(){
+  return ALL.filter(x => {
+    if (S.t && x.t !== S.t) return false;
+    if (S.sec !== 'all' && x.sec !== S.sec) return false;
+    if (S.type === 'mcq' && isOpen(x)) return false;
+    if (S.type === 'open' && !isOpen(x)) return false;
+    if (S.type === 'tf') return false;
+    if (S.wrong && !P.w[x.n]) return false;
+    if (S.conf && x.m !== 'deck' && x.m !== 'linux') return false;
+    if (S.q){
+      const hay = (x.q + ' ' + (x.e||'') + ' ' + (x.ar||'') + ' ' + (x.o||[]).join(' ')).toLowerCase();
+      if (!hay.includes(S.q.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+/* ---------- pieces ---------- */
+function head(x){
+  const sec = SEC[x.sec] || '';
+  const mk = x.m === 'deck' ? '<span class="flag">تحليل السلايدات شايفها أهم</span>'
+           : x.m === 'linux' ? '<span class="flag">لينكس: لازم تتحفظ</span>' : '';
+  return `<div class="chead"><span class="num">س ${esc(x.n)}</span><span class="sec">${esc(sec)}</span>
+    <span class="tier t${x.t}">${TIER[x.t]}</span></div>${mk?'<div class="chead" style="margin:-4px 0 6px">'+mk+'</div>':''}`;
+}
+function optsList(x){
+  return `<ul class="opts">` + x.o.map((o,ix) =>
+    `<li class="opt ${ix===x.a?'ok':''}"><b>${'ABCD'[ix]}</b><span>${esc(o)}</span>${ix===x.a?'<i class="tick">✓</i>':''}</li>`).join('') + `</ul>`;
+}
+function fmtMin(m){ return m < 1 ? Math.round(m*60)+' ثانية' : (m % 1 ? m.toFixed(1) : m)+' دقيقة'; }
+function whyLine(x){
+  return `<p class="why"><span class="mk">ليه في الطبقة دي:</span> ${esc(x.r)} <span style="opacity:.7">· ≈ ${fmtMin(x.mm)}</span></p>`;
+}
+
+/* ---------- browse ---------- */
+function cardBrowse(x){
+  if (isOpen(x)) {
+    return `<article class="card">${head(x)}
+      <p class="q">${esc(x.q)}</p>
+      <details><summary style="cursor:pointer;font-size:13.5px;color:var(--acc);font-weight:600">اعرض الإجابة</summary>
+        <div class="ans">${esc(x.ar)}<span class="en">${esc(x.en)}</span></div></details>
+      ${whyLine(x)}</article>`;
+  }
+  return `<article class="card">${head(x)}
+    <p class="q">${esc(x.q)}</p>
+    ${optsList(x)}
+    <p class="ex">${esc(x.e)}</p>
+    ${whyLine(x)}</article>`;
+}
+
+/* ---------- solve ---------- */
+function renderSolve(){
+  const p = pool();
+  const el = document.getElementById('main');
+  if (!p.length) { el.innerHTML = emptyMsg(); return; }
+  if (S.i >= p.length) S.i = 0;
+  if (S.i < 0) S.i = p.length - 1;
+  const x = p[S.i];
+  const answered = P.r[x.n] || P.w[x.n] || P.seen[x.n];
+  let body;
+  if (isOpen(x)) {
+    body = `<p class="q">${esc(x.q)}</p>` + (answered
+      ? `<div class="ans">${esc(x.ar)}<span class="en">${esc(x.en)}</span></div>`
+      : `<button class="reveal" id="reveal">اعرض الإجابة</button>`);
+  } else {
+    body = `<p class="q">${esc(x.q)}</p><div class="opts" id="opts">` +
+      x.o.map((o,ix) => {
+        let cls = 'opt';
+        if (answered) {
+          if (ix === x.a) cls += ' ok';
+          else if (P.w[x.n] && ix === P.w[x.n]-1) cls += ' bad';
+          else cls += ' dim';
+        }
+        return `<button class="${cls}" data-ix="${ix}" ${answered?'disabled':''}><b>${'ABCD'[ix]}</b><span>${esc(o)}</span>${(answered&&ix===x.a)?'<i class="tick">✓</i>':''}</button>`;
+      }).join('') + `</div>`;
+    if (answered) {
+      const good = !!P.r[x.n];
+      body += `<div class="fb ${good?'good':'bad'}"><div class="h">${good?'صح':'غلط — الصح '+('ABCD'[x.a])}</div>
+        <p class="ex" style="margin:0;background:none;padding:0">${esc(x.e)}</p></div>`;
+    }
+  }
+  el.innerHTML = `<div class="qbox">
+      <div class="qmeta"><span class="num">س ${esc(x.n)}</span>
+        <span class="sec" style="max-width:52%">${esc(SEC[x.sec]||'')}</span>
+        <span class="tier t${x.t}" style="margin-inline-start:auto">${TIER[x.t]}</span></div>
+      ${body}
+      ${whyLine(x)}
+      <div class="nav">
+        <button id="prev">السابق</button>
+        <span class="pos">السؤال ${S.i+1} من ${p.length}</span>
+        <button id="next" class="pri">التالي</button>
+      </div>
+    </div>`;
+}
+
+function emptyMsg(){
+  if (S.type === 'tf') return `<div class="empty">الملف مفيهوش أسئلة صح وغلط.<br>كل الأسئلة إما اختيار من متعدد (159) أو مقالي (7).</div>`;
+  if (S.wrong) return `<div class="empty">مفيش أخطاء في الفلتر ده.<br>لسه محلتش حاجة غلط.</div>`;
+  if (S.conf) return `<div class="empty">مفيش خلاف في الفلتر ده.</div>`;
+  return `<div class="empty">مفيش نتائج للفلتر ده.</div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderProgress();
+  if (S.mode === 'browse') {
+    const p = pool();
+    const el = document.getElementById('main');
+    el.innerHTML = p.length
+      ? `<div class="why" style="margin:0 0 10px">الفلتر ده فيه ${p.length} سؤال</div>` + p.map(cardBrowse).join('')
+      : emptyMsg();
+  } else {
+    renderSolve();
+  }
+}
+
+/* ---------- events ---------- */
+document.getElementById('seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-mode]'); if (!b) return;
+  S.mode = b.dataset.mode; S.i = 0;
+  [...document.querySelectorAll('#seg button')].forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+document.getElementById('tierRow').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  S.t = +b.dataset.t; S.i = 0; renderTiers(); render();
+});
+document.getElementById('secSel').addEventListener('change', e => { S.sec = e.target.value; S.i = 0; render(); });
+document.getElementById('typeSel').addEventListener('change', e => { S.type = e.target.value; S.i = 0; render(); });
+document.getElementById('wrongBtn').addEventListener('click', e => {
+  S.wrong = !S.wrong; e.currentTarget.classList.toggle('on', S.wrong); S.i = 0; render();
+});
+document.getElementById('confBtn').addEventListener('click', e => {
+  S.conf = !S.conf; e.currentTarget.classList.toggle('on', S.conf); S.i = 0; render();
+});
+document.getElementById('search').addEventListener('input', e => { S.q = e.target.value.trim(); S.i = 0; render(); });
+document.getElementById('aboutBtn').addEventListener('click', () => {
+  const d = document.getElementById('note'); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('main').addEventListener('click', e => {
+  const opt = e.target.closest('.opt[data-ix]');
+  if (opt && !opt.disabled) {
+    const p = pool(); const x = p[S.i];
+    const ix = +opt.dataset.ix;
+    if (ix === x.a) { P.r[x.n] = 1; delete P.w[x.n]; }
+    else { P.w[x.n] = ix+1; delete P.r[x.n]; }
+    save(); renderSolve();
+    return;
+  }
+  if (e.target.id === 'reveal') { const p = pool(); P.seen[p[S.i].n] = 1; save(); renderSolve(); return; }
+  if (e.target.id === 'next') { const p = pool(); S.i = (S.i + 1) % p.length; renderSolve(); window.scrollTo({top:0}); return; }
+  if (e.target.id === 'prev') { const p = pool(); S.i = (S.i - 1 + p.length) % p.length; renderSolve(); window.scrollTo({top:0}); return; }
+});
+
+/* ---------- about ---------- */
+function renderNote(){
+  const t = DATA.meta.tiers, mn = DATA.meta.minutes;
+  document.getElementById('noteBody').innerHTML = `
+    <p>الأسئلة كلها من ملف الدكتور (159 اختيار من متعدد + 7 مقالي). الأرقام اللي على كل سؤال هي رقمه في ملف الدكتور،
+    ونفس الرقم الصغير اللي مكتوب جنبه في السلايدات.</p>
+    <p><b>الترتيب ده دمج تحليلين مستقلين:</b> تحليل الملف نفسه (اللي بيقيس تكرار الفكرة، والفخاخ، والأسئلة اللي عليها سؤال مقالي)
+    مع ترتيب فريق لينكس (اللي بيقيس الوزن مش الحجم — 20 سؤال قال إنهم لازم يتحفظوا حرفيًا).</p>
+    <p><span class="t1c">لازم تعرفها ${t['1']}</span> · <span class="t2c">مهم ${t['2']}</span> · <span class="t3c">تمام تعرفها ${t['3']}</span></p>
+    <p>وقت متوقع لقراءة كل طبقة مرة واحدة (من طول النص، ~1000 حرف في الدقيقة + ربع دقيقة للسؤال):
+    <b>${mn['1']} دقيقة</b> للأولى · <b>${mn['2']}</b> للتانية · <b>${mn['3']}</b> للتالتة.</p>
+    <p><b>الترتيب مبدئي.</b> في تحليل تالت لسه جاي، وأي سؤال الاتنين اختلفوا عليه متعلّم عليه
+    (<span class="flag">تحليل السلايدات شايفها أهم</span> أو <span class="flag">لينكس: لازم تتحفظ</span>)
+    وتقدر تفلتره من زرار «خلاف».</p>
+    <p style="font-size:13px">فيه ملاحظتين في المصدر: س57 (Machine guarding) سطر إجابته ناقص في ملف الدكتور،
+    وس50 إجابته كانت مقطوعة في أول صفحة — الاتنين مشروحين في مكانهم.</p>
+    <button class="reset" id="resetBtn">امسح تقدمي</button>`;
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm('تمسح كل اللي حلته؟')) { P = {r:{},w:{},seen:{}}; save(); renderProgress(); render(); }
+  });
+}
+
+/* ---------- go ---------- */
+(function initFromHash(){
+  const h = (location.hash||'').replace('#','');
+  if (!h) return;
+  const parts = h.split(',');
+  parts.forEach(p => {
+    if (p === 'browse' || p === 'solve') { S.mode = p; }
+    if (/^t[123]$/.test(p)) { S.t = +p[1]; }
+    if (p === 'wrong') { S.wrong = true; }
+    if (p === 'conf') { S.conf = true; }
+  });
+  [...document.querySelectorAll('#seg button')].forEach(x => x.classList.toggle('on', x.dataset.mode === S.mode));
+  document.getElementById('wrongBtn').classList.toggle('on', S.wrong);
+  document.getElementById('confBtn').classList.toggle('on', S.conf);
+})();
+renderTiers(); renderType(); renderSec(); renderNote(); render();
+</script>
 </body>
 </html>
